@@ -18,8 +18,9 @@ import httpx
 GITHUB_API = "https://api.github.com/graphql"
 TOPICS = ["k8s-at-home", "kubesearch"]
 OUTPUT_DIR = Path("/tmp/commit-watcher")
-BATCH_SIZE = 15
-BATCH_CONCURRENCY = 4
+# Larger/more parallel GraphQL history queries made GitHub return 502/504s and secondary rate limits.
+BATCH_SIZE = 8
+BATCH_CONCURRENCY = 2
 LOOKBACK_HOURS = 168  # 7d
 RECENT_HOURS = 24
 
@@ -532,7 +533,8 @@ async def _gemma_digest(
             {"role": "system", "content": DIGEST_SYSTEM_PROMPT},
             {"role": "user", "content": _build_digest_user_content(batch)},
         ],
-        "max_tokens": min(8000, 400 * len(batch) + 400),
+        # TODAY + WEEK sections per repo; 400/repo truncated later repos in the batch.
+        "max_tokens": min(8000, 800 * len(batch) + 400),
         "temperature": 0.2,
         "stream": False,
     }
@@ -549,9 +551,12 @@ async def _gemma_digest(
         print(f"  digest: HTTP {r.status_code}", file=sys.stderr)
         return None
     try:
-        content = r.json()["choices"][0]["message"]["content"]
+        choice = r.json()["choices"][0]
+        content = choice["message"]["content"]
     except (KeyError, IndexError, ValueError, TypeError):
         return None
+    if choice.get("finish_reason") == "length":
+        print("  digest: reply truncated at max_tokens", file=sys.stderr)
     if not content:
         return None
     content = THINK_BLOCK_RE.sub("", content).strip()
