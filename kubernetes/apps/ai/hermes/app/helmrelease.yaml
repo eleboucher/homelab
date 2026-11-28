@@ -40,7 +40,6 @@ spec:
               - |
                 set -euo pipefail
                 mkdir -p /opt/data
-                cp /run/config/config.yaml /opt/data/config.yaml
                 cp /run/config/env /opt/data/.env
                 chmod 600 /opt/data/.env
 
@@ -127,6 +126,8 @@ spec:
               GOPATH: /opt/data/go
               HERMES_GID: "1000"
               HERMES_HOME: /opt/data
+              # Git-owned config layer; its keys win over /opt/data/config.yaml.
+              HERMES_MANAGED_DIR: /etc/hermes-managed
               HERMES_UID: "1000"
               HERMES_CRON_TIMEOUT: 0
               HOME: /opt/data
@@ -288,12 +289,15 @@ spec:
       config-yaml:
         type: configMap
         name: hermes-configmap
-        defaultMode: 0o755
+        defaultMode: 0o644
+        items:
+          - key: config.yaml
+            path: config.yaml
         advancedMounts:
           hermes:
-            init:
-              - path: /run/config/config.yaml
-                subPath: config.yaml
+            app:
+              - path: /etc/hermes-managed
+                readOnly: true
       config:
         type: secret
         name: hermes-config

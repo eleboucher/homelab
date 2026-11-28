@@ -4,7 +4,6 @@ metadata:
   name: hermes-configmap
 data:
   config.yaml: |-
-    _config_version: 54
     providers:
       litellm:
         api: http://cliproxyapi.ai:8317/v1
