@@ -6,6 +6,9 @@ namespace: 67bot
 resources:
   - externalsecret.yaml
   - helmrelease.yaml
+  - imagepolicy.yaml
+  - imagerepository.yaml
+  - imageupdateautomation.yaml
   - ciliumnetworkpolicy.yaml
 configMapGenerator:
   - name: 67bot-configmap

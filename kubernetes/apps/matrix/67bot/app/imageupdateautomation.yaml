@@ -1,0 +1,26 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/image.toolkit.fluxcd.io/imageupdateautomation_v1.json
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: 67bot
+spec:
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      author:
+        email: flux@erwanleboucher.dev
+        name: flux
+      messageTemplate: "chore(67bot): update {{range .Changed.Changes}}{{print .OldValue}} -> {{println .NewValue}}{{end}}"
+    push:
+      branch: main
+  interval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: homelab
+    namespace: flux-system
+  update:
+    path: ./kubernetes/apps/matrix/67bot
+    strategy: Setters

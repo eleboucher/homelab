@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/source.toolkit.fluxcd.io/gitrepository_v1.json
+# Write access for ImageUpdateAutomations; the cluster itself syncs from the OCI artifact.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: homelab
+  namespace: flux-system
+spec:
+  interval: 1h
+  ref:
+    branch: main
+  secretRef:
+    name: homelab-deploy-key
+  url: ssh://git@git.erwanleboucher.dev:222/eleboucher/homelab.git

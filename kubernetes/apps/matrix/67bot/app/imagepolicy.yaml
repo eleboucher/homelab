@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/image.toolkit.fluxcd.io/imagepolicy_v1.json
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: 67bot
+  annotations:
+    kustomize.toolkit.fluxcd.io/substitute: disabled
+spec:
+  digestReflectionPolicy: IfNotPresent
+  filterTags:
+    extract: "$ts"
+    pattern: "^main-[a-f0-9]+-(?P<ts>[0-9]+)$"
+  imageRepositoryRef:
+    name: 67bot
+  policy:
+    numerical:
+      order: asc

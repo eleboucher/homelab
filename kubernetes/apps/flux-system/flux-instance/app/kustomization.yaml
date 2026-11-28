@@ -6,6 +6,7 @@ resources:
   - alerts
   - grafanadashboard.yaml
   - helmrelease.yaml
+  - image-automation-source
   - prometheusrule.yaml
   - receiver
   - podmonitor.yaml
