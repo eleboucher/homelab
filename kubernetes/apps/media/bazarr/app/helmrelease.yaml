@@ -14,15 +14,17 @@ spec:
         tag: 5.3.0
   interval: 1h
   values:
+    defaultPodOptions:
+      annotations:
+        reloader.stakater.com/auto: "true"
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
     controllers:
       bazarr:
-        pod:
-          securityContext:
-            runAsGroup: 1000
-            runAsNonRoot: true
-            runAsUser: 1000
-        annotations:
-          reloader.stakater.com/auto: "true"
         replicas: 1
         statefulset:
           podManagementPolicy: Parallel
@@ -30,38 +32,115 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/home-operations/bazarr
-              tag: 1.6.2
+              repository: ghcr.io/lavx/bazarr
+              tag: 2.7.2
+            args:
+              - docker/supervisor.py
+              - --no-update
+              - --config
+              - /config
+            command:
+              - python
             env:
-              - name: TZ
-                value: "Europe/Paris"
+              TZ: Europe/Paris
             probes:
-              liveness: &probes
+              liveness:
                 enabled: true
-                custom: true
                 spec:
-                  httpGet:
-                    path: /
-                    port: 6767
-                  initialDelaySeconds: 0
-                  timeoutSeconds: 1
-                  failureThreshold: 3
-              readiness: *probes
+                  failureThreshold: 5
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+              readiness:
+                enabled: true
+                path: /health
+                port: &port 6767
+                type: HTTP
+                spec:
+                  failureThreshold: 5
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+              startup:
+                enabled: true
+                spec:
+                  failureThreshold: 30
+                  periodSeconds: 10
             resources:
               requests:
-                cpu: 150m
+                cpu: 15m
                 memory: 256Mi
               limits:
-                memory: 1536Mi
+                memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
                 drop:
                   - ALL
               readOnlyRootFilesystem: true
-              runAsGroup: 1000
-              runAsNonRoot: true
-              runAsUser: 1000
+          # Runs beside bazarr so it shares the RWO volume; set http://localhost:8765 in Bazarr+
+          # with the cliproxy key (1Password item litellm, LITELLM_MASTER_KEY).
+          ai-subtitle-translator:
+            image:
+              repository: ghcr.io/lavx/ai-subtitle-translator
+              tag: v2.1.1
+            env:
+              # cliproxy speaks the OpenAI API; Bazarr+'s key "Test" still calls openrouter.ai and fails.
+              OPENROUTER_API_BASE: http://cliproxyapi.ai.svc.cluster.local:8317/v1
+              OPENROUTER_DEFAULT_MODEL: claude/haiku
+              TZ: Europe/Paris
+            probes:
+              liveness:
+                enabled: true
+              readiness:
+                enabled: true
+                path: /health
+                port: 8765
+                type: HTTP
+              startup:
+                enabled: true
+            resources:
+              requests:
+                cpu: 15m
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+    persistence:
+      config:
+        type: persistentVolumeClaim
+        existingClaim: "{{ .Release.Name }}"
+        advancedMounts:
+          bazarr:
+            app:
+              - path: /config
+            ai-subtitle-translator:
+              - path: /app/data
+                subPath: ai_subtitle_translator
+      data:
+        type: persistentVolumeClaim
+        existingClaim: ${APP}-nfs-media
+        advancedMounts:
+          bazarr:
+            app:
+              - path: /data
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+            subPath: tmp
+    route:
+      app:
+        hostnames:
+          - bazarr.erwanleboucher.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: http
     service:
       app:
         controller: bazarr
@@ -72,27 +151,4 @@ spec:
           com.dashbrr.service.name: Bazarr
         ports:
           http:
-            port: 6767
-            protocol: TCP
-    route:
-      app:
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
-        hostnames:
-          - bazarr.erwanleboucher.dev
-    persistence:
-      config:
-        type: persistentVolumeClaim
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /config
-      data:
-        type: persistentVolumeClaim
-        existingClaim: ${APP}-nfs-media
-        globalMounts:
-          - path: /data
-      tmp:
-        type: emptyDir
-        globalMounts:
-          - path: /tmp
+            port: *port
