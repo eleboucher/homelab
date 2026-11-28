@@ -15,10 +15,11 @@ spec:
     defaultPodOptions:
       terminationGracePeriodSeconds: 120
       securityContext:
-        fsGroup: 1000
+        fsGroup: 10000
         fsGroupChangePolicy: OnRootMismatch
-        runAsGroup: 1000
-        runAsUser: 1000
+        runAsGroup: 10000
+        runAsNonRoot: true
+        runAsUser: 10000
         seccompProfile:
           type: RuntimeDefault
     controllers:
@@ -54,8 +55,33 @@ spec:
               capabilities:
                 drop:
                   - ALL
-              runAsGroup: 1000
-              runAsUser: 1000
+              readOnlyRootFilesystem: true
+          # The image's boot hook runs this migration through `s6-setuidgid hermes`, which
+          # needs root. Run it here instead; skipped until a user config exists.
+          config-migrate:
+            image:
+              repository: nousresearch/hermes-agent
+              tag: v0.23.5@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
+            command:
+              - /bin/sh
+              - -c
+              - >-
+                [ ! -f /opt/data/config.yaml ] ||
+                exec /opt/hermes/.venv/bin/python /opt/hermes/scripts/docker_config_migrate.py
+            env:
+              HERMES_HOME: /opt/data
+              HOME: /opt/data
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+              readOnlyRootFilesystem: true
           install-tools:
             image:
               repository: nousresearch/hermes-agent
@@ -103,8 +129,6 @@ spec:
               capabilities:
                 drop:
                   - ALL
-              runAsGroup: 1000
-              runAsUser: 1000
         containers:
           app:
             image:
@@ -124,11 +148,9 @@ spec:
               # Matrix runs in-process now; nothing outside the pod uses the API server.
               API_SERVER_HOST: 127.0.0.1
               GOPATH: /opt/data/go
-              HERMES_GID: "1000"
               HERMES_HOME: /opt/data
               # Git-owned config layer; its keys win over /opt/data/config.yaml.
               HERMES_MANAGED_DIR: /etc/hermes-managed
-              HERMES_UID: "1000"
               HERMES_CRON_TIMEOUT: 0
               HOME: /opt/data
               HOMEBREW_CELLAR: /opt/data/.local/homebrew/Cellar
@@ -158,6 +180,8 @@ spec:
                     key: DISCORD_WEBHOOK
               PATH: /opt/hermes/bin:/opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/go/bin:/opt/data/.local/homebrew/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               PIP_BREAK_SYSTEM_PACKAGES: "1"
+              # s6-overlay runs unprivileged on the /run emptyDir.
+              S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
               SEARXNG_URL: http://searxng.selfhosted.svc.cluster.local:8080
               SUMMARY_LLM_API_KEY:
                 valueFrom:
@@ -223,23 +247,16 @@ spec:
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
-                add:
-                  - CHOWN
-                  - DAC_OVERRIDE
-                  - FOWNER
-                  - FSETID
-                  - SETGID
-                  - SETUID
                 drop:
                   - ALL
-              readOnlyRootFilesystem: false
-              runAsGroup: 0
-              runAsNonRoot: false
-              runAsUser: 0
+              readOnlyRootFilesystem: true
           codeserver:
             image:
               repository: ghcr.io/coder/code-server
               tag: 4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9
+            # Skip the image entrypoint: its fixuid remap needs root.
+            command:
+              - /usr/bin/code-server
             args:
               - --auth
               - none
@@ -256,6 +273,7 @@ spec:
                   secretKeyRef:
                     name: hermes-config
                     key: GH_TOKEN
+              HOME: /opt/data
               DISCORD_WEBHOOK:
                 valueFrom:
                   secretKeyRef:
@@ -309,6 +327,8 @@ spec:
         advancedMounts:
           hermes:
             init:
+              - path: /opt/data
+            config-migrate:
               - path: /opt/data
             install-tools:
               - path: /opt/data
