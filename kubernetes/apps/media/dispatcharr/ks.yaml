@@ -1,0 +1,34 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: dispatcharr
+  namespace: flux-system
+spec:
+  components:
+    - ../../../../components/gpu
+    - ../../../../components/kopiur/hot
+  dependsOn:
+    - name: envoy-gateway
+      namespace: network
+    - name: intel-gpu-resource-driver
+      namespace: kube-system
+    - name: kopiur-repository
+      namespace: kopiur-system
+    - name: miroir
+      namespace: miroir-system
+  interval: 1h
+  path: ./kubernetes/apps/media/dispatcharr/app
+  postBuild:
+    substitute:
+      APP: dispatcharr
+      APP_NAMESPACE: media
+      KOPIUR_CAPACITY: 10Gi
+  prune: true
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: media
+  timeout: 5m

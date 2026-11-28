@@ -7,11 +7,13 @@ namespace: media
 resources:
   - bazarr/ks.yaml
   - dashbrr/ks.yaml
+  - dispatcharr/ks.yaml
   - flaresolverr/ks.yaml
   - jellyfin/ks.yaml
   - jellyseerr/ks.yaml
   - maintainerr/ks.yaml
   - namespace.yaml
+  - navidrome/ks.yaml
   - posteryard/ks.yaml
   - profilarr/ks.yaml
   - prowlarr/ks.yaml
