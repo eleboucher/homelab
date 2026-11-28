@@ -7,7 +7,6 @@ resources:
   - agentgateway/ks.yaml
   - cliproxyapi/ks.yaml
   - flux-mcp/ks.yaml
-  - hermes-matrix/ks.yaml
   - hermes/ks.yaml
   - home-assistant-mcp/ks.yaml
   - kubectl-mcp/ks.yaml

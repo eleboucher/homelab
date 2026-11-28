@@ -121,7 +121,8 @@ spec:
                   secretKeyRef:
                     name: agentgateway-hermes
                     key: HERMES_API_KEY
-              API_SERVER_HOST: 0.0.0.0
+              # Matrix runs in-process now; nothing outside the pod uses the API server.
+              API_SERVER_HOST: 127.0.0.1
               GOPATH: /opt/data/go
               HERMES_GID: "1000"
               HERMES_HOME: /opt/data
@@ -245,8 +246,6 @@ spec:
         ports:
           codeserver:
             port: 12321
-          gateway:
-            port: 8642
           dashboard:
             port: 9119
     route:
