@@ -52,32 +52,36 @@ data:
         model: claude/opus-low
       web_extract:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/haiku
       session_search:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/haiku
       vision:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/sonnet
       goal_judge:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/sonnet
       title_generation:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/haiku
       profile_describer:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/haiku
       triage_specifier:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/sonnet
       kanban_decomposer:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/sonnet
       curator:
         provider: custom:litellm
-        model: claude/opus-low
+        model: claude/sonnet
         timeout: 600
+      # Runs after every turn; defaults to the main model.
+      background_review:
+        provider: custom:litellm
+        model: claude/sonnet
     memory:
       provider: memini
     plugins:
