@@ -122,7 +122,6 @@ spec:
                     name: agentgateway-hermes
                     key: HERMES_API_KEY
               API_SERVER_HOST: 0.0.0.0
-              HERMES_DASHBOARD_HOST: 0.0.0.0
               GOPATH: /opt/data/go
               HERMES_GID: "1000"
               HERMES_HOME: /opt/data
@@ -168,8 +167,6 @@ spec:
               SUMMARY_LLM_URL: http://cliproxyapi.ai:8317/v1
               TERM: xterm-256color
               TERMINAL_MAX_FOREGROUND_TIMEOUT: "1800"
-              HERMES_DASHBOARD: "1"
-              HERMES_DASHBOARD_PUBLIC_URL: https://hermes.erwanleboucher.dev
               HERMES_DASHBOARD_OIDC_ISSUER: https://idm.erwanleboucher.dev/oauth2/openid/hermes
               HERMES_DASHBOARD_OIDC_CLIENT_ID:
                 valueFrom:

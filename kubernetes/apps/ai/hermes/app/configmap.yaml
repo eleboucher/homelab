@@ -218,6 +218,16 @@ data:
           - --ignore-robots-txt
     web:
       search_backend: searxng
+    # The gateway serves the web UI; replaces the separate HERMES_DASHBOARD process.
+    webapp:
+      enabled: true
+      host: 0.0.0.0
+      port: 9119
+      public_url: https://hermes.erwanleboucher.dev
+    dashboard:
+      # envoy-internal pods live in the pod CIDR.
+      trusted_proxies:
+        - 10.42.0.0/16
   env: |-
     CLIPROXY_API_KEY={{ .CLIPROXY_API_KEY }}
     LITELLM_API_KEY={{ .CLIPROXY_API_KEY }}
