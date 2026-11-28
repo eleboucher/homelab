@@ -7,5 +7,4 @@ namespace: garage-system
 resources:
   - garage-operator/ks.yaml
   - garage/ks.yaml
-  - webui/ks.yaml
   - namespace.yaml
