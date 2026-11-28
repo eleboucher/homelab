@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/resource.k8s.io/resourceclaim_v1.json
+# One claim on the B580 shared by every media pod that references it: the Intel
+# driver hands a device to a single claim, so sharing has to happen at the claim.
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaim
+metadata:
+  name: media-gpu
+spec:
+  devices:
+    requests:
+      - name: gpu
+        exactly:
+          deviceClassName: gpu.intel.com
+          selectors:
+            - cel:
+                expression: device.attributes["gpu.intel.com"].model == "B580"

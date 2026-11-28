@@ -7,13 +7,11 @@ metadata:
   namespace: flux-system
 spec:
   components:
-    - ../../../../components/gpu
     - ../../../../components/kopiur/hot
   dependsOn:
     - name: envoy-gateway
       namespace: network
-    - name: intel-gpu-resource-driver
-      namespace: kube-system
+    - name: jellyfin
     - name: kopiur-repository
       namespace: kopiur-system
     - name: miroir

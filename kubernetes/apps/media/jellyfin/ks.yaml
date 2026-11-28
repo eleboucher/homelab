@@ -8,7 +8,6 @@ metadata:
 spec:
   components:
     - ../../../../components/nfs-media
-    - ../../../../components/gpu
     - ../../../../components/oidc
     - ../../../../components/kopiur/hot
     - ../../../../components/zeroscaler

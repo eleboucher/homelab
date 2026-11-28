@@ -19,7 +19,7 @@ spec:
           hostUsers: false
           resourceClaims:
             - name: gpu
-              resourceClaimTemplateName: dispatcharr-gpu
+              resourceClaimName: media-gpu
         strategy: Recreate
         initContainers:
           chown-dbdir:
