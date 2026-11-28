@@ -163,7 +163,7 @@ data:
           max_tokens: 8192
     platforms:
       matrix:
-        enabled: false
+        enabled: true
     matrix:
       require_mention: false
       auto_thread: false
@@ -171,7 +171,7 @@ data:
     display:
       platforms:
         matrix:
-          tool_progress: "off"
+          tool_progress: new
     # Remote MCP servers go through agentgateway (one key, per-route auth); see kubernetes/apps/ai/agentgateway.
     mcp_servers:
       context7:
@@ -242,3 +242,9 @@ data:
     API_SERVER_KEY={{ .API_SERVER_KEY }}
     GATEWAY_ALLOWED_USERS={{ .GATEWAY_ALLOWED_USERS }}
     GITHUB_TOKEN={{ .GH_TOKEN }}
+    MATRIX_HOMESERVER={{ .MATRIX_HOMESERVER }}
+    MATRIX_USER_ID={{ .MATRIX_USER_ID }}
+    MATRIX_ACCESS_TOKEN={{ .MATRIX_ACCESS_TOKEN }}
+    MATRIX_ALLOWED_USERS={{ .MATRIX_ALLOWED_USERS }}
+    MATRIX_HOME_ROOM={{ .MATRIX_HOME_ROOM }}
+    MATRIX_E2EE_MODE=required
