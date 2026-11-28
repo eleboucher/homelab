@@ -82,53 +82,26 @@ spec:
                 drop:
                   - ALL
               readOnlyRootFilesystem: true
-          install-tools:
+          # Installs the tools pinned in resources/mise.toml; a no-op once they are on the PVC.
+          mise-install:
             image:
               repository: nousresearch/hermes-agent
               tag: v0.23.5@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854
             command:
-              - /bin/sh
-              - -c
-              - |
-                set -e
-                mkdir -p /opt/data/.local/bin /opt/data/.local/go
-
-                rm -f /opt/data/.local/bin/hermes /opt/data/.local/bin/docker
-
-                # renovate: datasource=github-releases depName=cli/cli
-                GH_VERSION=v2.106.0
-                # renovate: datasource=golang-version depName=golang
-                GO_VERSION=1.27.4
-
-                # $${...} escapes Flux postBuild substitution.
-                gh_version=$${GH_VERSION#v}
-                if ! /opt/data/.local/bin/gh --version 2>/dev/null | grep -qF "gh version $${gh_version} "; then
-                  cd /tmp
-                  curl -fsSL "https://github.com/cli/cli/releases/download/v$${gh_version}/gh_$${gh_version}_linux_amd64.tar.gz" -o gh.tar.gz
-                  tar xzf gh.tar.gz
-                  cp "gh_$${gh_version}_linux_amd64/bin/gh" /opt/data/.local/bin/
-                  rm -rf gh.tar.gz "gh_$${gh_version}_linux_amd64"
-                fi
-
-                if ! /opt/data/.local/go/bin/go version 2>/dev/null | grep -qF "go$${GO_VERSION} "; then
-                  cd /tmp
-                  curl -fsSL "https://go.dev/dl/go$${GO_VERSION}.linux-amd64.tar.gz" -o go.tar.gz
-                  tar xzf go.tar.gz
-                  rm -rf /opt/data/.local/go
-                  mv go /opt/data/.local/
-                  rm -rf go.tar.gz
-                fi
-
-                if [ ! -f /opt/data/.local/homebrew/bin/brew ]; then
-                  export HOMEBREW_PREFIX=/opt/data/.local/homebrew
-                  mkdir -p $HOMEBREW_PREFIX
-                  git clone --depth 1 https://github.com/Homebrew/brew $HOMEBREW_PREFIX
-                fi
+              - /opt/mise/mise
+              - install
+            env:
+              HOME: /opt/data
+              MISE_CACHE_DIR: /opt/data/.cache/mise
+              MISE_DATA_DIR: /opt/data/.local/share/mise
+              MISE_GLOBAL_CONFIG_FILE: /etc/mise/config.toml
+              MISE_STATE_DIR: /opt/data/.local/state/mise
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
                 drop:
                   - ALL
+              readOnlyRootFilesystem: true
         containers:
           app:
             image:
@@ -153,9 +126,6 @@ spec:
               HERMES_MANAGED_DIR: /etc/hermes-managed
               HERMES_CRON_TIMEOUT: 0
               HOME: /opt/data
-              HOMEBREW_CELLAR: /opt/data/.local/homebrew/Cellar
-              HOMEBREW_PREFIX: /opt/data/.local/homebrew
-              HOMEBREW_REPOSITORY: /opt/data/.local/homebrew
               CLIPROXY_API_KEY:
                 valueFrom:
                   secretKeyRef:
@@ -178,7 +148,11 @@ spec:
                   secretKeyRef:
                     name: hermes-config
                     key: DISCORD_WEBHOOK
-              PATH: /opt/hermes/bin:/opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/go/bin:/opt/data/.local/homebrew/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+              MISE_CACHE_DIR: /opt/data/.cache/mise
+              MISE_DATA_DIR: /opt/data/.local/share/mise
+              MISE_GLOBAL_CONFIG_FILE: /etc/mise/config.toml
+              MISE_STATE_DIR: /opt/data/.local/state/mise
+              PATH: /opt/hermes/bin:/opt/hermes/.venv/bin:/opt/data/.local/share/mise/shims:/opt/mise:/opt/data/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               PIP_BREAK_SYSTEM_PACKAGES: "1"
               # s6-overlay runs unprivileged on the /run emptyDir.
               S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
@@ -330,7 +304,7 @@ spec:
               - path: /opt/data
             config-migrate:
               - path: /opt/data
-            install-tools:
+            mise-install:
               - path: /opt/data
             app:
               - path: /opt/data
@@ -365,6 +339,30 @@ spec:
           hermes:
             init:
               - path: /run/skills/homelab-commit-watcher
+      mise:
+        type: image
+        image: ghcr.io/jdx/mise:2026.11.14
+        advancedMounts:
+          hermes:
+            app:
+              - path: /opt/mise
+                readOnly: true
+                subPath: usr/local/bin
+            mise-install:
+              - path: /opt/mise
+                readOnly: true
+                subPath: usr/local/bin
+      mise-config:
+        type: configMap
+        name: hermes-mise
+        advancedMounts:
+          hermes:
+            app:
+              - path: /etc/mise
+                readOnly: true
+            mise-install:
+              - path: /etc/mise
+                readOnly: true
       run:
         type: emptyDir
         advancedMounts:
