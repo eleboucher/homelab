@@ -42,6 +42,8 @@ spec:
             command:
               - python
             env:
+              # Bazarr+ refuses unknown Host headers while no login is configured.
+              BAZARR_ALLOWED_HOSTS: bazarr.erwanleboucher.dev,bazarr.media.svc
               TZ: Europe/Paris
             probes:
               liveness:
