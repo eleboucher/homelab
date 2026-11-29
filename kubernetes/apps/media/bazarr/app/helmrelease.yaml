@@ -72,7 +72,7 @@ spec:
                 memory: 256Mi
               limits:
                 # Provider Hub pip-installs plugin dependencies at startup.
-                memory: 1536Mi
+                memory: 3Gi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
