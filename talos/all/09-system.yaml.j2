@@ -15,6 +15,7 @@ nameservers:
 hostDNS:
   enabled: true
   forwardKubeDNSToHost: true # Requires Cilium socketLB features
+  logLevel: info
   resolveMemberNames: true
 ---
 apiVersion: v1alpha1
@@ -35,8 +36,12 @@ machine:
     destinations:
       - endpoint: tcp://127.0.0.1:5171/
         format: json_lines
+        extraTags:
+          node: {{ node }}
 ---
 apiVersion: v1alpha1
 kind: KmsgLogConfig
 name: fluent-bit
 url: tcp://127.0.0.1:5170/
+extraTags:
+  node: {{ node }}

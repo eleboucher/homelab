@@ -15,11 +15,6 @@ spec:
   values:
     hostNetwork: true
     dnsPolicy: ClusterFirstWithHostNet
-    env:
-      - name: NODE_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: spec.nodeName
     config:
       service: |-
         [SERVICE]
@@ -55,16 +50,15 @@ spec:
           buffer_size 256
 
       filters: |-
-        # KmsgLogConfig already ships the kernel lines; dns-resolve-cache logs every host DNS query
+        # KmsgLogConfig already ships the kernel lines
         [FILTER]
           name grep
           match talos.service
-          exclude $talos-service ^(kernel|dns-resolve-cache)$
+          exclude $talos-service ^kernel$
 
         [FILTER]
           name modify
           match talos.*
-          add node ${NODE_NAME}
           rename talos-level level
           rename talos-time talos_time
 

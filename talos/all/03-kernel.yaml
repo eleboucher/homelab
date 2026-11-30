@@ -6,7 +6,6 @@ machine:
       - name: drbd # homefs replication
         parameters:
           - usermode_helper=disabled # required on Talos (no usermodehelper)
-      - name: drbd_transport_tcp
       - name: nbd
       - name: nfsd
       - name: zfs
