@@ -61,6 +61,27 @@ spec:
           for: 15m
           labels:
             severity: critical
+        - alert: SmartDeviceCrcErrorsIncreasing
+          annotations:
+            summary: |
+              Device {{ $labels.device }} on instance {{ $labels.instance }}
+              is logging new CRC errors; reseat or replace its SATA cable.
+          expr: |
+            increase(smartctl_device_attribute{attribute_name=~".*CRC_Error_Count", attribute_value_type="raw"}[1h]) > 0
+          labels:
+            severity: warning
+        - alert: SmartDeviceWearHigh
+          annotations:
+            summary: |
+              Device {{ $labels.device }} on instance {{ $labels.instance }}
+              has used more than 80% of its rated endurance.
+          expr: |
+            smartctl_device_percentage_used > 80
+            or
+            smartctl_device_attribute{attribute_name="Wear_Leveling_Count", attribute_value_type="value"} < 20
+          for: 1h
+          labels:
+            severity: warning
         - alert: SmartDeviceInterfaceSlow
           annotations:
             summary: |
