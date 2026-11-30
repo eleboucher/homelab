@@ -35,3 +35,11 @@ content: |
     discard_unpacked_layers = false
   [plugins."io.containerd.cri.v1.runtime"]
     device_ownership_from_security_context = true
+  # For privileged pods that must not see host devices (CI dind): a node's
+  # LVM and DRBD nodes come and go, and a stale one breaks nested runc.
+  [plugins."io.containerd.cri.v1.runtime".containerd.runtimes.runc-no-host-devices]
+    runtime_type = "io.containerd.runc.v2"
+    base_runtime_spec = "/etc/cri/conf.d/base-spec.json"
+    privileged_without_host_devices = true
+    [plugins."io.containerd.cri.v1.runtime".containerd.runtimes.runc-no-host-devices.options]
+      ShimCgroup = "/podruntime/shim"

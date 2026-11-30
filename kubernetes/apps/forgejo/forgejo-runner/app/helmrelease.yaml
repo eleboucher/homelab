@@ -153,6 +153,9 @@ spec:
       podspec-dind.yaml: |
         # Root in a job, privileged dind included, is nobody on the node.
         hostUsers: false
+        # Privileged, but without the node's devices; tun and fuse come from
+        # generic-device-plugin.
+        runtimeClassName: no-host-devices
         # One budget for main and dind; requests are ~p90 of 30d usage.
         resources:
           requests:
@@ -199,6 +202,10 @@ spec:
               runAsUser: 0
               runAsGroup: 0
             restartPolicy: Always
+            resources:
+              limits:
+                devic.es/fuse: 1
+                devic.es/tun: 1
             env:
               - name: DOCKER_TLS_CERTDIR
                 value: /certs

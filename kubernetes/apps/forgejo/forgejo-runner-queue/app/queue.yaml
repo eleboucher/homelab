@@ -17,7 +17,7 @@ metadata:
 spec:
   namespaceSelector: {}
   resourceGroups:
-    - coveredResources: [cpu, memory]
+    - coveredResources: [cpu, memory, devic.es/tun, devic.es/fuse]
       flavors:
         - name: forgejo-ci
           resources:
@@ -25,6 +25,11 @@ spec:
               nominalQuota: 14
             - name: memory
               nominalQuota: 32Gi
+            # dind devices, per node from generic-device-plugin.
+            - name: devic.es/tun
+              nominalQuota: 16
+            - name: devic.es/fuse
+              nominalQuota: 16
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kueue.x-k8s.io/localqueue_v1beta2.json
 apiVersion: kueue.x-k8s.io/v1beta2

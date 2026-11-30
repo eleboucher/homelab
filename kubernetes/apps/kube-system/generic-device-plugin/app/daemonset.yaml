@@ -39,6 +39,22 @@ spec:
                 - count: 10
                   paths:
                     - path: /dev/dri/renderD128
+            # For CI dind pods, which run without host devices: rootlesskit
+            # needs tun for slirp4netns, fuse for fuse-overlayfs.
+            - --device
+            - |
+              name: tun
+              groups:
+                - count: 16
+                  paths:
+                    - path: /dev/net/tun
+            - --device
+            - |
+              name: fuse
+              groups:
+                - count: 16
+                  paths:
+                    - path: /dev/fuse
           resources:
             requests:
               cpu: 50m
