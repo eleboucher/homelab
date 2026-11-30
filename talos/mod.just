@@ -69,7 +69,7 @@ reboot-node node:
 # *.yaml.j2 patches are rendered with minijinja first.
 [doc('Render Talos config for a node and print it')]
 [script]
-render-config node:
+render-config node secrets="talos/secrets.yaml":
     role="$(yq -e '.nodes[] | select(.host == "{{ node }}") | .role' "{{ cluster }}")"
     talos_version="$(yq -e '.spec.talos.version' "{{ upgrades }}/talosupgrade.yaml")"
     kubernetes_version="$(yq -e '.spec.kubernetes.version' "{{ upgrades }}/kubeupgrade.yaml")"
@@ -87,12 +87,22 @@ render-config node:
         esac
     done
     talosctl gen config "$(yq -e '.name' "{{ cluster }}")" "$(yq -e '.endpoint' "{{ cluster }}")" \
-        --with-secrets <(vals eval -f talos/secrets.yaml) \
+        --with-secrets <(vals eval -f "{{ secrets }}") \
         --talos-version "$(yq -e '.contract' "{{ cluster }}")" \
         --kubernetes-version "$kubernetes_version" \
         --output-types "${role/control-plane/controlplane}" \
         --with-docs=false --with-examples=false -o - |
         talosctl machineconfig patch /dev/stdin "${patches[@]}"
+
+[doc('Validate every rendered node config against throwaway secrets (no 1Password needed)')]
+[script]
+validate:
+    secrets="$(mktemp)"
+    trap 'rm -f "$secrets"' EXIT
+    talosctl gen secrets --force -o "$secrets"
+    for node in $(yq -r '.nodes[].host' "{{ cluster }}"); do
+        just talos render-config "$node" "$secrets" | talosctl validate --strict --mode metal --config /dev/stdin
+    done
 
 [doc('Write talosconfig to the repository root')]
 [script]

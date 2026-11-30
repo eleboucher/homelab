@@ -17,3 +17,6 @@ pre-commit:
     - name: k8s-schema-hook
       glob: "kubernetes/**/*.{yml,yaml}"
       run: hooks/.venv/bin/python hooks/k8s_yaml_schema.py --config .k8s-schema-hook.yaml {staged_files}
+    - name: talos-validate
+      glob: "talos/**"
+      run: mise exec -- just talos validate
