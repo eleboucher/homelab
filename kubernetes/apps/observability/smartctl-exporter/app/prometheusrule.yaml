@@ -82,6 +82,19 @@ spec:
           for: 1h
           labels:
             severity: warning
+        - alert: SmartDeviceWearingFast
+          annotations:
+            summary: |
+              Device {{ $labels.device }} on instance {{ $labels.instance }}
+              will reach its rated endurance in {{ $value | humanize }} days at the current write rate.
+          expr: |
+            (100 - smartctl_device_percentage_used) / (deriv(smartctl_device_percentage_used[14d]) * 86400) < 180
+            or
+            smartctl_device_attribute{attribute_name="Wear_Leveling_Count", attribute_value_type="value"}
+              / (-deriv(smartctl_device_attribute{attribute_name="Wear_Leveling_Count", attribute_value_type="value"}[14d]) * 86400) < 180
+          for: 6h
+          labels:
+            severity: warning
         - alert: SmartDeviceInterfaceSlow
           annotations:
             summary: |
