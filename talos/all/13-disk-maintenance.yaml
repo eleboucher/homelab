@@ -1,0 +1,12 @@
+---
+apiVersion: v1alpha1
+kind: DiskSMARTConfig
+interval: 30m
+---
+apiVersion: v1alpha1
+kind: FilesystemTrimConfig
+interval: 168h
+# Trim in chunks so discards don't spike latency for etcd, which shares the
+# Samsung SSD with EPHEMERAL on paris.
+chunkSize: 1GiB
+chunkDelay: 250ms

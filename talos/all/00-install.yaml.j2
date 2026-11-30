@@ -1,0 +1,7 @@
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  image: factory.talos.dev/metal-installer/{{ schematic }}:{{ talos_version }}
+provisioning:
+  wipe: false

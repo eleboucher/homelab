@@ -16,7 +16,7 @@ All commands use `just` (task runner). Run `just -l` to list available commands.
 
 ```bash
 just bootstrap cluster        # Run full bootstrap end-to-end
-just bootstrap apply          # topf apply --auto-bootstrap (config all nodes + bootstrap etcd)
+just bootstrap apply          # Apply config to maintenance-mode nodes + bootstrap etcd
 just bootstrap credentials    # Generate talosconfig + kubeconfig
 just bootstrap base           # Wait for nodes, apply bootstrap kustomize + CRDs
 just bootstrap apps           # Sync Helmfile apps
@@ -36,19 +36,20 @@ just kube view-secret <ns> <secret>  # View decoded secret
 
 ### Talos Management
 
-Talos config is managed with [topf](https://github.com/postfinance/topf); recipes wrap it.
+Talos config is rendered with `talosctl gen config` + `talosctl machineconfig patch`; recipes wrap it.
 
 ```bash
 just talos nodes              # List nodes and their live state
-just talos diff               # Pending config diff vs live cluster (topf dry-run)
+just talos diff               # Pending config diff vs live cluster (apply-config --dry-run)
 just talos render [out]       # Render all machine configs to a directory
 just talos render-config <node>   # Render and print one node's machine config
-just talos apply-node <node>  # Apply Talos config to a node (topf apply)
+just talos apply-node <node>  # Apply Talos config to a node
 just talos apply-all         # Apply Talos config to all nodes, one at a time
 just talos reboot-node <node>     # Reboot node
 just talos reset-node <node>      # Reset node (wipe)
 just talos shutdown-node <node>   # Shutdown node
 just talos kubeconfig         # Fetch kubeconfig + talosconfig, restart controllers
+just talos credentials        # Write talosconfig + kubeconfig only
 just talos schematic-id       # Print the resolved Talos Factory schematic ID
 just talos download-image <ver>   # Download Talos ISO
 ```
@@ -79,8 +80,8 @@ bootstrap/
 ├── helmfile/                # Helmfile for CRDs and core apps
 ├── kustomize/               # Bootstrap manifests (namespaces, secrets) applied before Flux
 
-talos/                       # Talos cluster config, managed with topf
-├── topf.yaml                # Cluster identity (name, endpoint, versions) + node list
+talos/                       # Talos cluster config
+├── cluster.yaml              # Cluster identity (name, endpoint, config contract) + node list
 ├── secrets.yaml              # Talos PKI bundle (ref+op:// → 1Password, vals-resolved)
 ├── schematic.yaml            # Talos Factory schematic (extensions, kernel args)
 ├── all/                      # Patches applied to every node
@@ -100,9 +101,9 @@ talos/                       # Talos cluster config, managed with topf
 
 **Secrets:** Use 1Password + External Secrets for all secrets. Store credentials in 1Password vault, sync to Kubernetes with External Secrets.
 
-**Talos config (topf):** `talos/topf.yaml` declares the cluster + nodes; layered strategic-merge patches under `all/`, `control-plane/`, `worker/`, `node/<host>/` build each machine config (applied in that order). PKI lives in `talos/secrets.yaml` as `ref+op://` references resolved via `vals`/1Password at apply time — so `op` must be authenticated when topf runs. Preview changes with `just talos diff` before `just talos apply-node <node>`.
+**Talos config:** `talos/cluster.yaml` declares the cluster + nodes. `just talos render-config <node>` generates the base for the node's role with `talosctl gen config` (pinned to the `contract` in `cluster.yaml`), then applies the strategic-merge patches under `all/`, `control-plane/`, `worker/`, `node/<host>/` in that order. `*.yaml.j2` patches are rendered with minijinja first (`node`, `schematic`, `talos_version`, `kubernetes_version`). PKI lives in `talos/secrets.yaml` as `ref+op://` references resolved via `vals`/1Password at render time, so `op` must be authenticated. Preview changes with `just talos diff` before `just talos apply-node <node>`.
 
-**Upgrades:** tuppr manages Talos and all Kubernetes components, including kubelet. Change versions only in `kubernetes/apps/system-upgrade/tuppr/upgrade/{talosupgrade,kubeupgrade}.yaml`; topf reads those manifests for bootstrap versions via vals. Run topf from the repository root. `just talos apply-node` requires completed upgrades and matching node versions so a config apply cannot bypass tuppr's upgrade sequence.
+**Upgrades:** tuppr manages Talos and all Kubernetes components, including kubelet. Change versions only in `kubernetes/apps/system-upgrade/tuppr/upgrade/{talosupgrade,kubeupgrade}.yaml`; the render reads the installer and kubelet versions from those manifests. `just talos apply-node` requires completed upgrades and matching node versions so a config apply cannot bypass tuppr's upgrade sequence.
 
 **GitOps Flow:** Push to repo → Flux detects changes → Reconciles cluster state
 

@@ -4,7 +4,7 @@ set working-directory := '..'
 set script-interpreter := ['bash', '-euo', 'pipefail']
 set shell := ['bash', '-euo', 'pipefail', '-c']
 
-topf_config := justfile_dir() / "talos" / "topf.yaml"
+cluster := justfile_dir() / "talos" / "cluster.yaml"
 
 [private]
 default:
@@ -18,19 +18,28 @@ cluster: apply credentials base apps
 [script]
 apply:
     just log info "Running stage..." "stage" "$(basename "$0")"
-    if ! topf --topfconfig "{{ topf_config }}" apply --auto-bootstrap; then
-        just log fatal "Failed to apply Talos configuration / bootstrap" "stage" "$(basename "$0")"
-    fi
+    # Fresh nodes are in maintenance mode: apply by address, without client certs.
+    for node in $(yq -r '.nodes[].host' "{{ cluster }}"); do
+        address="$(yq -e ".nodes[] | select(.host == \"$node\") | (.ip // .host)" "{{ cluster }}")"
+        if ! talosctl -n "$address" apply-config --insecure -f <(just talos render-config "$node"); then
+            just log fatal "Failed to apply Talos configuration" "stage" "$(basename "$0")" "node" "$node"
+        fi
+    done
+    cp="$(yq -e '[.nodes[] | select(.role == "control-plane") | (.ip // .host)][0]' "{{ cluster }}")"
+    just talos talosconfig
+    until op="$(talosctl --talosconfig talosconfig -e "$cp" -n "$cp" bootstrap 2>&1)" || [[ "$op" == *"AlreadyExists"* ]]; do
+        just log info "Waiting for etcd bootstrap. Retrying in 5 seconds..." "stage" "$(basename "$0")"
+        sleep 5
+    done
 
 [private]
 [script]
 credentials:
     just log info "Running stage..." "stage" "$(basename "$0")"
-    topf --topfconfig "{{ topf_config }}" talosconfig > "{{ justfile_dir() }}/talosconfig"
-    topf --topfconfig "{{ topf_config }}" kubeconfig --validity 720h > "{{ justfile_dir() }}/kubeconfig"
+    just talos credentials
     # The cluster endpoint (k8s.internal) is only reachable once Cilium announces
     # its LoadBalancer VIP, so during bootstrap target the control-plane node directly.
-    cp="$(yq -e '.nodes[] | select(.role == "control-plane") | (.ip // .host)' "{{ topf_config }}" | head -1)"
+    cp="$(yq -e '[.nodes[] | select(.role == "control-plane") | (.ip // .host)][0]' "{{ cluster }}")"
     cluster_name="$(kubectl --kubeconfig "{{ justfile_dir() }}/kubeconfig" config view -o jsonpath='{.clusters[0].name}')"
     kubectl --kubeconfig "{{ justfile_dir() }}/kubeconfig" config set-cluster "$cluster_name" --server "https://${cp}:6443"
 

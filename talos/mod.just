@@ -4,7 +4,8 @@ set script-interpreter := ['bash', '-euo', 'pipefail']
 set shell := ['bash', '-euo', 'pipefail', '-c']
 
 # Requires `op` authenticated (vals resolves ref+op:// in secrets.yaml).
-topf_config := source_directory() / "topf.yaml"
+cluster := source_directory() / "cluster.yaml"
+upgrades := "kubernetes/apps/system-upgrade/tuppr/upgrade"
 
 [private]
 default:
@@ -12,35 +13,47 @@ default:
 
 [doc('List all nodes and their live state')]
 nodes:
-    topf --topfconfig "{{ topf_config }}" nodes
+    talosctl -n "$(yq -r '[.nodes[].host] | join(",")' "{{ cluster }}")" get machinestatus
 
-[doc('Render machine configs for all nodes to a directory (default: /tmp/topf-render)')]
-render out="/tmp/topf-render":
-    topf --topfconfig "{{ topf_config }}" render -o "{{ out }}"
+[doc('Render machine configs for all nodes to a directory')]
+[script]
+render out="/tmp/talos-render":
+    mkdir -p "{{ out }}"
+    for node in $(yq -r '.nodes[].host' "{{ cluster }}"); do
+        just talos render-config "$node" > "{{ out }}/$node.yaml"
+    done
     just log info "Rendered machine configs" "out" "{{ out }}"
 
 [doc('Show the pending config diff against the live cluster (dry-run, applies nothing)')]
-diff *args:
-    topf --topfconfig "{{ topf_config }}" apply --dry-run {{ args }}
+[script]
+diff:
+    for node in $(yq -r '.nodes[].host' "{{ cluster }}"); do
+        talosctl -n "$node" apply-config --dry-run -f <(just talos render-config "$node")
+    done
 
 [confirm('Apply Talos config to ' + node + ' [y|N] ?')]
 [doc('Apply Talos config to a node (extra flags pass through, e.g. --mode=no-reboot)')]
+[script]
 apply-node node *args: _upgrades-complete
-    topf --topfconfig "{{ topf_config }}" apply --nodes-filter "{{ node }}" {{ args }}
+    talosctl -n "{{ node }}" apply-config -f <(just talos render-config "{{ node }}") {{ args }}
 
+[confirm('Apply Talos config to all nodes [y|N] ?')]
 [doc('Apply Talos config to all nodes, one at a time (extra flags pass through, e.g. --mode=no-reboot)')]
+[script]
 apply-all *args: _upgrades-complete
-    topf --topfconfig "{{ topf_config }}" apply {{ args }}
+    for node in $(yq -r '.nodes[].host' "{{ cluster }}"); do
+        talosctl -n "$node" apply-config -f <(just talos render-config "$node") {{ args }}
+    done
 
 [private]
 [script]
 _upgrades-complete:
-    context="admin@$(yq -r '.clusterName' "{{ topf_config }}")"
+    context="admin@$(yq -r '.name' "{{ cluster }}")"
     for resource in kubernetesupgrade/kubernetes talosupgrade/talos; do
         kubectl --context "$context" wait --for=jsonpath='{.status.phase}'=Completed "$resource" --timeout=1s
     done
-    kubernetes_version="$(yq -r '.spec.kubernetes.version' kubernetes/apps/system-upgrade/tuppr/upgrade/kubeupgrade.yaml)"
-    talos_version="$(yq -r '.spec.talos.version' kubernetes/apps/system-upgrade/tuppr/upgrade/talosupgrade.yaml)"
+    kubernetes_version="$(yq -r '.spec.kubernetes.version' "{{ upgrades }}/kubeupgrade.yaml")"
+    talos_version="$(yq -r '.spec.talos.version' "{{ upgrades }}/talosupgrade.yaml")"
     kubectl --context "$context" get nodes -o json | jq -e --arg kubernetes "$kubernetes_version" --arg talos "Talos ($talos_version)" \
         'all(.items[]; .status.nodeInfo.kubeletVersion == $kubernetes and .status.nodeInfo.osImage == $talos)' >/dev/null || {
         echo 'Let tuppr finish the configured upgrades before applying Talos config.' >&2
@@ -52,19 +65,53 @@ _upgrades-complete:
 reboot-node node:
     talosctl -n {{ node }} reboot -m powercycle
 
+# Generated base for the node's role, then patches in order: all/, <role>/, node/<host>/.
+# *.yaml.j2 patches are rendered with minijinja first.
 [doc('Render Talos config for a node and print it')]
 [script]
 render-config node:
-    out="$(mktemp -d)"
-    topf --topfconfig "{{ topf_config }}" render --nodes-filter "{{ node }}" -o "$out" >/dev/null
-    cat "$out/{{ node }}.yaml"
-    rm -rf "$out"
+    role="$(yq -e '.nodes[] | select(.host == "{{ node }}") | .role' "{{ cluster }}")"
+    talos_version="$(yq -e '.spec.talos.version' "{{ upgrades }}/talosupgrade.yaml")"
+    kubernetes_version="$(yq -e '.spec.kubernetes.version' "{{ upgrades }}/kubeupgrade.yaml")"
+    vars=(
+        -D "node={{ node }}"
+        -D "schematic=$(just talos schematic-id)"
+        -D "talos_version=$talos_version"
+        -D "kubernetes_version=$kubernetes_version"
+    )
+    patches=()
+    for file in talos/all/* "talos/$role"/* "talos/node/{{ node }}"/*; do
+        case "$file" in
+            *.yaml) patches+=(-p "@$file") ;;
+            *.yaml.j2) patches+=(-p "$(minijinja-cli "$file" "${vars[@]}")") ;;
+        esac
+    done
+    talosctl gen config "$(yq -e '.name' "{{ cluster }}")" "$(yq -e '.endpoint' "{{ cluster }}")" \
+        --with-secrets <(vals eval -f talos/secrets.yaml) \
+        --talos-version "$(yq -e '.contract' "{{ cluster }}")" \
+        --kubernetes-version "$kubernetes_version" \
+        --output-types "${role/control-plane/controlplane}" \
+        --with-docs=false --with-examples=false -o - |
+        talosctl machineconfig patch /dev/stdin "${patches[@]}"
+
+[doc('Write talosconfig to the repository root')]
+[script]
+talosconfig:
+    talosctl gen config "$(yq -e '.name' "{{ cluster }}")" "$(yq -e '.endpoint' "{{ cluster }}")" \
+        --with-secrets <(vals eval -f talos/secrets.yaml) \
+        --output-types talosconfig --force -o talosconfig
+    talosctl --talosconfig talosconfig config endpoint $(yq -r '.nodes[] | select(.role == "control-plane") | .host' "{{ cluster }}")
+    talosctl --talosconfig talosconfig config node $(yq -r '.nodes[].host' "{{ cluster }}")
+
+[doc('Write talosconfig and kubeconfig to the repository root')]
+[script]
+credentials: talosconfig
+    talosctl --talosconfig talosconfig -n "$(yq -r '[.nodes[] | select(.role == "control-plane") | .host][0]' "{{ cluster }}")" \
+        kubeconfig --merge=false --force kubeconfig
 
 [doc('Fetch kubeconfig and talosconfig, then restart controllers (use after a Talos apply)')]
 [script]
-kubeconfig:
-    topf --topfconfig "{{ topf_config }}" talosconfig > "{{ justfile_dir() }}/talosconfig"
-    topf --topfconfig "{{ topf_config }}" kubeconfig --validity 720h > "{{ justfile_dir() }}/kubeconfig"
+kubeconfig: credentials
     namespaces=(kube-system observability cert-manager security flux-system cnpg-system volsync-system)
     for ns in "${namespaces[@]}"; do
         if kubectl get ns "$ns" >/dev/null 2>&1; then
@@ -93,12 +140,12 @@ shutdown-node node *args:
 
 [doc('Print the resolved schematic ID')]
 schematic-id:
-    topf --topfconfig "{{ topf_config }}" schematic-ids
+    curl -sfX POST --data-binary @talos/schematic.yaml https://factory.talos.dev/schematics | jq -r '.id'
 
 [doc('Download Talos machine image')]
 [script]
 download-image version:
-    schematic="$(topf --topfconfig "{{ topf_config }}" schematic-ids | head -1)"
+    schematic="$(just talos schematic-id)"
     gum spin --title "Downloading Talos {{ version }} ..." -- \
     curl -sfL --remove-on-error --retry 5 --retry-delay 5 --retry-all-errors \
         -o "{{ source_directory() }}/talos-{{ version }}-${schematic:0:8}.iso" \
