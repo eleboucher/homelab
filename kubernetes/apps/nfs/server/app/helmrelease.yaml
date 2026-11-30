@@ -47,7 +47,7 @@ spec:
                 # "NFS4: Couldn't follow remote path" while the pod still looks healthy,
                 # and only a pod restart clears it (exportfs -ra does not).
                 for i in $(seq 1 60); do
-                  if [ -d /mnt/media/backups ] && [ -d /mnt/media/kopiur ]; then
+                  if [ -d /mnt/media/backups ]; then
                     echo "media volume is mounted, proceeding"
                     exit 0
                   fi
