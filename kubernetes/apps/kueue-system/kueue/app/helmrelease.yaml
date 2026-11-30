@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://registry.k8s.io/kueue/charts/kueue
       ref:
-        tag: 0.20.9
+        tag: 0.21.0
   interval: 1h
   values:
     enablePrometheus: true
