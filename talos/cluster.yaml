@@ -1,9 +1,9 @@
 ---
 name: homelab
 endpoint: https://k8s.internal:6443
-# Config contract for the generated base. The nodes were built on v1.14; a newer
-# contract regenerates the defaults, so bump it only alongside a reviewed diff.
-contract: v1.14
+# Config contract for the generated base. A newer contract regenerates the
+# defaults, so bump it only alongside a reviewed `just talos diff`.
+contract: v1.15
 nodes:
   - host: paris
     ip: 192.168.1.42
