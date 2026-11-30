@@ -69,6 +69,9 @@ spec:
                   # tar as root restores owners, and ids above 65535 do not exist in the pod.
                   - name: TAR_OPTIONS
                     value: --no-same-owner
+                  # pnpm hardlinks only within one filesystem; the workspace is on /shared.
+                  - name: pnpm_config_store_dir
+                    value: /shared/pnpm-store
                   - name: CARGO_BUILD_JOBS
                     value: "4"
                   - name: MAKEFLAGS
@@ -174,6 +177,8 @@ spec:
                     value: noninteractive
                   - name: TAR_OPTIONS
                     value: --no-same-owner
+                  - name: pnpm_config_store_dir
+                    value: /shared/pnpm-store
                   - name: DOCKER_HOST
                     value: tcp://localhost:2376
                   - name: DOCKER_TLS_VERIFY

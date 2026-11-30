@@ -83,6 +83,9 @@ spec:
               # tar as root restores owners, and ids above 65535 do not exist in the pod.
               - name: TAR_OPTIONS
                 value: --no-same-owner
+              # pnpm hardlinks only within one filesystem; the workspace is on /shared.
+              - name: pnpm_config_store_dir
+                value: /shared/pnpm-store
             image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:fe5147756a572204c04bdf5f78f8b84e05d32dbaa617c4bf8888f7153b521d5c
             imagePullPolicy: IfNotPresent
             name: main
@@ -112,6 +115,8 @@ spec:
                 value: noninteractive
               - name: TAR_OPTIONS
                 value: --no-same-owner
+              - name: pnpm_config_store_dir
+                value: /shared/pnpm-store
             image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:fe5147756a572204c04bdf5f78f8b84e05d32dbaa617c4bf8888f7153b521d5c
             imagePullPolicy: IfNotPresent
             name: main
@@ -219,6 +224,8 @@ spec:
                 value: noninteractive
               - name: TAR_OPTIONS
                 value: --no-same-owner
+              - name: pnpm_config_store_dir
+                value: /shared/pnpm-store
               - name: DOCKER_HOST
                 value: tcp://localhost:2376
               - name: DOCKER_TLS_VERIFY
