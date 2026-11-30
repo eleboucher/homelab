@@ -27,7 +27,6 @@ spec:
         containers:
           app:
             image:
-              # renovate: datasource=docker depName=dock.mau.dev/mautrix/whatsapp
               repository: dock.mau.dev/mautrix/whatsapp
               tag: v0.2611.0@sha256:0f44d561ea591072182ea99bebd463fa8acd0af8400eb3f9c88a90a8cc569805
             args:

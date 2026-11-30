@@ -32,7 +32,6 @@ spec:
         containers:
           app:
             image:
-              # renovate: datasource=docker depName=ghcr.io/codewithcj/sparkyfitness-server
               repository: ghcr.io/codewithcj/sparkyfitness-server
               tag: v0.16.6.3@sha256:b6a1395f02f793d61a7631b840153719a8d07e53fad32655126266b3769c4a97
             env:
@@ -67,7 +66,6 @@ spec:
                 memory: 768Mi
           mcp:
             image:
-              # renovate: datasource=docker depName=docker.io/codewithcj/sparkyfitness_mcp
               repository: docker.io/codewithcj/sparkyfitness_mcp
               tag: dev@sha256:b7045938f19a3620d07ea7707f443eb5fc95f068e76e9e8e41909e00bee69274
             env:

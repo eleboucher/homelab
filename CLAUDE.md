@@ -70,7 +70,6 @@ kubernetes/
 │   └── security/            # External Secrets
 └── components/              # Reusable Kustomize components
     ├── cnpg/                # CloudNative PG patches
-    ├── gpu/                 # GPU resource patches
     └── nfs-media/           # NFS media mount patches
 
 FluxInstance (flux-system/flux-instance) syncs kubernetes/apps directly and

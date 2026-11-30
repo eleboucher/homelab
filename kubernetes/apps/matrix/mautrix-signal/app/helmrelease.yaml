@@ -27,7 +27,6 @@ spec:
         containers:
           app:
             image:
-              # renovate: datasource=docker depName=dock.mau.dev/mautrix/signal
               repository: dock.mau.dev/mautrix/signal
               tag: v26.02.2@sha256:577e37ad5f41bfd72a236e6ab4a1b1b2d4f960890ff0767ed3b0b7cbb6817c29
             args:

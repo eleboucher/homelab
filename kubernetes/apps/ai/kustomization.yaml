@@ -12,7 +12,6 @@ resources:
   - kubectl-mcp/ks.yaml
   - kubesearch-mcp/ks.yaml
   - unifi-network-mcp/ks.yaml
-  # - llama-cpp/ks.yaml
   - llmkube/ks.yaml
   - mcp-secrets/ks.yaml
   - memini/ks.yaml

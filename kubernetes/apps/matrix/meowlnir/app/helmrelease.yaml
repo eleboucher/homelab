@@ -26,7 +26,7 @@ spec:
           reloader.stakater.com/auto: "true"
         initContainers:
           config:
-            image: &image # renovate: datasource=docker depName=dock.mau.dev/maunium/meowlnir
+            image: &image
               repository: dock.mau.dev/maunium/meowlnir
               tag: v0.2611.0@sha256:5f872ceddb96069bdef450119d762d437cda8be222ae51a53ab40dd183db2154
             command:

@@ -24,7 +24,6 @@ spec:
         containers:
           app:
             image:
-              # renovate: datasource=docker depName=mauriceboe/trek
               repository: mauriceboe/trek
               tag: 5.2.2
             env:

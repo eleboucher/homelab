@@ -15,7 +15,6 @@ spec:
   values:
     fullnameOverride: opentelemetry-collector
     image:
-      # renovate: datasource=docker depName=docker.io/otel/opentelemetry-collector-contrib
       repository: docker.io/otel/opentelemetry-collector-contrib
     mode: deployment
     replicaCount: 1
