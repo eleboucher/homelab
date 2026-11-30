@@ -24,8 +24,7 @@
     {
       "description": "Talos group",
       "groupName": "Talos",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["/installer/", "/talosctl/"],
+      "matchPackageNames": ["siderolabs/talos"],
       "group": {
         "commitMessageTopic": "{{{groupName}}} group"
       },
@@ -141,16 +140,6 @@
       }
     },
     {
-      "description": "1Password Connect group",
-      "groupName": "1Password Connect",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["/1password/"],
-      "group": {
-        "commitMessageTopic": "{{{groupName}}} group"
-      },
-      "minimumGroupSize": 2
-    },
-    {
       "description": "Toolhive group",
       "groupName": "Toolhive",
       "matchDatasources": ["docker"],
@@ -159,6 +148,46 @@
         "commitMessageTopic": "{{{groupName}}} group"
       },
       "minimumGroupSize": 2
+    },
+    {
+      "description": "Mise tools group",
+      "matchManagers": ["mise"],
+      "groupName": "mise tools",
+      "groupSlug": "mise-tools"
+    },
+    {
+      "description": "llama.cpp tags are server-vulkan-b<build>",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/ggml-org/llama.cpp"],
+      "versioning": "regex:^server-vulkan-b(?<patch>\\d+)$"
+    },
+    {
+      "description": "JuiceFS mount tags are ce-v<semver>",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.io/juicedata/mount"],
+      "versioning": "regex:^ce-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "Hold TypeScript below 7 until @pulumi/pulumi supports it",
+      "matchFileNames": ["pulumi/**"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["type/major"]
+    },
+    {
+      "matchUpdateTypes": ["minor"],
+      "addLabels": ["type/minor"]
+    },
+    {
+      "matchUpdateTypes": ["patch"],
+      "addLabels": ["type/patch"]
+    },
+    {
+      "matchUpdateTypes": ["digest"],
+      "addLabels": ["type/digest"]
     }
   ]
 }
