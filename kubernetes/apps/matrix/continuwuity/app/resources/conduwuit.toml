@@ -56,7 +56,23 @@ lockdown_public_room_directory = true
 require_auth_for_profile_requests = true
 allow_sticky_events = true
 enable_msc4495_selective_presence = true
-trusted_servers = ["codestorm.net", "starstruck.systems", "unredacted.org"]
+trusted_servers = [
+  "codestorm.net",
+  "starstruck.systems",
+  "unredacted.org",
+  "continuwuity.org",
+  "continuwuity.rocks",
+  "nexy7574.co.uk",
+  "ellis.link",
+  "gingershaped.computer",
+  "asgard.chat",
+  "maunium.net",
+  "sable.moe",
+  "nyanyamachine.dev",
+  "bo0.tz",
+  "mortebrume.eu",
+  "kubes.cloud",
+]
 
 admins_list = ["@genesixx:erwanleboucher.dev"]
 
