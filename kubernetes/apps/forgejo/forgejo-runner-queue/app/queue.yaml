@@ -8,8 +8,8 @@ metadata:
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kueue.x-k8s.io/clusterqueue_v1beta2.json
 # Shared by every runner: their capacities only bound how many tasks each one
 # fetches, this bounds how many job pods run at once. Counts requests, not limits.
-# Sized from 30d of metrics: requests are ~p90 per podspec, and 32Gi is about
-# what fits on the two nodes next to postgres (four 8Gi dind pods).
+# Sized from 30d of metrics: requests are ~p90 per podspec. Job pods only run
+# on kharkiv, so 24Gi is three 8Gi dind pods next to its other workloads.
 apiVersion: kueue.x-k8s.io/v1beta2
 kind: ClusterQueue
 metadata:
@@ -22,9 +22,9 @@ spec:
         - name: forgejo-ci
           resources:
             - name: cpu
-              nominalQuota: 14
+              nominalQuota: 12
             - name: memory
-              nominalQuota: 32Gi
+              nominalQuota: 24Gi
             # dind devices, per node from generic-device-plugin.
             - name: devic.es/tun
               nominalQuota: 16
