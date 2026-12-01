@@ -14,8 +14,6 @@ spec:
   dependsOn:
     - name: envoy-gateway
       namespace: network
-    - name: external-secrets
-      namespace: security
     - name: kanidm
       namespace: security
     - name: kopiur-repository
@@ -53,3 +51,36 @@ spec:
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 15m
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: eurooffice
+spec:
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: eurooffice
+  components:
+    - ../../../../components/postgres/pass
+  dependsOn:
+    - name: cnpg-cluster
+      namespace: database
+    - name: dragonfly
+      namespace: database
+    - name: envoy-gateway
+      namespace: network
+    - name: external-secrets
+      namespace: security
+  interval: 1h
+  path: ./kubernetes/apps/selfhosted/opencloud/eurooffice
+  postBuild:
+    substitute:
+      APP: eurooffice
+  prune: true
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: selfhosted
+  timeout: 10m

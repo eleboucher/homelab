@@ -1,0 +1,95 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: eurooffice
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.3.0
+  interval: 30m
+  values:
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      # The image starts nginx and RabbitMQ as root.
+      securityContext:
+        runAsNonRoot: false
+        runAsUser: 0
+        runAsGroup: 0
+    controllers:
+      eurooffice:
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/euro-office/documentserver
+              tag: v9.3.8@sha256:0f19cb676d48f85b826e199ac9e773ea12130f7d32bfc9a45e86aea320441b8a
+            env:
+              DB_HOST:
+                valueFrom:
+                  secretKeyRef:
+                    key: host
+                    name: eurooffice-postgres
+              DB_NAME:
+                valueFrom:
+                  secretKeyRef:
+                    key: database
+                    name: eurooffice-postgres
+              DB_PWD:
+                valueFrom:
+                  secretKeyRef:
+                    key: password
+                    name: eurooffice-postgres
+              DB_USER:
+                valueFrom:
+                  secretKeyRef:
+                    key: username
+                    name: eurooffice-postgres
+              JWT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    key: password
+                    name: eurooffice-jwt
+              REDIS_SERVER_DB: "7"
+              REDIS_SERVER_HOST: dragonfly.database.svc
+              WOPI_ENABLED: "true"
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: { path: /hosting/discovery, port: &port 80 }
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+              readiness: *probe
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: { path: /hosting/discovery, port: *port }
+                  periodSeconds: 5
+                  timeoutSeconds: 10
+                  failureThreshold: 60
+            resources:
+              requests: { cpu: 200m, memory: 1Gi }
+              limits: { memory: 4Gi }
+    route:
+      app:
+        hostnames:
+          - office.erwanleboucher.dev
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+    service:
+      app:
+        ports:
+          http:
+            port: *port
