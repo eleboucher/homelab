@@ -72,6 +72,7 @@ trusted_servers = [
   "bo0.tz",
   "mortebrume.eu",
   "kubes.cloud",
+  "hayden.moe",
 ]
 
 admins_list = ["@genesixx:erwanleboucher.dev"]
