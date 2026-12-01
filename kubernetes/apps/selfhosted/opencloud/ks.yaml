@@ -1,0 +1,53 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: opencloud
+spec:
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: opencloud
+  components:
+    - ../../../../components/kopiur/hot
+    - ../../../../components/oidc
+  dependsOn:
+    - name: envoy-gateway
+      namespace: network
+    - name: kanidm
+      namespace: security
+    - name: kopiur-repository
+      namespace: kopiur-system
+    - name: miroir
+      namespace: miroir-system
+  interval: 1h
+  path: ./kubernetes/apps/selfhosted/opencloud/app
+  postBuild:
+    substitute:
+      APP: opencloud
+      APP_NAMESPACE: selfhosted
+      KOPIUR_CAPACITY: 50Gi
+      OIDC_CALLBACK: /oidc-callback.html
+      OIDC_CLAIM_MAPS: |
+        {
+          "roles": {
+            "joinType": "array",
+            "valuesByGroup": {
+              "users@idm.erwanleboucher.dev": ["opencloudUser"],
+              "admins@idm.erwanleboucher.dev": ["opencloudAdmin"]
+            }
+          }
+        }
+      OIDC_DISPLAY_NAME: OpenCloud
+      OIDC_EXTRA_CALLBACKS: '["https://cloud.erwanleboucher.dev/", "https://cloud.erwanleboucher.dev/oidc-silent-redirect.html", "oc://android.opencloud.eu", "oc://ios.opencloud.eu"]'
+      OIDC_LOCALHOST: "true"
+      OIDC_PUBLIC_CLIENT: "true"
+      OIDC_SCOPES: '["openid", "profile", "email", "offline_access"]'
+      SUBDOMAIN: cloud
+  prune: true
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: selfhosted
+  timeout: 15m
