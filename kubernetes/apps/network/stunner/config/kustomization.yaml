@@ -7,3 +7,4 @@ resources:
   - ./externalsecret.yaml
   - ./gateway.yaml
   - ./gatewayclass.yaml
+  - ./podmonitor.yaml
