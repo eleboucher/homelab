@@ -9,7 +9,7 @@ spec:
     spec:
       url: oci://codeberg.org/towonel/charts/towonel-agent
       ref:
-        tag: 1.15.1
+        tag: 1.16.0
       verify:
         provider: cosign
         secretRef:
