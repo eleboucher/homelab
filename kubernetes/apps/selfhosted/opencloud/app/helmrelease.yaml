@@ -24,6 +24,47 @@ spec:
         seccompProfile:
           type: RuntimeDefault
     controllers:
+      eurooffice:
+        pod:
+          # The image starts nginx, PostgreSQL, RabbitMQ and Redis as root.
+          securityContext:
+            fsGroup: 0
+            runAsGroup: 0
+            runAsNonRoot: false
+            runAsUser: 0
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/euro-office/documentserver
+              tag: v9.3.8@sha256:0f19cb676d48f85b826e199ac9e773ea12130f7d32bfc9a45e86aea320441b8a
+            env:
+              JWT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    key: password
+                    name: opencloud-eurooffice-jwt
+              WOPI_ENABLED: "true"
+            probes:
+              liveness: &officeProbe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: { path: /hosting/discovery, port: &officePort 80 }
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+              readiness: *officeProbe
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet: { path: /hosting/discovery, port: *officePort }
+                  periodSeconds: 5
+                  timeoutSeconds: 10
+                  failureThreshold: 60
+            resources:
+              requests: { cpu: 200m, memory: 1Gi }
+              limits: { memory: 4Gi }
       opencloud:
         strategy: Recreate
         initContainers:
@@ -42,9 +83,17 @@ spec:
           app:
             image: *image
             env:
+              COLLABORATION_APP_ADDR: https://office.erwanleboucher.dev
+              COLLABORATION_APP_ICON: https://office.erwanleboucher.dev/web-apps/apps/documenteditor/main/resources/img/favicon.ico
+              COLLABORATION_APP_NAME: Euro-Office
+              COLLABORATION_APP_PRODUCT: OnlyOffice
+              COLLABORATION_APP_PROOF_DISABLE: "true"
+              # The collaboration service runs in-process; the proxy serves WOPI on the main domain.
+              COLLABORATION_WOPI_SRC: https://cloud.erwanleboucher.dev
               FRONTEND_READONLY_USER_ATTRIBUTES: user.onPremisesSamAccountName,user.displayName,user.mail,user.passwordProfile,user.accountEnabled,user.appRoleAssignments
               GRAPH_ASSIGN_DEFAULT_USER_ROLE: "false"
               GRAPH_USERNAME_MATCH: none
+              OC_ADD_RUN_SERVICES: collaboration
               OC_EXCLUDE_RUN_SERVICES: idp,auth-app,ocm
               OC_LOG_LEVEL: warn
               OC_OIDC_CLIENT_ID: &client opencloud
@@ -87,6 +136,75 @@ spec:
               limits: { memory: 2Gi }
             securityContext: *securityContext
     configMaps:
+      app-registry:
+        data:
+          app-registry.yaml: |
+            # Built-in defaults, with Euro-Office as default app and OOXML creation enabled.
+            app_registry:
+              mimetypes:
+              - mime_type: application/pdf
+                extension: pdf
+                name: PDF
+                description: PDF document
+              - mime_type: application/vnd.oasis.opendocument.text
+                extension: odt
+                name: Document
+                description: OpenDocument text document
+                default_app: Euro-Office
+                allow_creation: true
+              - mime_type: application/vnd.oasis.opendocument.spreadsheet
+                extension: ods
+                name: Spreadsheet
+                description: OpenDocument spreadsheet document
+                default_app: Euro-Office
+                allow_creation: true
+              - mime_type: application/vnd.oasis.opendocument.presentation
+                extension: odp
+                name: Presentation
+                description: OpenDocument presentation document
+                default_app: Euro-Office
+                allow_creation: true
+              - mime_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                extension: docx
+                name: Microsoft Word
+                description: Microsoft Word document
+                default_app: Euro-Office
+                allow_creation: true
+              - mime_type: application/vnd.openxmlformats-officedocument.wordprocessingml.form
+                extension: docxf
+                name: Form Document
+                description: Form Document
+                default_app: Euro-Office
+                allow_creation: true
+              - mime_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+                extension: xlsx
+                name: Microsoft Excel
+                description: Microsoft Excel document
+                default_app: Euro-Office
+                allow_creation: true
+              - mime_type: application/vnd.openxmlformats-officedocument.presentationml.presentation
+                extension: pptx
+                name: Microsoft PowerPoint
+                description: Microsoft PowerPoint document
+                default_app: Euro-Office
+                allow_creation: true
+              - mime_type: application/vnd.jupyter
+                extension: ipynb
+                name: Jupyter Notebook
+                description: Jupyter Notebook
+              - mime_type: text/markdown
+                extension: md
+                name: Markdown file
+                description: Markdown file
+                allow_creation: true
+              - mime_type: application/compressed-markdown
+                extension: zmd
+                name: Compressed markdown file
+                description: Compressed markdown file
+              - mime_type: application/vnd.geogebra.slides
+                extension: ggs
+                name: GeoGebra Slides
+                description: GeoGebra Slides
       csp:
         data:
           csp.yaml: |
@@ -95,9 +213,21 @@ spec:
                 - https://idm.erwanleboucher.dev/
               frame-src:
                 - https://idm.erwanleboucher.dev/
+                - https://office.erwanleboucher.dev/
+              img-src:
+                - https://office.erwanleboucher.dev/
               script-src:
                 - https://idm.erwanleboucher.dev/
     persistence:
+      app-registry:
+        type: configMap
+        identifier: app-registry
+        advancedMounts:
+          opencloud:
+            app:
+              - path: /etc/opencloud/app-registry.yaml
+                subPath: app-registry.yaml
+                readOnly: true
       csp:
         type: configMap
         identifier: csp
@@ -109,15 +239,21 @@ spec:
                 readOnly: true
       data:
         existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /etc/opencloud
-            subPath: config
-          - path: /var/lib/opencloud
-            subPath: data
+        advancedMounts:
+          opencloud:
+            init: &dataMounts
+              - path: /etc/opencloud
+                subPath: config
+              - path: /var/lib/opencloud
+                subPath: data
+            app: *dataMounts
       tmp:
         type: emptyDir
-        globalMounts:
-          - path: /tmp
+        advancedMounts:
+          opencloud:
+            init: &tmpMounts
+              - path: /tmp
+            app: *tmpMounts
     route:
       app:
         hostnames:
@@ -129,8 +265,24 @@ spec:
           - backendRefs:
               - identifier: app
                 port: *port
+      office:
+        hostnames:
+          - office.erwanleboucher.dev
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: eurooffice
+                port: *officePort
     service:
       app:
+        controller: opencloud
         ports:
           http:
             port: *port
+      eurooffice:
+        controller: eurooffice
+        ports:
+          http:
+            port: *officePort
