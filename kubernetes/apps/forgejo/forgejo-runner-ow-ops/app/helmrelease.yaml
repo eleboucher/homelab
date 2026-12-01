@@ -94,10 +94,9 @@ spec:
                   sizeLimit: 50Gi
             affinity:
               nodeAffinity:
-                preferredDuringSchedulingIgnoredDuringExecution:
-                  - weight: 100
-                    preference:
-                      matchExpressions:
+                requiredDuringSchedulingIgnoredDuringExecution:
+                  nodeSelectorTerms:
+                    - matchExpressions:
                         - key: kubernetes.io/hostname
                           operator: In
                           values:
@@ -213,10 +212,9 @@ spec:
                   sizeLimit: 50Gi
             affinity:
               nodeAffinity:
-                preferredDuringSchedulingIgnoredDuringExecution:
-                  - weight: 100
-                    preference:
-                      matchExpressions:
+                requiredDuringSchedulingIgnoredDuringExecution:
+                  nodeSelectorTerms:
+                    - matchExpressions:
                         - key: kubernetes.io/hostname
                           operator: In
                           values:
