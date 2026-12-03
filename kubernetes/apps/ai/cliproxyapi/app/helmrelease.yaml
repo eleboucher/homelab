@@ -44,7 +44,7 @@ spec:
           app:
             image:
               repository: docker.io/eceasy/cli-proxy-api
-              tag: v8.1.10@sha256:a3f676ce2cffc8075cecb2dfb9a1f532851fe36869a8d9fc3685b3e03dd09295
+              tag: v8.1.12@sha256:10faff67f15cc75e31e1720254789dc165ab4b933b51de5cfd43d1212ae14a83
             args:
               - --config
               - /etc/cliproxyapi/config.yaml
