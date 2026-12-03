@@ -62,7 +62,8 @@ spec:
     - last
     - --cache-ram
     - "0"
-    - --no-mmap
+    - --load-mode
+    - none
     - --sleep-idle-seconds
     - "300"
     - --alias
