@@ -341,7 +341,7 @@ spec:
               - path: /run/skills/homelab-commit-watcher
       mise:
         type: image
-        image: ghcr.io/jdx/mise:2026.12.0
+        image: ghcr.io/jdx/mise:2026.12.2
         advancedMounts:
           hermes:
             app:
