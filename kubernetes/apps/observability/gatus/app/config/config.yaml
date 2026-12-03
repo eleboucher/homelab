@@ -45,13 +45,6 @@ endpoints:
     conditions:
       - "[CONNECTED] == true"
 
-  - name: towonel n2
-    group: towonel
-    url: icmp://57.129.171.29
-    interval: 1m
-    conditions:
-      - "[CONNECTED] == true"
-
   - name: towonel n3
     group: towonel
     url: icmp://141.94.123.155
