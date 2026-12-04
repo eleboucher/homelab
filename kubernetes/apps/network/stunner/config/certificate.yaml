@@ -14,7 +14,7 @@ spec:
   privateKey:
     algorithm: ECDSA
     rotationPolicy: Always
-    size: 256
+    size: 384
   secretName: stunner-tls
   usages:
     - digital signature

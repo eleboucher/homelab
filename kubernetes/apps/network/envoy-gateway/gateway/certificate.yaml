@@ -14,7 +14,7 @@ spec:
     name: letsencrypt-bunny
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   secretName: "erwanleboucher-dev-tls"
   usages:
