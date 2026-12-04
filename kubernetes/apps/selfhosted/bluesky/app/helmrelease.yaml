@@ -30,7 +30,7 @@ spec:
           init-keys:
             image:
               repository: ghcr.io/haileyok/cocoon
-              tag: 0.14.4@sha256:bef4bd571dba1ea9237e94ddea0975a0e4dab196bf56e3324f942ba06b6e8cf2
+              tag: 0.15.1@sha256:af12537ea5f4e51adc0973ff9096a087d854c6e388e5a38eaad2eeb447d507bf
             command:
               - /bin/sh
               - -c
@@ -57,7 +57,7 @@ spec:
           app:
             image:
               repository: ghcr.io/haileyok/cocoon
-              tag: 0.14.4@sha256:bef4bd571dba1ea9237e94ddea0975a0e4dab196bf56e3324f942ba06b6e8cf2
+              tag: 0.15.1@sha256:af12537ea5f4e51adc0973ff9096a087d854c6e388e5a38eaad2eeb447d507bf
             workingDir: /data/cocoon
             env:
               !!merge <<: *env
