@@ -11,12 +11,9 @@ spec:
   components:
     - ../../../../components/kopiur/hot
     - ../../../../components/oidc
-    - ../../../../components/keda-http
   dependsOn:
     - name: kanidm
       namespace: security
-    - name: keda-http-add-on
-      namespace: observability
     - name: kopiur-repository
       namespace: kopiur-system
     - name: miroir
@@ -33,7 +30,6 @@ spec:
       APP: open-webui
       APP_NAMESPACE: ai
       CONTROLLER: StatefulSet
-      HTTP_SCALER_PORT: "8080"
       OIDC_CALLBACK: /oauth/oidc/callback
       OIDC_DISPLAY_NAME: Open WebUI
       SUBDOMAIN: chat
