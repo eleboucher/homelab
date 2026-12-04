@@ -67,6 +67,9 @@ spec:
       checkpoint_timeout: "15min"
       wal_compression: "zstd"
       max_locks_per_transaction: "128"
+      # Hybrid post-quantum key exchange first, classical groups as fallback.
+      # Needs OpenSSL 3.5 or later in the image.
+      ssl_groups: "X25519MLKEM768:X25519:prime256v1"
 
     extensions:
       - name: vchord
