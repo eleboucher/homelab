@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/9001/copyparty-ac
-              tag: 1.20.28
+              tag: 1.20.29
             args:
               - --rproxy=-1
             env:
