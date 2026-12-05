@@ -48,6 +48,9 @@ spec:
             probes:
               liveness:
                 enabled: true
+                path: /health
+                port: &port 6767
+                type: HTTP
                 spec:
                   failureThreshold: 5
                   periodSeconds: 30
@@ -55,7 +58,7 @@ spec:
               readiness:
                 enabled: true
                 path: /health
-                port: &port 6767
+                port: *port
                 type: HTTP
                 spec:
                   failureThreshold: 5
