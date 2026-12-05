@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/open-telemetry/opentelemetry-helm-charts/opentelemetry-collector
       ref:
-        tag: 0.184.1
+        tag: 0.184.3
   interval: 1h
   values:
     fullnameOverride: opentelemetry-collector
