@@ -36,16 +36,36 @@ spec:
               - name: TZ
                 value: "Europe/Paris"
               - name: RADARR__AUTH__METHOD
-                value: External
+                value: Oidc
               - name: RADARR__AUTH__REQUIRED
                 value: Enabled
+              - name: RADARR__AUTH__OIDCAUTHORITY
+                value: https://idm.erwanleboucher.dev/oauth2/openid/radarr
+              - name: RADARR__AUTH__OIDCCLIENTID
+                value: radarr
+              - name: RADARR__AUTH__OIDCCLIENTSECRET
+                valueFrom:
+                  secretKeyRef:
+                    name: kanidm-radarr-oidc
+                    key: client-secret
+              - name: RADARR__AUTH__OIDCUSERIDENTIFIER
+                value: "565c8455-aacb-47d5-9cf7-3fbdda096686"
+              - name: RADARR__AUTH__OIDCSCOPES
+                value: "openid profile email"
+              - name: RADARR__SERVER__TRUSTEDNETWORKS
+                value: "10.42.0.0/16,fd42::/56"
+              - name: RADARR__SERVER__ALLOWEDHOSTS
+                value: "radarr.erwanleboucher.dev,radarr,radarr.media,radarr.media.svc,radarr.media.svc.cluster.local"
             probes:
               liveness: &probes
                 enabled: true
                 custom: true
                 spec:
                   httpGet:
-                    path: /
+                    httpHeaders:
+                      - name: Host
+                        value: radarr.media
+                    path: /ping
                     port: 7878
                   initialDelaySeconds: 0
                   timeoutSeconds: 1
