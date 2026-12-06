@@ -42,6 +42,7 @@ spec:
             pass_ip = [
               '192.168.0.0/16',
               '10.0.0.0/8',
+              'fd42::/56',
             ]
 
             pass_searxng_org = false
