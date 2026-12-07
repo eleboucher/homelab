@@ -28,7 +28,7 @@ spec:
     - name: AWS_REGION
       value: us-east-1
   skipForks: true
-  image: ghcr.io/renovatebot/renovate:45.16.3
+  image: ghcr.io/renovatebot/renovate:45.17.0
   parallelism: 3
   resources:
     requests:
