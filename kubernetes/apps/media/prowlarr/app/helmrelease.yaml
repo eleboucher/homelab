@@ -30,7 +30,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/home-operations/prowlarr
-              tag: 3.1.0
+              tag: 3.2.0
             env:
               - name: TZ
                 value: "Europe/Paris"
