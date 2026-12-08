@@ -64,6 +64,14 @@ spec:
               # Search
               RAG_WEB_SEARCH_ENGINE: searxng
               SEARXNG_QUERY_URL: http://searxng.selfhosted.svc.cluster.local:8080/search?q=<query>
+              # Background tasks (titles, tags, follow-ups, queries, autocomplete)
+              ENABLE_AUTOCOMPLETE_GENERATION: true
+              SYSTEM_MODEL_EXTERNAL: claude/haiku
+              # Context compaction (models have 1M context; compact early to bound cost)
+              ENABLE_CONTEXT_COMPACTION: true
+              CONTEXT_COMPACTION_MODEL: claude/haiku
+              CONTEXT_COMPACTION_TOKEN_THRESHOLD: 200000
+              CONTEXT_COMPACTION_TOKEN_CAP: 900000
               # Websockets
               ENABLE_WEBSOCKET_SUPPORT: true
               WEBSOCKET_MANAGER: redis
