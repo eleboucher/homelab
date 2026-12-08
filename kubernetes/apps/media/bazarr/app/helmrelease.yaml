@@ -87,7 +87,7 @@ spec:
           ai-subtitle-translator:
             image:
               repository: ghcr.io/lavx/ai-subtitle-translator
-              tag: v2.1.1
+              tag: v2.2.0
             env:
               # cliproxy speaks the OpenAI API; Bazarr+'s key "Test" still calls openrouter.ai and fails.
               OPENROUTER_API_BASE: http://cliproxyapi.ai.svc.cluster.local:8317/v1
