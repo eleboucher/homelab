@@ -52,6 +52,10 @@ spec:
               OAUTH_ADMIN_ROLES: admins@idm.erwanleboucher.dev
               ENABLE_OAUTH_GROUP_MANAGEMENT: "true"
               OAUTH_GROUP_CLAIM: groups
+              # General
+              CORS_ALLOW_ORIGIN: https://chat.erwanleboucher.dev
+              DEFAULT_USER_ROLE: user
+              WEBUI_URL: https://chat.erwanleboucher.dev
               # Features
               ENABLE_LOGIN_FORM: false
               ENABLE_OLLAMA_API: true
