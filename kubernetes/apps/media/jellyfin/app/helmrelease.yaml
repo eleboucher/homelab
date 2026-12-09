@@ -104,6 +104,7 @@ spec:
           - path: /data
       transcode:
         type: emptyDir
+        sizeLimit: 50Gi
         globalMounts:
           - path: /transcode
       cache:
