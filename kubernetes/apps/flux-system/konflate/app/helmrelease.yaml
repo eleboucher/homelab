@@ -9,7 +9,7 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts/konflate
       ref:
-        tag: 0.7.0
+        tag: 0.7.2
   interval: 1h
   values:
     config:
