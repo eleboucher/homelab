@@ -29,7 +29,7 @@ spec:
           mcp:
             image:
               repository: ghcr.io/controlplaneio-fluxcd/flux-operator-mcp
-              tag: v0.64.0@sha256:b46002c29618df79b708872c9380129481afd17ad1423940cc3b16b81f4282fe
+              tag: v0.65.0@sha256:8e9ffd605058311e89f9e72f88c9f88f7bb2d858535913299a6940ab89f74008
             args:
               - serve
               - --transport=http
