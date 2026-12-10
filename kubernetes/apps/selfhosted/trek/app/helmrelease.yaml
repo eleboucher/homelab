@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: mauriceboe/trek
-              tag: 5.2.2
+              tag: 5.3.0
             env:
               ALLOWED_ORIGINS: https://travel.erwanleboucher.dev
               APP_URL: https://travel.erwanleboucher.dev
