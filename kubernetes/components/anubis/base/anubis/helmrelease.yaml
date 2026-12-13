@@ -24,6 +24,9 @@ spec:
               tag: v1.28.2
             env:
               BIND: ":8080"
+              # v1.27+ defaults to Partitioned + SameSite=None; iOS WebKit (incl. Chrome on iOS) then drops the pass cookie
+              COOKIE_PARTITIONED: "false"
+              COOKIE_SAME_SITE: Lax
               DIFFICULTY: '${ANUBIS_DIFFICULTY:="4"}'
               ED25519_PRIVATE_KEY_HEX:
                 valueFrom:
