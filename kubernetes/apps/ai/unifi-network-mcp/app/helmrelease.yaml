@@ -33,7 +33,7 @@ spec:
           mcp:
             image:
               repository: ghcr.io/sirkirby/unifi-network-mcp
-              tag: 0.53.2@sha256:ed4bde12d26624c224145db92b10e43eb2263650fb9ca79a462c10611693dbf0
+              tag: 0.58.0@sha256:b2631358378c10f7c11a04d833257ca160c2dda6607585dbe2ffd9bea9ddb5fc
             env:
               UNIFI_MCP_ALLOWED_HOSTS:
                 value: unifi-network-mcp.ai.svc.cluster.local,unifi-network-mcp,localhost,127.0.0.1
