@@ -121,7 +121,7 @@ spec:
       backup:
         accessMode: ReadWriteOnce
         size: 15Gi
-        storageClass: miroir-local
+        storageClass: miroir-replicated
         globalMounts:
           - path: /app/SparkyFitnessServer/backup
       tmp:
