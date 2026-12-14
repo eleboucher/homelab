@@ -18,11 +18,8 @@ spec:
         reloader.stakater.com/auto: "true"
       api:
         httpPort: 8080
-        imageRepository: ghcr.io/1password/connect-api
         serviceMonitor:
           enabled: true
-      sync:
-        imageRepository: ghcr.io/1password/connect-sync
   postRenderers:
     - 
       # NOTE: Instead of having the credentials mounted as a file, we inject them as env vars from the secret.
