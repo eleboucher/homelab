@@ -29,7 +29,7 @@ spec:
       rootless: true
       registry: code.forgejo.org
       repository: forgejo/forgejo
-      tag: 17.0.2-rootless
+      tag: 17.0.3-rootless
     gitea:
       metrics:
         enabled: true
