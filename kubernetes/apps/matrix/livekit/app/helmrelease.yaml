@@ -52,7 +52,7 @@ spec:
               tag: 0.11.0@sha256:72fe4465669c0cd5ebd2ade5466f6d03737543b370fc9978c80088009765f037
             env:
               LIVEKIT_URL: wss://livekit.erwanleboucher.dev
-              LIVEKIT_FULL_ACCESS_HOMESERVERS: erwanleboucher.dev
+              LIVEKIT_HS_SERVER_NAME: erwanleboucher.dev
             envFrom:
               - secretRef:
                   name: livekit-keys
