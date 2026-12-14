@@ -71,7 +71,7 @@ spec:
           main:
             image:
               repository: ghcr.io/fredrikburmester/streamystats-job-server
-              tag: v2.22.3
+              tag: v2.23.0
             env:
               !!merge <<: *env
               HOST: "::"
