@@ -15,7 +15,7 @@ rocksdb_direct_io = false
 
 # Temporary: confirm how much timeline history the gapfill path is pulling in.
 # Surfaces "Fetched N missing events" from fetch_prevs. Revert once measured.
-log = "info,conduwuit_service::rooms::event_handler=debug"
+log = "info,conduwuit_service::rooms::event_handler=debug,conduwuit_router=debug,conduwuit_api=debug,conduwuit_api::client::sync::v3::joined=info,conduwuit_api::client::sync::v3::left=info"
 
 # Perf tuning
 cache_capacity_modifier = 1.0
