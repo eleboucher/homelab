@@ -28,7 +28,7 @@ spec:
           app:
             image:
               repository: dock.mau.dev/mautrix/whatsapp
-              tag: v0.2611.0@sha256:0f44d561ea591072182ea99bebd463fa8acd0af8400eb3f9c88a90a8cc569805
+              tag: v0.2612.0@sha256:c67e6a70c020a17a5802befbddf3dd86d7a76741e4ee0a3d7b76aed834e812d8
             args:
               - -c=/data/config.yaml
               - -r=/data/registration.yaml
