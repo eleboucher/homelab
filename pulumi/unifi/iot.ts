@@ -74,8 +74,8 @@ new unifi.FirewallPolicy(
   { dependsOn: mqtt },
 );
 
-new unifi.FirewallPolicy("iot_to_gateway", {
-  name: "IoT DNS, NTP and mDNS",
+const iotToGateway = new unifi.FirewallPolicy("iot_to_gateway", {
+  name: "IoT DHCP, DNS, NTP and mDNS",
   action: "ALLOW",
   protocol: "tcp_udp",
   ipVersion: "IPV4",
@@ -84,9 +84,25 @@ new unifi.FirewallPolicy("iot_to_gateway", {
     zoneId: gateway.id,
     matchingTarget: "ANY",
     portMatchingType: "SPECIFIC",
-    port: "53,123,5353",
+    port: "53,67,123,5353",
   },
 });
+
+// The predefined IoT -> Gateway policy allows everything, including the UCG admin UI and SSH.
+new unifi.FirewallPolicy(
+  "block_iot_to_gateway",
+  {
+    name: "Block IoT to gateway",
+    action: "BLOCK",
+    protocol: "all",
+    ipVersion: "BOTH",
+    connectionStateType: "CUSTOM",
+    connectionStates: ["NEW", "INVALID"],
+    source: { zoneId: zone.id, matchingTarget: "ANY" },
+    destination: { zoneId: gateway.id, matchingTarget: "ANY" },
+  },
+  { dependsOn: iotToGateway },
+);
 
 new unifi.Nat("iot_dns_redirect", {
   description: "Redirect IoT DNS to gateway",
