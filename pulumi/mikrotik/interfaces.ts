@@ -18,12 +18,29 @@ const ethernet = ports.map(
     new routeros.InterfaceEthernet(`ethernet-${name}`, { factoryName: name, name, l2mtu: 9216 }),
 );
 
-export const bridge = new routeros.InterfaceBridge("bridge", {
-  name: "bridge",
-  adminMac: "04:F4:1C:66:38:20",
-  autoMac: false,
-  protocolMode: "rstp",
+// VLAN 20 (IoT) and 100 (Torrent) ride tagged between the UCG (sfp-sfpplus1) and the Talos nodes:
+// paris on sfp-sfpplus2, kharkiv on the bond. The other ports, the desktop on ether8 included, are
+// untagged Default only.
+const trunks = ["sfp-sfpplus1", "sfp-sfpplus2", "bond-kharkiv"];
+
+// Created before filtering is switched on, so tagged traffic is never dropped in between.
+const vlans = new routeros.InterfaceBridgeVlan("vlans-iot-torrent", {
+  bridge: "bridge",
+  vlanIds: ["20", "100"],
+  taggeds: trunks,
 });
+
+export const bridge = new routeros.InterfaceBridge(
+  "bridge",
+  {
+    name: "bridge",
+    adminMac: "04:F4:1C:66:38:20",
+    autoMac: false,
+    protocolMode: "rstp",
+    vlanFiltering: true,
+  },
+  { dependsOn: vlans },
+);
 
 const bond = new routeros.InterfaceBonding(
   "bond-kharkiv",
@@ -44,7 +61,11 @@ const bondMembers = ["ether1", "ether3"];
 for (const name of [...ports.filter((p) => !bondMembers.includes(p)), "bond-kharkiv"]) {
   new routeros.InterfaceBridgePort(
     `port-${name}`,
-    { bridge: bridge.name, interface: name },
+    {
+      bridge: "bridge",
+      interface: name,
+      frameTypes: trunks.includes(name) ? "admit-all" : "admit-only-untagged-and-priority-tagged",
+    },
     { dependsOn: [...ethernet, bond] },
   );
 }
