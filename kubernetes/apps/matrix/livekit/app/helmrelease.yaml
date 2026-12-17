@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: docker.io/livekit/livekit-server
-              tag: v1.14.1@sha256:d5156d09b1053fd51a11d4cb568031185813044ea6a93a19363705fa270b1b3c
+              tag: v1.13.11@sha256:25cd902de7cacbd5f1f779f6a6ac1eae20ba8f56b0935934ce6b0ab80d1e3d20
             env:
               LIVEKIT_CONFIG:
                 valueFrom:
