@@ -53,7 +53,7 @@ spec:
           app:
             image:
               repository: dock.mau.dev/gomuks/gomuks
-              tag: v26.11
+              tag: v26.12
             env:
               TZ: Europe/Paris
             probes:
