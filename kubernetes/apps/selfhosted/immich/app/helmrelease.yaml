@@ -19,7 +19,7 @@ spec:
           main:
             image:
               # renovate: datasource=github-releases depName=immich-app/immich
-              tag: v3.4.2
+              tag: v3.4.3
             env:
               DB_URL:
                 valueFrom:
