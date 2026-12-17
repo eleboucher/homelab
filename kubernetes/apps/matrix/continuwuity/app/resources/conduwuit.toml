@@ -55,7 +55,6 @@ allow_public_room_directory_over_federation = false
 lockdown_public_room_directory = true
 require_auth_for_profile_requests = true
 allow_sticky_events = true
-enable_msc4495_selective_presence = true
 trusted_servers = [
   "codestorm.net",
   "starstruck.systems",
@@ -102,7 +101,14 @@ msc4155 = true
 msc4174 = true
 msc4406 = true
 msc4484 = true
+msc4494 = true
+msc4495 = true
+msc4556 = true
 msc4560 = true
+msc4563 = true
+
+[global.experiments.msc2815]
+enabled = true
 
 [global.oauth]
 compatibility_mode = "hybrid"
