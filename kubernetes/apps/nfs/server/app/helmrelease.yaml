@@ -35,7 +35,7 @@ spec:
           wait-for-media:
             image:
               repository: quay.io/aminvakil/alpine-nfs-server
-              tag: latest@sha256:e4cc2b13e22264961632b664b8b16c45bcc44c11e890495052e7bbc236bfff4b
+              tag: latest@sha256:37c4f0ad6dec3228be70c0a289d77ec2faa1aa73247464e78ac456c3df8a0d6c
             command:
               - sh
               - -c
@@ -60,7 +60,7 @@ spec:
           app:
             image:
               repository: quay.io/aminvakil/alpine-nfs-server
-              tag: latest@sha256:e4cc2b13e22264961632b664b8b16c45bcc44c11e890495052e7bbc236bfff4b
+              tag: latest@sha256:37c4f0ad6dec3228be70c0a289d77ec2faa1aa73247464e78ac456c3df8a0d6c
             env:
               EXPORTS_MOUNTED: "true"
             lifecycle:
