@@ -46,15 +46,10 @@ allow_registration = false
 new_user_displayname_suffix = ""
 suspend_on_register = false
 
-allow_webpush = true
-webpush_vapid_contact = "mailto:erwanleboucher@gmail.com"
-
 url_preview_url_contains_allowlist=["*"]
-allow_legacy_media = true
 allow_public_room_directory_over_federation = false
 lockdown_public_room_directory = true
 require_auth_for_profile_requests = true
-allow_sticky_events = true
 trusted_servers = [
   "codestorm.net",
   "starstruck.systems",
