@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: couchdb
-              tag: 3.5.3
+              tag: 3.5.4
             env:
               TZ: "Europe/Paris"
             envFrom:
