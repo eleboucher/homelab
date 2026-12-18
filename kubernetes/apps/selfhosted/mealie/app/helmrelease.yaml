@@ -47,8 +47,6 @@ spec:
               SMTP_FROM_EMAIL: noreply@erwanleboucher.dev
               SMTP_AUTH_STRATEGY: NONE
               SMTP_USER: mealie@erwanleboucher.dev
-              OPENAI_BASE_URL: http://ollama.ai:11434/v1
-              OPENAI_API_KEY: mealie
               OIDC_AUTH_ENABLED: "true"
               OIDC_AUTO_REDIRECT: "true"
               OIDC_ADMIN_GROUP: admins@idm.erwanleboucher.dev

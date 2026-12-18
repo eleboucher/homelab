@@ -41,6 +41,10 @@ spec:
                     key: client-secret
               OIDC_ISSUER: https://idm.erwanleboucher.dev/oauth2/openid/sure
               OIDC_REDIRECT_URI: https://fin.erwanleboucher.dev/auth/openid_connect/callback
+              # Chat + auto-categorization via CLIProxyAPI (token from the sure secret)
+              LLM_CONTEXT_WINDOW: "32768"
+              OPENAI_MODEL: claude/haiku
+              OPENAI_URI_BASE: http://cliproxyapi.ai.svc.cluster.local:8317/v1
               ONBOARDING_STATE: open
               RAILS_ENV: production
               REDIS_URL: redis://dragonfly.database.svc:6379/6

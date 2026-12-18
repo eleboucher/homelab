@@ -75,6 +75,14 @@ spec:
               PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://localhost:3000
               PAPERLESS_TIKA_ENDPOINT: http://localhost:9998
               PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
+              # AI suggestions + document chat via CLIProxyAPI; RAG embeddings via llmkube
+              PAPERLESS_AI_ENABLED: "true"
+              PAPERLESS_AI_LLM_BACKEND: openai-like
+              PAPERLESS_AI_LLM_ENDPOINT: http://cliproxyapi.ai.svc.cluster.local:8317/v1
+              PAPERLESS_AI_LLM_MODEL: claude/haiku
+              PAPERLESS_AI_LLM_EMBEDDING_BACKEND: openai-like
+              PAPERLESS_AI_LLM_EMBEDDING_ENDPOINT: http://qwen3-embedding-0-6b.ai.svc.cluster.local:8080/v1
+              PAPERLESS_AI_LLM_EMBEDDING_MODEL: qwen3-embedding-0.6b
               # PAPERLESS_DISABLE_REGULAR_LOGIN: 1
               # PAPERLESS_REDIRECT_LOGIN_TO_SSO: 1
             envFrom:
