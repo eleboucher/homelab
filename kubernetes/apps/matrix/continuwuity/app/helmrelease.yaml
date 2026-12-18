@@ -86,7 +86,7 @@ spec:
           app:
             image:
               repository: registry.erwanleboucher.dev/eleboucher/continuwuity
-              tag: ci-21030-amd64
+              tag: 9f8999d-d7524d7
             env:
               CONDUWUIT_CONFIG: /etc/conduwuit/conduwuit.toml
               MALLOC_CONF: prof:true,prof_active:true,lg_prof_sample:19,lg_prof_interval:34,prof_prefix:/jeprof/jeprof
