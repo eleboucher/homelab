@@ -8,3 +8,4 @@ resources:
   - garage-operator/ks.yaml
   - garage/ks.yaml
   - namespace.yaml
+  - ciliumnetworkpolicy.yaml
