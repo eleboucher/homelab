@@ -16,12 +16,6 @@
   color: "#FFA500"
   description: Talos cluster config
 
-# PR-reviewer trigger label (auto-managed by misospace/pr-reviewer-action;
-# included here for documentation so reviewers can find it).
-- name: ai-review
-  color: "#7057FF"
-  description: Add to force a fresh AI review on this PR
-
 # Renovate Types
 - name: renovate/container
   color: "#027fa0"
