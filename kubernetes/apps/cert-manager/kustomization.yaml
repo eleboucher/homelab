@@ -10,3 +10,4 @@ resources:
   - webhook-bunny/ks.yaml
   - trust-manager/ks.yaml
   - namespace.yaml
+  - ciliumnetworkpolicy.yaml
