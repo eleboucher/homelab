@@ -24,7 +24,7 @@ spec:
             k8s:io.kubernetes.pod.namespace: kritika-system
             app.kubernetes.io/name: kritika
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: kguardian-system
+            k8s:io.kubernetes.pod.namespace: kguardian
             app.kubernetes.io/name: kguardian-llm-bridge
       toPorts:
         - ports:

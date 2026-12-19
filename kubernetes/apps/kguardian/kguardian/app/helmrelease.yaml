@@ -1,0 +1,46 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kguardian
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/kguardian-dev/charts/kguardian
+      ref:
+        tag: 1.29.2
+  interval: 30m
+  values:
+    ai:
+      enabled: true
+      baseUrl: http://agentgateway.ai.svc.cluster.local:8080/v1
+      mcp:
+        auth:
+          # Only the agentgateway MCP route reaches the bridge.
+          allowUnauthenticated: true
+        enabled: true
+      model: claude/sonnet
+      provider: openai
+      secret: kguardian-secret
+    broker:
+      resources:
+        limits:
+          memory: 2Gi
+    controller:
+      excludedNamespaces:
+        - kguardian
+        - kube-system
+    database:
+      persistence:
+        size: 10Gi
+        storageClassName: miroir-local
+      resources:
+        limits:
+          cpu: 4
+          memory: 1Gi
+    llmBridge:
+      replicaCount: 1
+    telemetry:
+      enabled: false

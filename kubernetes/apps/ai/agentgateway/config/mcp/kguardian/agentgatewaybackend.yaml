@@ -9,7 +9,7 @@ spec:
     targets:
       - name: kguardian
         static:
-          host: kguardian-llm-bridge.kguardian-system.svc.cluster.local
+          host: kguardian-llm-bridge.kguardian.svc.cluster.local
           path: /mcp
           port: 8080
           protocol: StreamableHTTP

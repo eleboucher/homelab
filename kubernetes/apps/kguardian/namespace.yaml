@@ -1,0 +1,11 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: _
+  labels:
+    # The controller DaemonSet is privileged (eBPF, CAP_BPF) and mounts containerd host paths.
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/enforce-version: latest
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
