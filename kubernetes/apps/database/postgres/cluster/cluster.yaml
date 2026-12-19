@@ -72,6 +72,7 @@ spec:
     parameters:
       checkpoint_timeout: "15min"
       wal_compression: "zstd"
+      max_connections: "200"
       max_locks_per_transaction: "128"
       # Hybrid post-quantum key exchange first, classical groups as fallback.
       # Needs OpenSSL 3.5 or later in the image.
