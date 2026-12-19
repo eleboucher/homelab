@@ -9,7 +9,7 @@ spec:
   description: >-
     Default-deny ingress.
     Allowed: same namespace and every namespace with a postgres or
-    dragonfly consumer (ai, automation, forgejo, home-assistant, matrix,
+    dragonfly consumer (ai, automation, forgejo, home-assistant, kritika-system, matrix,
     media, selfhosted, observability), the CNPG and dragonfly operators, and
     the host/remote-node/apiserver/health entities (probes).
   endpointSelector: {}
@@ -31,6 +31,8 @@ spec:
             k8s:io.kubernetes.pod.namespace: forgejo
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: home-assistant
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kritika-system
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: matrix
         - matchLabels:
