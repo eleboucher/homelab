@@ -20,16 +20,6 @@ spec:
     disableSchemaValidation: true
   values:
     config:
-      apps:
-        github:
-          accounts:
-            - eleboucher
-          clientId:
-            env: KRITIKA_GITHUB_CLIENT_ID
-          privateKey:
-            env: KRITIKA_GITHUB_PRIVATE_KEY
-          webhookSecret:
-            env: KRITIKA_GITHUB_WEBHOOK_SECRET
       auth:
         admin:
           password:
