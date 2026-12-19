@@ -1,0 +1,44 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: database-isolate
+  namespace: database
+spec:
+  description: >-
+    Default-deny ingress.
+    Allowed: same namespace and every namespace with a postgres or
+    dragonfly consumer (ai, automation, forgejo, home-assistant, matrix,
+    media, selfhosted, observability), the CNPG and dragonfly operators, and
+    the host/remote-node/apiserver/health entities (probes).
+  endpointSelector: {}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: database
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cnpg-system
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: dragonfly-system
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: observability
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: ai
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: automation
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: forgejo
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: home-assistant
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: matrix
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: media
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: selfhosted
+    - fromEntities:
+        - host
+        - remote-node
+        - kube-apiserver
+        - health
