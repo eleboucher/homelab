@@ -6,5 +6,4 @@ namespace: kueue-system
 
 resources:
   - namespace.yaml
-  - ciliumnetworkpolicy.yaml
   - kueue/ks.yaml

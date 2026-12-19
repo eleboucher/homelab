@@ -12,4 +12,3 @@ resources:
   - forgejo-runner-ow-ops/ks.yaml
   - forgesync/ks.yaml
   - namespace.yaml
-  - ciliumnetworkpolicy.yaml

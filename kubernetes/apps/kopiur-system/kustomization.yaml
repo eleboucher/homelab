@@ -6,5 +6,4 @@ namespace: kopiur-system
 
 resources:
   - namespace.yaml
-  - ciliumnetworkpolicy.yaml
   - kopiur/ks.yaml

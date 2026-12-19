@@ -9,4 +9,3 @@ resources:
   - kanidm/ks.yaml
   - onepassword/ks.yaml
   - namespace.yaml
-  - ciliumnetworkpolicy.yaml

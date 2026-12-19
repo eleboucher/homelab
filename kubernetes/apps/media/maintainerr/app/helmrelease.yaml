@@ -88,34 +88,6 @@ spec:
             namespace: network
         hostnames:
           - maintainerr.erwanleboucher.dev
-    networkpolicies:
-      maintainerr:
-        type: cilium
-        ingress:
-          - fromEndpoints:
-              - matchLabels:
-                  k8s:gateway.networking.k8s.io/gateway-name: envoy-internal
-                  k8s:io.kubernetes.pod.namespace: network
-              - matchLabels:
-                  k8s:app.kubernetes.io/name: dashbrr
-                  k8s:io.kubernetes.pod.namespace: media
-              - matchLabels:
-                  k8s:app.kubernetes.io/name: posteryard
-                  k8s:io.kubernetes.pod.namespace: media
-              - matchLabels:
-                  k8s:app.kubernetes.io/name: homepage
-                  k8s:io.kubernetes.pod.namespace: selfhosted
-            toPorts:
-              - ports:
-                  - port: "6246"
-                    protocol: TCP
-          - fromEndpoints:
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: observability
-          - fromEntities:
-              - host
-              - remote-node
-              - health
     persistence:
       config:
         type: persistentVolumeClaim

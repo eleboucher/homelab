@@ -13,4 +13,3 @@ resources:
   - gomuks/ks.yaml
   - 67bot/ks.yaml
   - namespace.yaml
-  - ciliumnetworkpolicy.yaml

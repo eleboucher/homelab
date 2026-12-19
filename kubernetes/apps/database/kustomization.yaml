@@ -6,6 +6,5 @@ namespace: database
 
 resources:
   - namespace.yaml
-  - ciliumnetworkpolicy.yaml
   - postgres/ks.yaml
   - dragonfly/ks.yaml

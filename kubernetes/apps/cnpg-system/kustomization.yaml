@@ -6,5 +6,4 @@ namespace: cnpg-system
 
 resources:
   - namespace.yaml
-  - ciliumnetworkpolicy.yaml
   - cloudnative-pg/ks.yaml

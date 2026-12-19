@@ -88,21 +88,6 @@ spec:
           proxy:
             port: 8192
         primary: true
-    networkpolicies:
-      flaresolverr:
-        type: cilium
-        ingress:
-          - fromEndpoints:
-              - matchLabels:
-                  k8s:app.kubernetes.io/name: prowlarr
-                  k8s:io.kubernetes.pod.namespace: media
-          - fromEndpoints:
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: observability
-          - fromEntities:
-              - host
-              - remote-node
-              - health
     persistence:
       shm:
         type: emptyDir

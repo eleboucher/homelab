@@ -82,25 +82,6 @@ spec:
             namespace: network
         hostnames:
           - profilarr.erwanleboucher.dev
-    networkpolicies:
-      profilarr:
-        type: cilium
-        ingress:
-          - fromEndpoints:
-              - matchLabels:
-                  k8s:gateway.networking.k8s.io/gateway-name: envoy-internal
-                  k8s:io.kubernetes.pod.namespace: network
-            toPorts:
-              - ports:
-                  - port: "6868"
-                    protocol: TCP
-          - fromEndpoints:
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: observability
-          - fromEntities:
-              - host
-              - remote-node
-              - health
     persistence:
       config:
         type: persistentVolumeClaim

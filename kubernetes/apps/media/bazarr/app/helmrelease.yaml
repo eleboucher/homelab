@@ -113,31 +113,6 @@ spec:
               capabilities:
                 drop:
                   - ALL
-    networkpolicies:
-      bazarr:
-        type: cilium
-        ingress:
-          - fromEndpoints:
-              - matchLabels:
-                  k8s:gateway.networking.k8s.io/gateway-name: envoy-internal
-                  k8s:io.kubernetes.pod.namespace: network
-              - matchLabels:
-                  k8s:app.kubernetes.io/name: dashbrr
-                  k8s:io.kubernetes.pod.namespace: media
-              - matchLabels:
-                  k8s:app.kubernetes.io/name: homepage
-                  k8s:io.kubernetes.pod.namespace: selfhosted
-            toPorts:
-              - ports:
-                  - port: "6767"
-                    protocol: TCP
-          - fromEndpoints:
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: observability
-          - fromEntities:
-              - host
-              - remote-node
-              - health
     persistence:
       config:
         type: persistentVolumeClaim
