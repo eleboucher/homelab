@@ -1,0 +1,136 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kritika
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/home-operations/charts/kritika
+      ref:
+        tag: 0.0.134
+  interval: 1h
+  # The postgres/pass component injects app-template values that the
+  # chart's strict values schema rejects.
+  install:
+    disableSchemaValidation: true
+  upgrade:
+    disableSchemaValidation: true
+  values:
+    config:
+      apps:
+        github:
+          accounts:
+            - eleboucher
+          clientId:
+            env: KRITIKA_GITHUB_CLIENT_ID
+          privateKey:
+            env: KRITIKA_GITHUB_PRIVATE_KEY
+          webhookSecret:
+            env: KRITIKA_GITHUB_WEBHOOK_SECRET
+      auth:
+        admin:
+          password:
+            env: KRITIKA_AUTH_ADMIN_PASSWORD
+      egress:
+        allow:
+          - "*"
+          # git.erwanleboucher.dev resolves to the LAN address of envoy-external.
+          - 192.168.69.126
+        deny:
+          - 10.42.0.0/16
+          - 10.43.0.0/16
+      forgejo:
+        home:
+          accounts:
+            - eleboucher
+          host: git.erwanleboucher.dev
+          privateKey:
+            env: KRITIKA_FORGEJO_PRIVATE_KEY
+          webhookSecret:
+            env: KRITIKA_FORGEJO_WEBHOOK_SECRET
+      providers:
+        agentgateway:
+          apiKey:
+            env: KRITIKA_AGENTGATEWAY_API_KEY
+          baseUrl: http://agentgateway.ai.svc.cluster.local:8080/v1
+          type: openai
+      review:
+        model: agentgateway/claude/opus-medium
+      trigger:
+        exclude:
+          - name: forks
+            expr: pr.fork
+      webUrl: https://kritika.erwanleboucher.dev
+    database:
+      app:
+        existingSecret: kritika-postgres-app
+        key: url
+      owner:
+        existingSecret: kritika-postgres
+        key: url
+    deploymentAnnotations:
+      secret.reloader.stakater.com/auto: "true"
+    env:
+      KRITIKA_AGENTGATEWAY_API_KEY:
+        valueFrom:
+          secretKeyRef:
+            key: key
+            name: agentgateway-kritika
+    envFrom:
+      - secretRef:
+          name: kritika-secret
+    httpRoute:
+      enabled: true
+      hostnames:
+        - kritika.erwanleboucher.dev
+      parentRefs:
+        - name: envoy-external
+          namespace: network
+    monitoring:
+      dashboards:
+        enabled: true
+        grafanaOperator:
+          enabled: true
+          matchLabels:
+            dashboards: grafana
+      prometheusRule:
+        enabled: true
+      serviceMonitor:
+        enabled: true
+    networkPolicy:
+      extraEgress:
+        # A NetworkPolicy matches pods and their own ports, not a Service's.
+        - ports:
+            - port: 8080
+              protocol: TCP
+          to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: ai
+              podSelector:
+                matchLabels:
+                  gateway.networking.k8s.io/gateway-name: agentgateway
+      postgres:
+        namespace: database
+        podSelector:
+          cnpg.io/cluster: postgres
+      type: cilium
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        memory: 512Mi
+    runner:
+      podTemplate:
+        spec:
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
+          runtimeClassName: no-host-devices

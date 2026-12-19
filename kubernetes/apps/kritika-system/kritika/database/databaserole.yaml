@@ -1,0 +1,18 @@
+---
+# The application role must not own tables or bypass row-level security; the
+# owner role (kritika-postgres, from the postgres/pass component) runs the migrations.
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: kritika-app
+spec:
+  cluster:
+    name: postgres
+  databaseRoleReclaimPolicy: retain
+  ensure: present
+  login: true
+  name: kritika_app
+  passwordSecret:
+    name: kritika-postgres-app
+  superuser: false
