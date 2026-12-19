@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: security-isolate
+  namespace: security
+spec:
+  description: >-
+    Default-deny ingress.
+    Allowed: same namespace, network (kanidm behind envoy), observability
+    scrapes, and the host/remote-node/apiserver/health entities (probes, the
+    external-secrets webhooks). onepassword-connect is only used from this
+    namespace.
+  endpointSelector: {}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: security
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: network
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: observability
+    - fromEntities:
+        - host
+        - remote-node
+        - kube-apiserver
+        - health
