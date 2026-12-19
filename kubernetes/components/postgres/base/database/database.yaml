@@ -11,3 +11,4 @@ spec:
   cluster:
     name: postgres
   extensions: ${EXTENSIONS:=${emptyArray}}
+  permissions: ${PERMISSIONS:=${emptyObject}}

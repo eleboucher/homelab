@@ -21,7 +21,9 @@ spec:
       APP: ${APP}
       OWNER: ${DATABASE_OWNER:=${APP}}
       EXTENSIONS: ${q:='}${DATABASE_EXTENSIONS:=}${q:='}
+      PERMISSIONS: ${q:='}${DATABASE_PERMISSIONS:=}${q:='}
       emptyArray: "[]"
+      emptyObject: "{}"
   prune: true
   retryInterval: 2m
   sourceRef:

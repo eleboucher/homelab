@@ -53,6 +53,10 @@ spec:
           { name: vector },
           { name: vchord }
         ]
+      # CNPG revokes CONNECT from PUBLIC on databases it creates, and kritika
+      # connects as the application role before its migrations run.
+      DATABASE_PERMISSIONS: |
+        { connect: [{ name: kritika_app }] }
   prune: true
   sourceRef:
     kind: ExternalArtifact
