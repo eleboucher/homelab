@@ -1,0 +1,27 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: cnpg-system-isolate
+  namespace: cnpg-system
+spec:
+  description: >-
+    Default-deny ingress.
+    Allowed: same namespace, scrapes from observability, the database
+    namespace (barman-cloud plugin), and the host/remote-node/apiserver/health
+    entities (probes, the CNPG admission webhooks).
+  endpointSelector: {}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cnpg-system
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: observability
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: database
+    - fromEntities:
+        - host
+        - remote-node
+        - kube-apiserver
+        - health

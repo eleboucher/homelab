@@ -6,4 +6,5 @@ namespace: system-upgrade
 
 resources:
   - ./namespace.yaml
+  - ciliumnetworkpolicy.yaml
   - ./tuppr/ks.yaml

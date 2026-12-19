@@ -18,6 +18,7 @@ resources:
   - macmini/ks.yaml
   - mikrotik-exporter/ks.yaml
   - namespace.yaml
+  - ciliumnetworkpolicy.yaml
   - node-exporter/ks.yaml
   - opentelemetry-collector/ks.yaml
   - silence-operator/ks.yaml

@@ -6,4 +6,5 @@ namespace: automation
 
 resources:
   - namespace.yaml
+  - ciliumnetworkpolicy.yaml
   - renovate-operator/ks.yaml

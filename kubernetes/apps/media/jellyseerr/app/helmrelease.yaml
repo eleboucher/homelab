@@ -78,6 +78,34 @@ spec:
         hostnames:
           - request.erwanleboucher.dev
 
+    networkpolicies:
+      jellyseerr:
+        type: cilium
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: jellyseerr-anubis
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: dashbrr
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: maintainerr
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: homepage
+                  k8s:io.kubernetes.pod.namespace: selfhosted
+            toPorts:
+              - ports:
+                  - port: "5055"
+                    protocol: TCP
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: observability
+          - fromEntities:
+              - host
+              - remote-node
+              - health
     persistence:
       config:
         type: persistentVolumeClaim

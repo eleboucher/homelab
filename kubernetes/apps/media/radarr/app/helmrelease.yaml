@@ -105,6 +105,52 @@ spec:
             namespace: network
         hostnames:
           - radarr.erwanleboucher.dev
+    networkpolicies:
+      radarr:
+        type: cilium
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:gateway.networking.k8s.io/gateway-name: envoy-internal
+                  k8s:io.kubernetes.pod.namespace: network
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: dashbrr
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: bazarr
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: jellyseerr
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: prowlarr
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: maintainerr
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: profilarr
+                  k8s:io.kubernetes.pod.namespace: media
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: autobrr
+                  k8s:io.kubernetes.pod.namespace: downloads
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: qui
+                  k8s:io.kubernetes.pod.namespace: downloads
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: homepage
+                  k8s:io.kubernetes.pod.namespace: selfhosted
+            toPorts:
+              - ports:
+                  - port: "7878"
+                    protocol: TCP
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: observability
+          - fromEntities:
+              - host
+              - remote-node
+              - health
     persistence:
       config:
         type: persistentVolumeClaim

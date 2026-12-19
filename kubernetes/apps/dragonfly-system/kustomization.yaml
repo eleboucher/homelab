@@ -6,4 +6,5 @@ namespace: dragonfly-system
 
 resources:
   - ./namespace.yaml
+  - ciliumnetworkpolicy.yaml
   - ./dragonfly-operator/ks.yaml
