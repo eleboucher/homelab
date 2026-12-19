@@ -18,3 +18,11 @@ spec:
       kind: Restore
       expr: |-
         !(status.phase in ['Resolving', 'Restoring'])
+  silences:
+    - matchers:
+        - name: alertname
+          value: Watchdog
+          matchType: "!="
+        - name: alertgroup
+          value: tuppr.*
+          matchType: "!~"
