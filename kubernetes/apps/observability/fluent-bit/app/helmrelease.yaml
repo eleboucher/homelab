@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/fluent/helm-charts/fluent-bit
       ref:
-        tag: 0.59.0
+        tag: 0.59.1
   interval: 1h
   values:
     hostNetwork: true
