@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: matrix-isolate
+  namespace: matrix
+spec:
+  description: >-
+    Default-deny ingress.
+    Allowed: same namespace (bridges), network (routes), observability
+    scrapes, ai (continuwuity), and the host/remote-node/apiserver/health
+    entities.
+  endpointSelector: {}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: matrix
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: network
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: observability
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: ai
+    - fromEntities:
+        - host
+        - remote-node
+        - kube-apiserver
+        - health
