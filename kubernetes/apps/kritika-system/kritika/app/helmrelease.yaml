@@ -36,6 +36,7 @@ spec:
         home:
           accounts:
             - eleboucher
+          audience: u:2:947c6aa7-2d7e-4e66-8783-99905db1a778
           host: git.erwanleboucher.dev
           privateKey:
             env: KRITIKA_FORGEJO_PRIVATE_KEY
