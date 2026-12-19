@@ -15,8 +15,8 @@ spec:
   path: ./kubernetes/apps/kguardian/kguardian/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kguardian-kguardian
     namespace: flux-system
   targetNamespace: kguardian
   timeout: 5m

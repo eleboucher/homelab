@@ -41,8 +41,8 @@ spec:
   path: ./kubernetes/apps/ai/agentgateway/config
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ai-agentgateway
     namespace: flux-system
   targetNamespace: ai
   timeout: 5m

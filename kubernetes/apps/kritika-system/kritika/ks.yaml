@@ -12,8 +12,8 @@ spec:
   path: ./kubernetes/apps/kritika-system/kritika/database
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kritika-system-kritika
     namespace: flux-system
   targetNamespace: database
   timeout: 5m
@@ -55,8 +55,8 @@ spec:
         ]
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kritika-system-kritika
     namespace: flux-system
   targetNamespace: kritika-system
   timeout: 5m
