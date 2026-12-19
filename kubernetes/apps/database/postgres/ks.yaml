@@ -9,6 +9,9 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: cnpg-image-catalog
+      namespace: cnpg-system
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster

@@ -31,3 +31,30 @@ spec:
     name: flux-system
     namespace: flux-system
   targetNamespace: cnpg-system
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/source.toolkit.fluxcd.io/gitrepository_v1.json
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: cnpg-artifacts
+spec:
+  interval: 1h
+  ref:
+    branch: main
+    commit: 82967fb2f8d77561627279d4b74a9a5040c2be2e
+  url: https://github.com/cloudnative-pg/artifacts
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: cnpg-image-catalog
+spec:
+  dependsOn:
+    - name: cloudnative-pg
+  interval: 1h
+  path: ./image-catalogs
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: cnpg-artifacts
