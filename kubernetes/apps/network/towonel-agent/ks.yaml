@@ -13,8 +13,8 @@ spec:
       APP_NAMESPACE: network
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-towonel-agent
     namespace: flux-system
   targetNamespace: network
   timeout: 5m

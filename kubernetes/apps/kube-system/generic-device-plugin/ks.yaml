@@ -10,8 +10,8 @@ spec:
   path: ./kubernetes/apps/kube-system/generic-device-plugin/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kube-system-generic-device-plugin
     namespace: flux-system
   targetNamespace: kube-system
   timeout: 5m

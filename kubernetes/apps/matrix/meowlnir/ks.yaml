@@ -22,8 +22,8 @@ spec:
       APP_NAMESPACE: matrix
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: matrix-meowlnir
     namespace: flux-system
   targetNamespace: matrix
   timeout: 5m

@@ -35,8 +35,8 @@ spec:
       OIDC_LEGACY_CRYPTO: "true"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-immich
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 5m

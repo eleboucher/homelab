@@ -9,8 +9,8 @@ spec:
   path: ./kubernetes/apps/ai/mcp-secrets/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ai-mcp-secrets
     namespace: flux-system
   targetNamespace: ai
   timeout: 5m

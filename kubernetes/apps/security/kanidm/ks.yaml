@@ -28,8 +28,8 @@ spec:
       APP: kanidm
       APP_NAMESPACE: security
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: security-kanidm
     namespace: flux-system
   targetNamespace: security
   timeout: 5m

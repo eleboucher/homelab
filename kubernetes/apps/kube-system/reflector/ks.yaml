@@ -9,7 +9,7 @@ spec:
   path: ./kubernetes/apps/kube-system/reflector/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kube-system-reflector
     namespace: flux-system
   targetNamespace: kube-system

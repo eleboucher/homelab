@@ -15,8 +15,8 @@ spec:
       APP: searxng
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-searxng
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 5m

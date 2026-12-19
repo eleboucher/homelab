@@ -11,7 +11,7 @@ spec:
   path: ./kubernetes/apps/observability/victoria-logs-collector/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-victoria-logs-collector
     namespace: flux-system
   targetNamespace: observability

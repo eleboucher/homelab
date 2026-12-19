@@ -10,8 +10,8 @@ spec:
   path: ./kubernetes/apps/kube-system/reloader/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kube-system-reloader
     namespace: flux-system
   targetNamespace: kube-system
   timeout: 5m

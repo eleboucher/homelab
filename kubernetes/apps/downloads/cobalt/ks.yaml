@@ -17,8 +17,8 @@ spec:
       APP_NAMESPACE: downloads
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: downloads-cobalt
     namespace: flux-system
   targetNamespace: downloads
   timeout: 5m

@@ -14,8 +14,8 @@ spec:
       APP_NAMESPACE: ai
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ai-text-embeddings-inference
     namespace: flux-system
   targetNamespace: ai
   timeout: 5m

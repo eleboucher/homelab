@@ -7,8 +7,8 @@ metadata:
 spec:
   path: ./kubernetes/apps/observability/mikrotik-exporter/app
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-mikrotik-exporter
     namespace: flux-system
   targetNamespace: observability
   interval: 10m

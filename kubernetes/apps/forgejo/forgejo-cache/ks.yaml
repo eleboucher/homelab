@@ -20,8 +20,8 @@ spec:
       APP: *app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: forgejo-forgejo-cache
     namespace: flux-system
   targetNamespace: forgejo
   timeout: 5m

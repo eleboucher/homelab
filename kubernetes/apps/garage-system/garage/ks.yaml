@@ -19,8 +19,8 @@ spec:
   path: "./kubernetes/apps/garage-system/garage/app"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: garage-system-garage
     namespace: flux-system
   targetNamespace: garage-system
   timeout: 5m

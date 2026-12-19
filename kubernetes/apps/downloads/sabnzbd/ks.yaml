@@ -25,8 +25,8 @@ spec:
       CONTROLLER: StatefulSet
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: downloads-sabnzbd
     namespace: flux-system
   targetNamespace: downloads
   timeout: 5m

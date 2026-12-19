@@ -25,8 +25,8 @@ spec:
       ANUBIS_TARGET: "http://jellyseerr.media.svc:5055"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-jellyseerr
     namespace: flux-system
   targetNamespace: media
   timeout: 5m

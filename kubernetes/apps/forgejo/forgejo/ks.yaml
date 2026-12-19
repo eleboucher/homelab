@@ -39,8 +39,8 @@ spec:
       OIDC_SCOPES: '["openid", "profile", "email", "groups", "ssh_publickeys"]'
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: forgejo-forgejo
     namespace: flux-system
   targetNamespace: forgejo
   timeout: 5m

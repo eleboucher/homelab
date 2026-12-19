@@ -9,8 +9,8 @@ spec:
   path: ./kubernetes/apps/kueue-system/kueue/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kueue-system-kueue
     namespace: flux-system
   targetNamespace: kueue-system
   timeout: 10m

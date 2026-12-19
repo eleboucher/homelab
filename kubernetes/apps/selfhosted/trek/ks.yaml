@@ -35,8 +35,8 @@ spec:
       SUBDOMAIN: travel
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-trek
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 5m

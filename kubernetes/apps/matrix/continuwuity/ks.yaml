@@ -31,8 +31,8 @@ spec:
       OIDC_SHORT_USERNAME: "true"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: matrix-continuwuity
     namespace: flux-system
   targetNamespace: matrix
   timeout: 5m

@@ -13,8 +13,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: miroir-system-miroir
     namespace: flux-system
   targetNamespace: miroir-system
   wait: true
@@ -32,8 +32,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: miroir-system-miroir
     namespace: flux-system
   targetNamespace: miroir-system
   wait: true

@@ -15,8 +15,8 @@ spec:
   path: ./kubernetes/apps/ai/cliproxyapi/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ai-cliproxyapi
     namespace: flux-system
   targetNamespace: ai
   timeout: 5m

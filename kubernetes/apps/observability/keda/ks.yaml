@@ -9,8 +9,8 @@ spec:
   path: ./kubernetes/apps/observability/keda/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-keda
     namespace: flux-system
   targetNamespace: observability
   wait: true

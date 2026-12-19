@@ -14,8 +14,8 @@ spec:
   path: ./kubernetes/apps/ai/home-assistant-mcp/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ai-home-assistant-mcp
     namespace: flux-system
   targetNamespace: ai
   timeout: 5m

@@ -11,8 +11,8 @@ spec:
   path: ./kubernetes/apps/observability/keda-http-add-on/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-keda-http-add-on
     namespace: flux-system
   targetNamespace: observability
   wait: true

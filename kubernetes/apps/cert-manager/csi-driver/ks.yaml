@@ -16,7 +16,7 @@ spec:
   path: ./kubernetes/apps/cert-manager/csi-driver/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: cert-manager-csi-driver
     namespace: flux-system
   targetNamespace: cert-manager

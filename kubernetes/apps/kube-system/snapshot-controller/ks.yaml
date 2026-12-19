@@ -10,8 +10,8 @@ spec:
   path: ./kubernetes/apps/kube-system/snapshot-controller/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kube-system-snapshot-controller
     namespace: flux-system
   targetNamespace: kube-system
   timeout: 5m

@@ -23,8 +23,8 @@ spec:
       APP_NAMESPACE: media
       ANUBIS_TARGET: "http://streamystats-frontend.media.svc:80"
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-streamystats
     namespace: flux-system
   targetNamespace: media
   timeout: 5m

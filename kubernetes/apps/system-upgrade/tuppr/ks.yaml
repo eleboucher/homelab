@@ -10,8 +10,8 @@ spec:
   prune: true
   retryInterval: 2m
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: system-upgrade-tuppr
     namespace: flux-system
   targetNamespace: system-upgrade
 ---
@@ -27,7 +27,7 @@ spec:
   path: ./kubernetes/apps/system-upgrade/tuppr/upgrade
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: system-upgrade-tuppr
     namespace: flux-system
   targetNamespace: system-upgrade

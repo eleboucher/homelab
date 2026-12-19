@@ -8,7 +8,7 @@ spec:
   path: ./kubernetes/apps/observability/drm-exporter/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-drm-exporter
     namespace: flux-system
   targetNamespace: observability

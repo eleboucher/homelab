@@ -9,8 +9,8 @@ spec:
   path: ./kubernetes/apps/security/external-secrets/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: security-external-secrets
     namespace: flux-system
   targetNamespace: security
   timeout: 5m

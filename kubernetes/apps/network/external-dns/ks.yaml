@@ -13,8 +13,8 @@ spec:
       APP_NAMESPACE: network
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-external-dns
     namespace: flux-system
   targetNamespace: network
   timeout: 5m
@@ -33,8 +33,8 @@ spec:
       APP_NAMESPACE: network
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-external-dns
     namespace: flux-system
   targetNamespace: network
   timeout: 5m

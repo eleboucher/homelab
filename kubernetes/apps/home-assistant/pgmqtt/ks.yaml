@@ -21,8 +21,8 @@ spec:
       APP_NAMESPACE: home-assistant
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: home-assistant-pgmqtt
     namespace: flux-system
   targetNamespace: home-assistant
   timeout: 5m
@@ -42,8 +42,8 @@ spec:
   path: ./kubernetes/apps/home-assistant/pgmqtt/users
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: home-assistant-pgmqtt
     namespace: flux-system
   targetNamespace: home-assistant
   timeout: 5m

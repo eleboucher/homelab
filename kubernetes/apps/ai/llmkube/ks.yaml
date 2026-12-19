@@ -9,8 +9,8 @@ spec:
   path: ./kubernetes/apps/ai/llmkube/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ai-llmkube
     namespace: flux-system
   targetNamespace: ai
   timeout: 5m
@@ -27,8 +27,8 @@ spec:
   path: ./kubernetes/apps/ai/llmkube/models
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ai-llmkube
     namespace: flux-system
   targetNamespace: ai
   timeout: 5m

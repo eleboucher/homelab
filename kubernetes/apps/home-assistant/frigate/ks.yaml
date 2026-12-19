@@ -25,8 +25,8 @@ spec:
       KOPIUR_CAPACITY: 5Gi
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: home-assistant-frigate
     namespace: flux-system
   targetNamespace: home-assistant
   timeout: 5m

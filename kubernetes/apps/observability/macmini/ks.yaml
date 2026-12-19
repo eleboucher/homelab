@@ -9,7 +9,7 @@ spec:
   path: ./kubernetes/apps/observability/macmini/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-macmini
     namespace: flux-system
   targetNamespace: observability

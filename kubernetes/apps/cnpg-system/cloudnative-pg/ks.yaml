@@ -9,8 +9,8 @@ spec:
   path: ./kubernetes/apps/cnpg-system/cloudnative-pg/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: cnpg-system-cloudnative-pg
     namespace: flux-system
   targetNamespace: cnpg-system
   timeout: 10m
@@ -27,8 +27,8 @@ spec:
   path: ./kubernetes/apps/cnpg-system/cloudnative-pg/plugin-barman-cloud
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: cnpg-system-cloudnative-pg
     namespace: flux-system
   targetNamespace: cnpg-system
 ---

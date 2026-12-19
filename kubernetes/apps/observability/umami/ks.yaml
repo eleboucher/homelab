@@ -17,7 +17,7 @@ spec:
     substitute:
       APP: *app
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-umami
     namespace: flux-system
   targetNamespace: observability

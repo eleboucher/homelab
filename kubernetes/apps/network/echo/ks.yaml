@@ -9,7 +9,7 @@ spec:
   path: ./kubernetes/apps/network/echo/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-echo
     namespace: flux-system
   targetNamespace: network

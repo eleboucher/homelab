@@ -32,8 +32,8 @@ spec:
       OIDC_SHORT_USERNAME: "true"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: downloads-autobrr
     namespace: flux-system
   targetNamespace: downloads
   timeout: 5m

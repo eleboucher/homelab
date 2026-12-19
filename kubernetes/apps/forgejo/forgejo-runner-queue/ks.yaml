@@ -12,8 +12,8 @@ spec:
   path: ./kubernetes/apps/forgejo/forgejo-runner-queue/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: forgejo-forgejo-runner-queue
     namespace: flux-system
   targetNamespace: forgejo
   timeout: 5m

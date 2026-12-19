@@ -28,8 +28,8 @@ spec:
       APP_UID: "1000"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-sparkyfitness
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 5m
@@ -51,8 +51,8 @@ spec:
   path: "./kubernetes/apps/selfhosted/sparkyfitness/app"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-sparkyfitness
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 5m

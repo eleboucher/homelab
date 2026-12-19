@@ -32,8 +32,8 @@ spec:
       SUBDOMAIN: qbit
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: downloads-qbittorrent
     namespace: flux-system
   targetNamespace: downloads
   timeout: 5m

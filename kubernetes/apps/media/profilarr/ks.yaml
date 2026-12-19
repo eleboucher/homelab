@@ -25,8 +25,8 @@ spec:
       CONTROLLER: StatefulSet
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-profilarr
     namespace: flux-system
   targetNamespace: media
   timeout: 5m

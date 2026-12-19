@@ -9,8 +9,8 @@ spec:
   path: ./kubernetes/apps/nfs/server/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: nfs-server
     namespace: flux-system
   targetNamespace: nfs
   wait: true

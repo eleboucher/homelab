@@ -26,8 +26,8 @@ spec:
       OIDC_GROUP: admins
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: matrix-gomuks
     namespace: flux-system
   targetNamespace: matrix
   timeout: 5m

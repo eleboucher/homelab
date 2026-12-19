@@ -12,7 +12,7 @@ spec:
   path: ./kubernetes/apps/observability/victoria-traces/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-victoria-traces
     namespace: flux-system
   targetNamespace: observability

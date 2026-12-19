@@ -35,8 +35,8 @@ spec:
       OIDC_SHORT_USERNAME: "true"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-mealie
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 5m

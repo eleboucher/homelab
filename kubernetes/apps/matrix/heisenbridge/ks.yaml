@@ -14,8 +14,8 @@ spec:
   path: "./kubernetes/apps/matrix/heisenbridge/app"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: matrix-heisenbridge
     namespace: flux-system
   targetNamespace: matrix
   timeout: 5m

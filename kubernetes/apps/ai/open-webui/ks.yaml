@@ -35,8 +35,8 @@ spec:
       SUBDOMAIN: chat
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: ai-open-webui
     namespace: flux-system
   targetNamespace: ai
   timeout: 5m

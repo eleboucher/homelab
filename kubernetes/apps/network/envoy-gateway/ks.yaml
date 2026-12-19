@@ -17,8 +17,8 @@ spec:
   path: "./kubernetes/apps/network/envoy-gateway/app"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-envoy-gateway
     namespace: flux-system
   targetNamespace: network
   timeout: 5m
@@ -39,8 +39,8 @@ spec:
   path: "./kubernetes/apps/network/envoy-gateway/gateway"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-envoy-gateway
     namespace: flux-system
   targetNamespace: network
   timeout: 5m

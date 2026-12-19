@@ -12,8 +12,8 @@ spec:
   path: ./kubernetes/apps/garage-system/garage-operator/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: garage-system-garage-operator
     namespace: flux-system
   targetNamespace: garage-system
   timeout: 5m

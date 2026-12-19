@@ -23,6 +23,7 @@ spec:
         - notification-controller
         - image-reflector-controller
         - image-automation-controller
+        - source-watcher
       cluster:
         networkPolicy: false
       sync:

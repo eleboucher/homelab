@@ -17,8 +17,8 @@ spec:
   path: ./kubernetes/apps/observability/silence-operator/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-silence-operator
     namespace: flux-system
   targetNamespace: observability
   timeout: 5m
@@ -39,8 +39,8 @@ spec:
   path: ./kubernetes/apps/observability/silence-operator/silences
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-silence-operator
     namespace: flux-system
   targetNamespace: observability
   timeout: 5m

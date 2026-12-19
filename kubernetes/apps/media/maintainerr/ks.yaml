@@ -23,8 +23,8 @@ spec:
       APP_NAMESPACE: media
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-maintainerr
     namespace: flux-system
   targetNamespace: media
   timeout: 5m

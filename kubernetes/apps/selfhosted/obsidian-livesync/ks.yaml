@@ -25,8 +25,8 @@ spec:
       APP_NAMESPACE: selfhosted
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-obsidian-livesync
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 5m

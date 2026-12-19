@@ -46,8 +46,8 @@ spec:
       SUBDOMAIN: cloud
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-opencloud
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 15m
@@ -79,8 +79,8 @@ spec:
       APP: eurooffice
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: selfhosted-opencloud
     namespace: flux-system
   targetNamespace: selfhosted
   timeout: 10m

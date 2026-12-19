@@ -15,8 +15,8 @@ spec:
       namespace: cert-manager
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: cert-manager-cert-manager
     namespace: flux-system
   targetNamespace: cert-manager
   timeout: 10m

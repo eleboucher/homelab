@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: artifact-generator
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/flux-system/artifact-generator/app
+  prune: true
+  retryInterval: 2m
+  # Reads the OCI source directly so a broken source-watcher can be fixed from Git
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: flux-system

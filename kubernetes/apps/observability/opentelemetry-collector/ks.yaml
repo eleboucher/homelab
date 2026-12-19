@@ -11,7 +11,7 @@ spec:
   path: ./kubernetes/apps/observability/opentelemetry-collector/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-opentelemetry-collector
     namespace: flux-system
   targetNamespace: observability

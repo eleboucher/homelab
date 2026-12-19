@@ -30,8 +30,8 @@ spec:
       OIDC_SHORT_USERNAME: "true"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: home-assistant-home-assistant
     namespace: flux-system
   targetNamespace: home-assistant
   timeout: 5m

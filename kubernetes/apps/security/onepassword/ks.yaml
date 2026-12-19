@@ -21,7 +21,7 @@ spec:
   path: ./kubernetes/apps/security/onepassword/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: security-onepassword
     namespace: flux-system
   targetNamespace: security

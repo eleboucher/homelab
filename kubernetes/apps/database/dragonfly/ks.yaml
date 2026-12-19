@@ -17,7 +17,7 @@ spec:
   path: ./kubernetes/apps/database/dragonfly/cluster
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: database-dragonfly
     namespace: flux-system
   targetNamespace: database
