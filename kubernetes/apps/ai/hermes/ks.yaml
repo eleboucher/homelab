@@ -10,6 +10,7 @@ spec:
     - ../../../../components/kopiur/hot
     - ../../../../components/oidc
   dependsOn:
+    - name: agentgateway-config
     - name: kanidm
       namespace: security
     - name: kopiur-repository

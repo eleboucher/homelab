@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/agentgateway.dev/agentgatewaybackend_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: mcp-skiplagged
+spec:
+  mcp:
+    targets:
+      - name: skiplagged
+        static:
+          host: mcp.skiplagged.com
+          path: /mcp
+          policies:
+            tls:
+              sni: mcp.skiplagged.com
+          port: 443
+          protocol: StreamableHTTP

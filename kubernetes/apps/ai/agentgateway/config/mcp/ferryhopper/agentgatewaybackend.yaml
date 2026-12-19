@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/agentgateway.dev/agentgatewaybackend_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: mcp-ferryhopper
+spec:
+  mcp:
+    targets:
+      - name: ferryhopper
+        static:
+          host: mcp.ferryhopper.com
+          path: /mcp
+          policies:
+            tls:
+              sni: mcp.ferryhopper.com
+          port: 443
+          protocol: StreamableHTTP

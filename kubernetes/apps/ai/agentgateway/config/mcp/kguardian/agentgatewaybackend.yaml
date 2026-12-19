@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/agentgateway.dev/agentgatewaybackend_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: mcp-kguardian
+spec:
+  mcp:
+    targets:
+      - name: kguardian
+        static:
+          host: kguardian-llm-bridge.kguardian-system.svc.cluster.local
+          path: /mcp
+          port: 8080
+          protocol: StreamableHTTP

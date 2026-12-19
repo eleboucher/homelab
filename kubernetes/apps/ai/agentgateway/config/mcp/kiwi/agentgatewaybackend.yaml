@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/agentgateway.dev/agentgatewaybackend_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: mcp-kiwi
+spec:
+  mcp:
+    targets:
+      - name: kiwi
+        static:
+          host: mcp.kiwi.com
+          path: /
+          policies:
+            tls:
+              sni: mcp.kiwi.com
+          port: 443
+          protocol: StreamableHTTP

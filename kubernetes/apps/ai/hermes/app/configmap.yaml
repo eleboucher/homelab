@@ -214,6 +214,10 @@ data:
         url: http://agentgateway.ai.svc.cluster.local:8081/mcp/ferryhopper
         headers:
           Authorization: "Bearer $${AGENTGATEWAY_API_KEY}"
+      kguardian:
+        url: http://agentgateway.ai.svc.cluster.local:8081/mcp/kguardian
+        headers:
+          Authorization: "Bearer $${AGENTGATEWAY_API_KEY}"
       airbnb:
         command: npx
         args:
