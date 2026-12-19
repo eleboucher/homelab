@@ -124,4 +124,6 @@ spec:
           - BPF
     socketLB:
       enabled: true
-      hostNamespaceOnly: true
+      # Per-packet service LB for pods + netkit + endpoint routes denies same-node
+      # replies under ingress policy (cilium/cilium#47913); balance at connect() instead.
+      hostNamespaceOnly: false
