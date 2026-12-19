@@ -131,6 +131,10 @@ spec:
       idleTimeout: 0s
   tls:
     minVersion: "1.2"
+    ecdhCurves:
+      - X25519MLKEM768
+      - X25519
+      - P-256
     alpnProtocols:
       - h2
       - http/1.1
