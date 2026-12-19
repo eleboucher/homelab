@@ -16,6 +16,7 @@ resources:
   - miniflux/ks.yaml
   - obsidian-livesync/ks.yaml
   - namespace.yaml
+  - ciliumnetworkpolicy.yaml
   - opencloud/ks.yaml
   - paperless/ks.yaml
   - piefed/ks.yaml
