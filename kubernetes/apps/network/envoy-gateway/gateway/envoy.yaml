@@ -115,8 +115,12 @@ spec:
       set:
         - name: X-Real-Ip
           value: "%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%"
+  connection:
+    bufferLimit: 2Mi
   http2:
     onInvalidMessage: TerminateStream
+    initialStreamWindowSize: 2Mi
+    initialConnectionWindowSize: 4Mi
   path:
     escapedSlashesAction: KeepUnchanged
   targetSelectors:
