@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts/kritika
       ref:
-        tag: 0.0.134
+        tag: 0.0.135
   interval: 1h
   # The postgres/pass component injects app-template values that the
   # chart's strict values schema rejects.
