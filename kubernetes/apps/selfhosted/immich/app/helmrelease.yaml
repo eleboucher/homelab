@@ -10,14 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/immich-app/immich-charts/immich
       ref:
-        tag: 0.13.4
+        tag: 0.14.0
   interval: 1h
-  # The chart's values schema $refs the bjw-s common schema by URL, which
-  # helm-controller refuses to resolve.
-  install:
-    disableSchemaValidation: true
-  upgrade:
-    disableSchemaValidation: true
   values:
     controllers:
       main:
