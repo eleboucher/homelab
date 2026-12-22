@@ -37,7 +37,8 @@ spec:
   resourcesUpdateStrategy: inPlace
 
   storage:
-    size: 8Gi
+    resizeInUseVolumes: false
+    size: 30Gi
     storageClass: miroir-local
 
   bootstrap:
