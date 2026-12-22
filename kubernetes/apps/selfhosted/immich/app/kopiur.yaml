@@ -13,6 +13,8 @@ spec:
     enabled: true
   files:
     ignoreRules:
+      # Database dumps, superseded by CloudNativePG backups
+      - /backups
       # Regenerable by Immich
       - /encoded-video
       - /thumbs
@@ -45,5 +47,4 @@ spec:
   policyRef:
     name: immich-library
   schedule:
-    # After Immich's 02:00 database dump
     cron: H 4 * * *

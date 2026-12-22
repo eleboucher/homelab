@@ -44,10 +44,14 @@ spec:
                     secretKeyRef:
                       name: "{{ .Release.Name }}-postgres"
                       key: url
+                # CloudNativePG backs up the database
+                IMMICH_CONFIG_BACKUP_DATABASE_ENABLED: "false"
                 IMMICH_CONFIG_FFMPEG_ACCEL: qsv
                 IMMICH_CONFIG_FFMPEG_PRESET: medium
                 IMMICH_CONFIG_FFMPEG_TARGET_RESOLUTION: "1080"
+                IMMICH_CONFIG_LIBRARY_SCAN_ENABLED: "false"
                 IMMICH_CONFIG_MACHINE_LEARNING_CLIP_MODEL_NAME: ViT-B-16-SigLIP2__webli
+                IMMICH_CONFIG_NEW_VERSION_CHECK_ENABLED: "false"
                 IMMICH_CONFIG_OAUTH_AUTO_LAUNCH: "true"
                 IMMICH_CONFIG_OAUTH_BUTTON_TEXT: Login with Kanidm
                 IMMICH_CONFIG_OAUTH_CLIENT_ID:
