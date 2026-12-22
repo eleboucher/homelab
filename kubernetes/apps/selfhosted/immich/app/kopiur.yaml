@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotpolicy_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: immich-library
+spec:
+  compression:
+    compressor: zstd
+  # The library is an NFS volume, which has no CSI snapshots
+  copyMethod: Direct
+  credentialProjection:
+    enabled: true
+  files:
+    ignoreRules:
+      # Regenerable by Immich
+      - /encoded-video
+      - /thumbs
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: miroir-replicated
+    securityContext:
+      runAsUser: 1000
+      runAsGroup: 1000
+  repository:
+    kind: ClusterRepository
+    name: ovh
+  retention:
+    keepLatest: 3
+    keepDaily: 7
+    keepWeekly: 4
+    keepMonthly: 6
+  sources:
+    - pvc:
+        name: immich-library
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotschedule_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: immich-library
+spec:
+  policyRef:
+    name: immich-library
+  schedule:
+    # After Immich's 02:00 database dump
+    cron: H 4 * * *
