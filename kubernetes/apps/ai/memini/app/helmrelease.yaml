@@ -46,6 +46,7 @@ spec:
               MEMINI_EMBED_MAX_CONCURRENCY: "2"
               MEMINI_RERANK: http://qwen3-reranker-0-6b.ai.svc.cluster.local:8080/v1
               MEMINI_RERANK_MODEL: qwen3-reranker-0.6b
+              MEMINI_RERANK_POOL: "25"
               MEMINI_RERANK_MAX_DOC_CHARS: "4000"
               MEMINI_POSTGRES_DSN:
                 valueFrom:
