@@ -25,6 +25,8 @@ spec:
       name: kopiur-ovh-s3-secret
       namespace: kopiur-system
       key: KOPIA_PASSWORD
+  health:
+    indexBlobWarnThreshold: 4000
   maintenance:
     schedule:
       quick:
