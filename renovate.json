@@ -125,6 +125,15 @@
       }
     },
     {
+      "description": "Immich group: server and machine-learning must run the same version",
+      "groupName": "immich",
+      "matchPackageNames": ["immich-app/immich", "ghcr.io/immich-app/immich-machine-learning"],
+      "group": {
+        "commitMessageTopic": "{{{groupName}}} group"
+      },
+      "minimumGroupSize": 2
+    },
+    {
       "description": "Toolhive group",
       "groupName": "Toolhive",
       "matchDatasources": ["docker"],
