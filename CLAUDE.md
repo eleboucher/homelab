@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 GitOps-managed Kubernetes homelab running a media server stack (Jellyfin, Sonarr, Radarr, etc.), home automation, and observability infrastructure. Two-node cluster using Talos Linux with Flux CD for GitOps.
 
-**Stack:** Talos Linux → Kubernetes v1.35 → Flux CD → Helm/Kustomize
+**Stack:** Talos Linux → Kubernetes v1.38 → Flux CD → Helm/Kustomize
 
 ## Common Commands
 
