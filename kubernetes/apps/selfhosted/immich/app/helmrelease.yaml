@@ -19,16 +19,7 @@ spec:
           main:
             image:
               # renovate: datasource=github-releases depName=immich-app/immich
-              tag: v4.0.0
-            env:
-              DB_URL:
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Release.Name }}-postgres"
-                    key: url
-              REDIS_DBINDEX: "3"
-              REDIS_HOSTNAME: dragonfly.database.svc
-              REDIS_PORT: "6379"
+              tag: v4.0.1
 
     immich:
       metrics:
@@ -48,6 +39,17 @@ spec:
           containers:
             main:
               env:
+                DB_URL:
+                  valueFrom:
+                    secretKeyRef:
+                      name: "{{ .Release.Name }}-postgres"
+                      key: url
+                IMMICH_CONFIG_FFMPEG_ACCEL: qsv
+                IMMICH_CONFIG_FFMPEG_PRESET: medium
+                IMMICH_CONFIG_FFMPEG_TARGET_RESOLUTION: "1080"
+                IMMICH_CONFIG_MACHINE_LEARNING_CLIP_MODEL_NAME: ViT-B-16-SigLIP2__webli
+                IMMICH_CONFIG_OAUTH_AUTO_LAUNCH: "true"
+                IMMICH_CONFIG_OAUTH_BUTTON_TEXT: Login with Kanidm
                 IMMICH_CONFIG_OAUTH_CLIENT_ID:
                   valueFrom:
                     secretKeyRef:
@@ -63,11 +65,16 @@ spec:
                 IMMICH_CONFIG_OAUTH_SCOPE: openid email profile groups
                 IMMICH_CONFIG_PASSKEY_ENABLED: "false"
                 IMMICH_CONFIG_PASSWORD_LOGIN_ENABLED: "false"
+                IMMICH_CONFIG_SERVER_EXTERNAL_DOMAIN: https://photos.erwanleboucher.dev
+                REDIS_DBINDEX: "3"
+                REDIS_HOSTNAME: dragonfly.database.svc
+                REDIS_PORT: "6379"
               resources:
                 requests:
                   cpu: 11m
                   memory: 1Gi
                 limits:
+                  devic.es/dri-render: 1
                   memory: 2560Mi
 
     machine-learning:
@@ -77,12 +84,16 @@ spec:
 
           containers:
             main:
+              image:
+                # renovate: datasource=docker depName=ghcr.io/immich-app/immich-machine-learning
+                tag: v4.0.1-openvino
               resources:
                 requests:
                   cpu: 10m
                   memory: 512Mi
                 limits:
-                  memory: 2Gi
+                  devic.es/dri-render: 1
+                  memory: 6Gi
       persistence:
         cache:
           type: persistentVolumeClaim
