@@ -20,6 +20,11 @@ spec:
             image:
               # renovate: datasource=github-releases depName=immich-app/immich
               tag: v4.0.1
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - NET_RAW
 
     immich:
       metrics:
@@ -44,6 +49,7 @@ spec:
                     secretKeyRef:
                       name: "{{ .Release.Name }}-postgres"
                       key: url
+                IMMICH_ALLOW_SETUP: "false"
                 # CloudNativePG backs up the database
                 IMMICH_CONFIG_BACKUP_DATABASE_ENABLED: "false"
                 IMMICH_CONFIG_FFMPEG_ACCEL: qsv
@@ -70,6 +76,7 @@ spec:
                 IMMICH_CONFIG_PASSKEY_ENABLED: "false"
                 IMMICH_CONFIG_PASSWORD_LOGIN_ENABLED: "false"
                 IMMICH_CONFIG_SERVER_EXTERNAL_DOMAIN: https://photos.erwanleboucher.dev
+                IMMICH_LOG_FORMAT: json
                 REDIS_DBINDEX: "3"
                 REDIS_HOSTNAME: dragonfly.database.svc
                 REDIS_PORT: "6379"
