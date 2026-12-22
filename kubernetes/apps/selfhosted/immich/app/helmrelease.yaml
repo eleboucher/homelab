@@ -47,6 +47,22 @@ spec:
 
           containers:
             main:
+              env:
+                IMMICH_CONFIG_OAUTH_CLIENT_ID:
+                  valueFrom:
+                    secretKeyRef:
+                      name: kanidm-immich-oidc
+                      key: client-id
+                IMMICH_CONFIG_OAUTH_CLIENT_SECRET:
+                  valueFrom:
+                    secretKeyRef:
+                      name: kanidm-immich-oidc
+                      key: client-secret
+                IMMICH_CONFIG_OAUTH_ENABLED: "true"
+                IMMICH_CONFIG_OAUTH_ISSUER_URL: https://idm.erwanleboucher.dev/oauth2/openid/immich
+                IMMICH_CONFIG_OAUTH_SCOPE: openid email profile groups
+                IMMICH_CONFIG_PASSKEY_ENABLED: "false"
+                IMMICH_CONFIG_PASSWORD_LOGIN_ENABLED: "false"
               resources:
                 requests:
                   cpu: 11m
