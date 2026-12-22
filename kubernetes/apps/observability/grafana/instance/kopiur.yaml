@@ -30,6 +30,12 @@ spec:
         name: grafana-pvc
   staging:
     storageClassName: miroir-local
+  verification:
+    quick:
+      schedule:
+        cron: 0 5 * * 0
+        jitter: 4h
+    successExpr: stats.files > 0 && stats.errors == 0
   volumeSnapshotClassName: miroir-snap
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotschedule_v1alpha1.json

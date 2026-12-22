@@ -25,6 +25,8 @@ spec:
       APP: sparkyfitness
       APP_NAMESPACE: selfhosted
       KOPIUR_CAPACITY: 15Gi
+      # The volume is legitimately empty: the data lives in Postgres
+      KOPIUR_VERIFY_EXPR: stats.errors == 0
       APP_UID: "1000"
   prune: true
   sourceRef:

@@ -29,4 +29,16 @@ spec:
   sources:
     - pvc:
         name: ${APP}
+  verification:
+    deep:
+      capacity: ${KOPIUR_CAPACITY:=5Gi}
+      schedule:
+        cron: 0 10 1 * *
+        jitter: 8h
+      storageClassName: miroir-local
+    quick:
+      schedule:
+        cron: 0 5 * * 0
+        jitter: 4h
+    successExpr: ${KOPIUR_VERIFY_EXPR:=stats.files > 0 && stats.errors == 0}
   volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=miroir-snap}
