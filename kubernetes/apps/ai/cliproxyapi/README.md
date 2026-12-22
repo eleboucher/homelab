@@ -11,10 +11,10 @@ Anthropic API under these aliases:
 
 | Alias                | Model               | Default effort |
 | -------------------- | ------------------- | -------------- |
-| `claude/opus-low`    | `claude-opus-5-5`   | low            |
-| `claude/opus-medium` | `claude-opus-5-5`   | medium         |
-| `claude/opus-high`   | `claude-opus-5-5`   | high           |
-| `claude/sonnet`      | `claude-sonnet-5-5` | model default  |
+| `claude/opus-low`    | `claude-opus-5-6`   | low            |
+| `claude/opus-medium` | `claude-opus-5-6`   | medium         |
+| `claude/opus-high`   | `claude-opus-5-6`   | high           |
+| `claude/sonnet`      | `claude-sonnet-5-6` | model default  |
 | `claude/haiku`       | `claude-haiku-5-5`  | model default  |
 | `claude/fable`       | `claude-fable-5-2`  | model default  |
 
