@@ -94,6 +94,10 @@ spec:
               - name: allow-claude
                 user_agent_regex: (?i)claude|octokit
                 action: ALLOW
+              # Requests from a second client IP (IPv6 privacy addresses) fail the pass check and clear the cookie
+              - name: allow-static-assets
+                path_regex: ^/(assets/|manifest\.json$)
+                action: ALLOW
               - import: (data)/meta/default-config.yaml
             store:
               backend: valkey
