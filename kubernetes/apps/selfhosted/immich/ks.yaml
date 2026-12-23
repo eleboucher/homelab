@@ -33,7 +33,7 @@ spec:
         ]
       OIDC_DISPLAY_NAME: "Immich"
       OIDC_CALLBACK: /auth/login
-      OIDC_EXTRA_CALLBACKS: '["app.immich:///oauth-callback", "https://photos.erwanleboucher.dev/user-settings"]'
+      OIDC_EXTRA_CALLBACKS: ', "app.immich:///oauth-callback", "https://photos.erwanleboucher.dev/user-settings"'
       OIDC_LEGACY_CRYPTO: "true"
   prune: true
   sourceRef:
