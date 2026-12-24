@@ -1,0 +1,6 @@
+# ZFS ARC (capped at 8GiB in schematic.yaml) lives outside kubepods, so kubelet
+# doesn't account for it.
+apiVersion: v1alpha1
+kind: WorkloadResourceConfig
+reserved:
+  memory: 4GiB

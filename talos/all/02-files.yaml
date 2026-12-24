@@ -27,10 +27,6 @@ apiVersion: v1alpha1
 kind: CRICustomizationConfig
 name: containerd
 content: |
-  [plugins]
-    [plugins."io.containerd.grpc.v1.cri"]
-      enable_unprivileged_ports = true
-      enable_unprivileged_icmp = true
   [plugins."io.containerd.cri.v1.images"]
     discard_unpacked_layers = false
   [plugins."io.containerd.cri.v1.runtime"]
