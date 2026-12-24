@@ -38,8 +38,8 @@ spec:
           app:
             image:
               repository: git.sable.moe/sableclient/67bot
-              tag: "main-006cff7-1797853704" # {"$imagepolicy": "matrix:67bot:tag"}
-              digest: sha256:eedc8ba3587e1cb3f603388f9d33b60041897b684507698347395aef3fb4a66a # {"$imagepolicy": "matrix:67bot:digest"}
+              tag: "main-0d404f2-1798107090" # {"$imagepolicy": "matrix:67bot:tag"}
+              digest: sha256:978457d6f10caa4944f3719b6e55f73bd32813d6eba9371ccdcdfebd08c18aaf # {"$imagepolicy": "matrix:67bot:digest"}
             env:
               FORGEJO_TOKEN:
                 valueFrom:
