@@ -5,7 +5,7 @@ kind: ScheduledBackup
 metadata:
   name: postgres-backup
 spec:
-  schedule: "6 30 0 * * *" # 6h30 everyday
+  schedule: "0 30 6 * * *" # 6h30 everyday, first field is seconds
   backupOwnerReference: self
   cluster:
     name: postgres
