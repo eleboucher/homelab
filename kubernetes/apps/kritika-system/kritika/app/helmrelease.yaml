@@ -40,6 +40,8 @@ spec:
           host: git.erwanleboucher.dev
           privateKey:
             env: KRITIKA_FORGEJO_PRIVATE_KEY
+          # Integration with read:repository only, so runner pods never hold a writable token.
+          runnerAudience: u:2:7a8e36fb-a83d-4225-8133-32b7743dfd2c
           webhookSecret:
             env: KRITIKA_FORGEJO_WEBHOOK_SECRET
       providers:
