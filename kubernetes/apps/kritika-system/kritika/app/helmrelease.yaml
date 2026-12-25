@@ -24,6 +24,20 @@ spec:
         admin:
           password:
             env: KRITIKA_AUTH_ADMIN_PASSWORD
+        oidc:
+          clientId:
+            env: KRITIKA_OIDC_CLIENT_ID
+          clientSecret:
+            env: KRITIKA_OIDC_CLIENT_SECRET
+          issuer: https://idm.erwanleboucher.dev/oauth2/openid/kritika
+          name: Kanidm
+          roleMappingExpr: "'admins@idm.erwanleboucher.dev' in roles ? 'admin' : ''"
+          rolesClaim: groups
+          scopes:
+            - openid
+            - profile
+            - email
+            - groups
       egress:
         allow:
           - "*"
@@ -72,6 +86,16 @@ spec:
           secretKeyRef:
             key: key
             name: agentgateway-kritika
+      KRITIKA_OIDC_CLIENT_ID:
+        valueFrom:
+          secretKeyRef:
+            key: client-id
+            name: kanidm-kritika-oidc
+      KRITIKA_OIDC_CLIENT_SECRET:
+        valueFrom:
+          secretKeyRef:
+            key: client-secret
+            name: kanidm-kritika-oidc
     envFrom:
       - secretRef:
           name: kritika-secret
