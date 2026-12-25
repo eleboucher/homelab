@@ -11,6 +11,15 @@
   "rebaseWhen": "conflicted",
   "customManagers": [
     {
+      "description": "Tool versions pinned in .kritika.yaml",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.kritika\\.yaml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s*aqua:[^:\\s]+: (?<currentValue>\\S+)"
+      ],
+      "versioningTemplate": "semver"
+    },
+    {
       "customType": "regex",
       "managerFilePatterns": ["/\\.yaml(?:\\.j2)?$/"],
       "matchStrings": [
