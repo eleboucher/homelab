@@ -14,7 +14,7 @@ spec:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog
     name: postgresql-standard-trixie
-    major: 18
+    major: 19
 
   certificates:
     serverTLSSecret: postgres-server-cert
@@ -49,6 +49,8 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: &store ovh-store
+        # pg_upgrade resets the timeline, so each major needs its own archive
+        serverName: &server postgres-pg19
 
   externalClusters:
     - name: *src
@@ -56,7 +58,7 @@ spec:
         name: *plugin
         parameters:
           barmanObjectName: *store
-          serverName: postgres
+          serverName: *server
 
   monitoring:
     enablePodMonitor: true
@@ -73,7 +75,8 @@ spec:
       checkpoint_timeout: "15min"
       wal_compression: "zstd"
       max_connections: "200"
-      max_locks_per_transaction: "128"
+      # PostgreSQL 19 needs twice the old value for the same capacity
+      max_locks_per_transaction: "256"
       # Hybrid post-quantum key exchange first, classical groups as fallback.
       # Needs OpenSSL 3.5 or later in the image.
       ssl_groups: "X25519MLKEM768:X25519:prime256v1"
@@ -82,4 +85,4 @@ spec:
       # PGSTY fork: TensorChord has no PostgreSQL 19 build
       - name: vchord
         image:
-          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-18@sha256:4d9b1d96766b90ca7b81627f7487b1425661daa1cb701ce0e1d42eedd2ca5b32
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19@sha256:b153163e0c6d131f946849c9fb18b4e40bd5da375d83585a0bcc45af84c0893f
