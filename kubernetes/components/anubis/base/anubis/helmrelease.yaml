@@ -70,6 +70,7 @@ spec:
                 memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
               capabilities:
                 drop:
                   - ALL
@@ -135,9 +136,10 @@ spec:
               - import: (data)/apps/gitea-rss-feeds.yaml
               - import: (data)/clients/git.yaml
               - import: (data)/clients/docker-client.yaml
+              # Forgejo is crawled through its API; the other apps have clients without a token
               - name: allow-api
-                path_regex: ^/api/.*
                 action: ALLOW
+                expression: path.startsWith("/api/") && (host != "git.erwanleboucher.dev" || "Authorization" in headers)
               - name: allow-opencode
                 user_agent_regex: (?i)opencode
                 action: ALLOW
