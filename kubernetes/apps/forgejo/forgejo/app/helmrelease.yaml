@@ -51,6 +51,9 @@ spec:
         ui.meta:
           AUTHOR: Erwan Leboucher
           DESCRIPTION: "Erwan's Forge"
+        # Only external addresses are allowed by default; kritika is on envoy-internal.
+        authorized_integration:
+          ALLOWED_DOMAINS: kritika.erwanleboucher.dev
         cron.archive_cleanup:
           ENABLED: true
           RUN_AT_START: true
