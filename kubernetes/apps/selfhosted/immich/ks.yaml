@@ -27,7 +27,7 @@ spec:
       DATABASE_EXTENSIONS: |
         [
           { name: vector },
-          { name: vchord },
+          { name: vchord, version: "1.5.0" },
           { name: cube },
           { name: earthdistance }
         ]

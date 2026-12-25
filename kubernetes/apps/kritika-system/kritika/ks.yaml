@@ -51,7 +51,7 @@ spec:
       DATABASE_EXTENSIONS: |
         [
           { name: vector },
-          { name: vchord }
+          { name: vchord, version: "1.5.0" }
         ]
       # CNPG revokes CONNECT from PUBLIC on databases it creates, and kritika
       # connects as the application role before its migrations run.
