@@ -15,6 +15,21 @@ spec:
       secretSelector:
         matchLabels:
           agentgateway.dev/api-key: llm
+    authorization:
+      action: Require
+      policy:
+        matchExpressions:
+          # Hermes may use every model; the other clients only the one they are configured with.
+          - >-
+            apiKey.client != "kritika" ||
+            (request.method == "GET" && (request.path == "/v1/models" || request.path.startsWith("/v1/models/"))) ||
+            (request.method == "POST" && request.path == "/v1/chat/completions" &&
+            llm.requestModel == "claude/opus-medium")
+          - >-
+            apiKey.client != "kguardian" ||
+            (request.method == "GET" && (request.path == "/v1/models" || request.path.startsWith("/v1/models/"))) ||
+            (request.method == "POST" && request.path == "/v1/chat/completions" &&
+            llm.requestModel == "claude/sonnet")
     rateLimit:
       local:
         # Token budget per client, to cap runaway agent loops.
@@ -39,3 +54,34 @@ spec:
       mode: Strict
       secretRef:
         name: agentgateway-client-hermes
+    rateLimit:
+      conditional:
+        # Tool calls per client per tool, to stop repeated tool-call loops.
+        - condition: mcp.methodName == "tools/call"
+          policy:
+            local:
+              - key: apiKey.client + "/" + mcp.tool.name
+                requests: 30
+                unit: Minutes
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/agentgateway.dev/agentgatewaypolicy_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: agentgateway-telemetry
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: agentgateway
+  frontend:
+    accessLog:
+      attributes:
+        add:
+          - expression: apiKey.client
+            name: llm.client
+    metrics:
+      attributes:
+        add:
+          - expression: apiKey.client
+            name: llm_client
