@@ -46,6 +46,11 @@ spec:
         deny:
           - 10.42.0.0/16
           - 10.43.0.0/16
+      embedding:
+        dims: 1024
+        # The server rejects inputs over 4096 tokens, which fails the whole batch.
+        maxItemChars: 4500
+        model: embedding/qwen3-embedding-0.6b
       forgejo:
         home:
           accounts:
@@ -63,6 +68,11 @@ spec:
           apiKey:
             env: KRITIKA_AGENTGATEWAY_API_KEY
           baseUrl: http://agentgateway.ai.svc.cluster.local:8080/v1
+          type: openai
+        embedding:
+          apiKey:
+            env: KRITIKA_EMBEDDING_API_KEY
+          baseUrl: http://qwen3-embedding-0-6b.ai.svc.cluster.local:8080/v1
           type: openai
       review:
         model: agentgateway/claude/opus-medium
@@ -86,6 +96,9 @@ spec:
           secretKeyRef:
             key: key
             name: agentgateway-kritika
+      # The embedding server takes no key, but kritika requires one.
+      KRITIKA_EMBEDDING_API_KEY:
+        value: unused
       KRITIKA_OIDC_CLIENT_ID:
         valueFrom:
           secretKeyRef:
@@ -130,6 +143,12 @@ spec:
               podSelector:
                 matchLabels:
                   gateway.networking.k8s.io/gateway-name: agentgateway
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: ai
+              podSelector:
+                matchLabels:
+                  app: qwen3-embedding-0.6b
       postgres:
         namespace: database
         podSelector:
