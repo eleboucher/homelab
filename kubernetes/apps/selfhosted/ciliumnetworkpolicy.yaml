@@ -8,7 +8,7 @@ metadata:
 spec:
   description: >-
     Default-deny ingress.
-    Allowed: same namespace, network, observability, ai (searxng), and the
+    Allowed: same namespace, network, observability, ai (searxng), dragonfly-system (operator), and the
     host/remote-node/apiserver/health entities. forgejo and security may reach
     smtp-relay on 25 only.
   endpointSelector: {}
@@ -22,6 +22,8 @@ spec:
             k8s:io.kubernetes.pod.namespace: observability
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: ai
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: dragonfly-system
     - fromEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: forgejo
