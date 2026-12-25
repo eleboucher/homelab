@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: external-secrets-rules
+spec:
+  groups:
+    - name: external-secrets
+      rules:
+        - alert: ExternalSecretSyncError
+          expr: |
+            externalsecret_status_condition{status="False", condition!="Deleted"} == 1
+          for: 5m
+          annotations:
+            description: "Check it with: kubectl describe externalsecret {{ $labels.name }} -n {{ $labels.exported_namespace }}"
+            summary: "External secret {{ $labels.exported_namespace }}/{{ $labels.name }} failed to sync."
+          labels:
+            severity: warning
