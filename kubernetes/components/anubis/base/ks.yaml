@@ -14,8 +14,8 @@ spec:
     substitute:
       APP: *app
       APP_NAMESPACE: ${APP_NAMESPACE}
+      ANUBIS_DOMAIN: ${ANUBIS_DOMAIN}
       ANUBIS_TARGET: ${ANUBIS_TARGET}
-      ANUBIS_DIFFICULTY: '${ANUBIS_DIFFICULTY:="4"}'
   prune: true
   retryInterval: 2m
   sourceRef:

@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: *app
       APP_NAMESPACE: media
+      ANUBIS_DOMAIN: streamystats.erwanleboucher.dev
       ANUBIS_TARGET: "http://streamystats-frontend.media.svc:80"
   sourceRef:
     kind: ExternalArtifact

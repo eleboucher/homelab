@@ -30,6 +30,7 @@ spec:
     substitute:
       APP: forgejo
       KOPIUR_CAPACITY: 50Gi
+      ANUBIS_DOMAIN: git.erwanleboucher.dev
       ANUBIS_TARGET: "http://forgejo-http.forgejo.svc:3000"
       APP_NAMESPACE: forgejo
       OIDC_CALLBACK: /user/oauth2/kanidm/callback

@@ -27,6 +27,7 @@ spec:
   postBuild:
     substitute:
       APP: trek
+      ANUBIS_DOMAIN: travel.erwanleboucher.dev
       ANUBIS_TARGET: http://trek.selfhosted.svc:3000
       APP_NAMESPACE: selfhosted
       OIDC_CALLBACK: /api/auth/oidc/callback
