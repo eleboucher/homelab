@@ -28,7 +28,7 @@ metadata:
 spec:
   modelRef: qwen3-reranker-0.6b
   runtime: llamacpp
-  image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13499@sha256:0c0197ce4c7f9fdf6f5fb75dd5092d9826e052fa935c4e2bb6f335ef819baf5b
+  image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13719@sha256:8782c601cda7aab130d18386fd8b73ac43f423be0ea3f62a24920637c3e01d1d
   replicas: 1
   nodeSelector:
     kubernetes.io/hostname: paris
