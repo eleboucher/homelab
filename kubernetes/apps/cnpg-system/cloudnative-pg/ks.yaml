@@ -41,7 +41,7 @@ spec:
   interval: 1h
   ref:
     branch: main
-    commit: 312b047e0156d3ba7d1ff002f38d7c07f2973c98
+    commit: 1eaa7d1b2d36ac585463b90c394c46b9de9da785
   url: https://github.com/cloudnative-pg/artifacts
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
