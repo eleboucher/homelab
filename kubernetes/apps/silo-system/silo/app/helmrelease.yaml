@@ -151,16 +151,30 @@ spec:
           - path: /tmp
     route:
       app:
+        forceRename: silo
         hostnames:
           - silo.erwanleboucher.dev
         parentRefs:
           - name: envoy-external
             namespace: network
+      jellyfin:
+        hostnames:
+          - silo-jellyfin.erwanleboucher.dev
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: jellyfin
     service:
       app:
         ports:
           http:
             port: *port
+            primary: true
+          jellyfin:
+            port: 8096
           metrics:
             port: 9090
     serviceMonitor:

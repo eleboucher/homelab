@@ -19,6 +19,9 @@ spec:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
       name: silo
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: silo-jellyfin
   tcpKeepalive:
     idleTime: 60s
     interval: 10s
