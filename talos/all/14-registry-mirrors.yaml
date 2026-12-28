@@ -1,0 +1,7 @@
+---
+# Talos deletes any directory in /etc/cri/conf.d/hosts that it did not create, so spegel cannot write its own mirrors.
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: "*"
+endpoints:
+  - url: http://127.0.0.1:30020

@@ -12,6 +12,9 @@ spec:
       ref:
         tag: 0.8.3
   interval: 1h
+  upgrade:
+    # The bootstrap helm client co-owns fields, so server-side apply cannot remove the init container.
+    serverSideApply: disabled
   values:
     grafanaDashboard:
       enabled: true
@@ -22,9 +25,11 @@ spec:
     service:
       registry:
         hostPort: 29999
+        nodePort: 30020
     serviceMonitor:
       enabled: true
     spegel:
+      containerdMirrorAdd: false
       containerdSock: /run/containerd/containerd.sock
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
       registryFilters:
