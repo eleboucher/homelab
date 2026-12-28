@@ -13,6 +13,7 @@ spec:
   ensure: present
   login: true
   name: kritika_app
-  passwordSecret:
-    name: kritika-postgres-app
+  password:
+    mode: secret
+    secret: kritika-postgres-app
   superuser: false
