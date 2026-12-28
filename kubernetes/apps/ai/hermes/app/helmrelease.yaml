@@ -82,20 +82,32 @@ spec:
                 drop:
                   - ALL
               readOnlyRootFilesystem: true
-          # Installs the tools pinned in resources/mise.toml; a no-op once they are on the PVC.
-          mise-install:
+          # Installs the pinned gh on the PVC; a no-op once it is there.
+          gh-install:
             image:
-              repository: nousresearch/hermes-agent
-              tag: v0.23.6@sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b
+              repository: docker.io/library/alpine
+              tag: "3.25"
             command:
-              - /opt/mise/mise
-              - install
+              - sh
+              - -c
+              - |
+                set -euo pipefail
+                version=$(echo "$GH_VERSION" | tr -d v)
+                bin=/opt/data/.local/bin
+                if "$bin/gh" --version 2>/dev/null | grep -F "gh version $version " >/dev/null; then
+                  exit 0
+                fi
+                cd /tmp
+                wget -qO gh.tar.gz "https://github.com/cli/cli/releases/download/$GH_VERSION/gh_"$version"_linux_amd64.tar.gz"
+                echo "$GH_SHA256  gh.tar.gz" | sha256sum -c
+                tar -xzf gh.tar.gz
+                mkdir -p "$bin"
+                cp "gh_"$version"_linux_amd64/bin/gh" "$bin/gh.new"
+                mv "$bin/gh.new" "$bin/gh"
+                rm -r gh.tar.gz gh_*
             env:
-              HOME: /opt/data
-              MISE_CACHE_DIR: /opt/data/.cache/mise
-              MISE_DATA_DIR: /opt/data/.local/share/mise
-              MISE_GLOBAL_CONFIG_FILE: /etc/mise/config.toml
-              MISE_STATE_DIR: /opt/data/.local/state/mise
+              GH_SHA256: 09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e
+              GH_VERSION: v2.108.0
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
@@ -148,11 +160,7 @@ spec:
                   secretKeyRef:
                     name: hermes-config
                     key: DISCORD_WEBHOOK
-              MISE_CACHE_DIR: /opt/data/.cache/mise
-              MISE_DATA_DIR: /opt/data/.local/share/mise
-              MISE_GLOBAL_CONFIG_FILE: /etc/mise/config.toml
-              MISE_STATE_DIR: /opt/data/.local/state/mise
-              PATH: /opt/hermes/bin:/opt/hermes/.venv/bin:/opt/data/.local/share/mise/shims:/opt/mise:/opt/data/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+              PATH: /opt/hermes/bin:/opt/hermes/.venv/bin:/opt/data/.local/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               PIP_BREAK_SYSTEM_PACKAGES: "1"
               # s6-overlay runs unprivileged on the /run emptyDir.
               S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
@@ -304,7 +312,7 @@ spec:
               - path: /opt/data
             config-migrate:
               - path: /opt/data
-            mise-install:
+            gh-install:
               - path: /opt/data
             app:
               - path: /opt/data
@@ -339,30 +347,15 @@ spec:
           hermes:
             init:
               - path: /run/skills/homelab-commit-watcher
-      mise:
+      go:
         type: image
-        image: ghcr.io/jdx/mise:2026.12.11
+        image: docker.io/library/golang:1.27.5
         advancedMounts:
           hermes:
             app:
-              - path: /opt/mise
+              - path: /usr/local/go
                 readOnly: true
-                subPath: usr/local/bin
-            mise-install:
-              - path: /opt/mise
-                readOnly: true
-                subPath: usr/local/bin
-      mise-config:
-        type: configMap
-        name: hermes-mise
-        advancedMounts:
-          hermes:
-            app:
-              - path: /etc/mise
-                readOnly: true
-            mise-install:
-              - path: /etc/mise
-                readOnly: true
+                subPath: usr/local/go
       run:
         type: emptyDir
         advancedMounts:
