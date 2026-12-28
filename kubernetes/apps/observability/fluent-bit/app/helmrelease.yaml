@@ -27,6 +27,10 @@ spec:
           http_listen ::
           http_port {{ .Values.metricsPort }}
           health_check on
+          storage.path /var/lib/fluent-bit
+          storage.max_chunks_up 16
+          storage.backlog.mem_limit 16M
+          scheduler.cap 30
 
       inputs: |-
         [INPUT]
@@ -38,6 +42,7 @@ spec:
           format json
           chunk_size 32
           buffer_size 64
+          storage.type filesystem
 
         [INPUT]
           name tcp
@@ -48,6 +53,7 @@ spec:
           format json
           chunk_size 64
           buffer_size 256
+          storage.type filesystem
 
       filters: |-
         # KmsgLogConfig already ships the kernel lines
@@ -73,6 +79,8 @@ spec:
           json_date_format iso8601
           compress gzip
           log_response_payload false
+          retry_limit no_limits
+          storage.total_limit_size 128M
 
         # syslogd puts its message in content, not msg
         [OUTPUT]
@@ -85,6 +93,17 @@ spec:
           json_date_key false
           compress gzip
           log_response_payload false
+          retry_limit no_limits
+          storage.total_limit_size 1G
+    # Unsent logs wait here while VictoriaLogs is down, also across restarts.
+    extraVolumes:
+      - name: buffer
+        hostPath:
+          path: /var/lib/fluent-bit
+          type: DirectoryOrCreate
+    extraVolumeMounts:
+      - name: buffer
+        mountPath: /var/lib/fluent-bit
     dashboards:
       enabled: true
     serviceMonitor:

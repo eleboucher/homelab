@@ -430,8 +430,8 @@ spec:
                   severity: warning
               - alert: TalosLogsNotShipping
                 annotations:
-                  summary: Fluent Bit on {{ $labels.instance }} is discarding Talos logs that it cannot deliver to VictoriaLogs
-                expr: sum by (cluster, instance) (increase_prometheus(fluentbit_output_retries_failed_total{job="fluent-bit"}[10m])) > 0
+                  summary: Fluent Bit on {{ $labels.instance }} cannot deliver the Talos logs to VictoriaLogs and is buffering them
+                expr: sum by (cluster, instance) (increase_prometheus(fluentbit_output_retries_total{job="fluent-bit"}[10m])) > 0
                 for: 15m
                 labels:
                   severity: warning
