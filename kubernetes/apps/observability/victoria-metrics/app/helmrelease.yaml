@@ -397,6 +397,44 @@ spec:
                 expr: node_zfs_zpool_state{state!="online"} > 0
                 labels:
                   severity: critical
+      network-rules:
+        create: true
+        groups:
+          - name: network
+            rules:
+              - alert: NetworkReceiveErrors
+                annotations:
+                  summary: Interface {{ $labels.device }} on {{ $labels.instance }} reported {{ $value | humanize }} receive errors in one hour
+                expr: increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"en.+"}[1h]) > 0
+                keep_firing_for: 6h
+                labels:
+                  severity: warning
+              - alert: NetworkLinkFlap
+                annotations:
+                  summary: Interface {{ $labels.device }} on {{ $labels.instance }} lost or regained its link in the last 15 minutes
+                expr: >-
+                  increase_prometheus(node_network_carrier_changes_total{job="node-exporter",device=~"en.+"}[15m]) > 0
+                  and on (instance) (time() - node_boot_time_seconds{job="node-exporter"}) > 3600
+                labels:
+                  severity: warning
+      talos-logs-rules:
+        create: true
+        groups:
+          - name: talos-logs
+            rules:
+              - alert: TalosLogsSilent
+                annotations:
+                  summary: Talos on {{ $labels.instance }} sent no service logs to Fluent Bit for 30 minutes
+                expr: sum by (cluster, instance) (increase_prometheus(fluentbit_input_records_total{job="fluent-bit",name="talos_service"}[30m])) == 0
+                labels:
+                  severity: warning
+              - alert: TalosLogsNotShipping
+                annotations:
+                  summary: Fluent Bit on {{ $labels.instance }} is discarding Talos logs that it cannot deliver to VictoriaLogs
+                expr: sum by (cluster, instance) (increase_prometheus(fluentbit_output_retries_failed_total{job="fluent-bit"}[10m])) > 0
+                for: 15m
+                labels:
+                  severity: warning
       oom-rules:
         create: true
         groups:
