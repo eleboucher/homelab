@@ -14,6 +14,9 @@ spec:
       ref:
         tag: 0.65.0
   interval: 1h
+  upgrade:
+    # The bootstrap helm client co-owns fields, so server-side apply cannot remove them.
+    serverSideApply: disabled
   values:
     serviceMonitor:
       create: true

@@ -13,6 +13,9 @@ spec:
       ref:
         tag: 1.50.10
   interval: 1h
+  upgrade:
+    # The bootstrap helm client co-owns fields, so server-side apply cannot remove them.
+    serverSideApply: disabled
   values:
     fullnameOverride: coredns
     image:
