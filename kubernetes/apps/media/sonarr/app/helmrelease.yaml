@@ -137,6 +137,9 @@ spec:
               - matchLabels:
                   k8s:app.kubernetes.io/name: homepage
                   k8s:io.kubernetes.pod.namespace: selfhosted
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: silo
+                  k8s:io.kubernetes.pod.namespace: silo-system
             toPorts:
               - ports:
                   - port: "8989"
