@@ -12,6 +12,9 @@ spec:
       ref:
         tag: 5.5.1
   interval: 1h
+  upgrade:
+    strategy:
+      name: RetryOnFailure
   values:
     controllers:
       anubis:

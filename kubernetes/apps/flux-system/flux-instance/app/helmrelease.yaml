@@ -12,6 +12,9 @@ spec:
       ref:
         tag: 0.65.0
   interval: 1h
+  upgrade:
+    strategy:
+      name: RetryOnFailure
   values:
     commonAnnotations:
       fluxcd.controlplane.io/reconcileArtifactEvery: 1h
