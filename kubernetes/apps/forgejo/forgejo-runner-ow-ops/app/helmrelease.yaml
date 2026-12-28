@@ -76,7 +76,7 @@ spec:
                     value: "4"
                   - name: MAKEFLAGS
                     value: "-j4"
-                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:8d1462bb321c86ad9fc2a23bf8a3c4d5c6b2dba7f279bf4201bf29e098444c95
+                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:8b5c926a1ca0716dd6ff2374cd9ab82072505f885dddbed1d107b1d29e5e246a
                 imagePullPolicy: IfNotPresent
                 name: main
                 resources:
@@ -195,7 +195,7 @@ spec:
                     value: "4"
                   - name: MAKEFLAGS
                     value: "-j4"
-                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:8d1462bb321c86ad9fc2a23bf8a3c4d5c6b2dba7f279bf4201bf29e098444c95
+                image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:8b5c926a1ca0716dd6ff2374cd9ab82072505f885dddbed1d107b1d29e5e246a
                 imagePullPolicy: IfNotPresent
                 name: main
                 volumeMounts:
