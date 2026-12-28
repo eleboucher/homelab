@@ -1,0 +1,170 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: silo
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
+  interval: 1h
+  values:
+    defaultPodOptions:
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: silo-gpu
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+    controllers:
+      silo:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        replicas: 2
+        statefulset:
+          podManagementPolicy: Parallel
+        type: statefulset
+        containers:
+          app:
+            image:
+              repository: ghcr.io/silo-server/silo-server
+              tag: build-3985@sha256:9d8391d4d058f1635f7430fb326ef04a4bd6c1293dbec6ed961c3767adb3eabd
+            command: ["silo"]
+            env:
+              DATABASE_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-postgres-app
+                    key: uri
+              MODE: api
+              OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: kanidm-silo-oidc
+                    key: client-secret
+              PORT: &port 8080
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-dragonfly
+                    key: uri
+              # pg_dump 18 cannot dump PostgreSQL 19
+              SILO_BACKUP_ENABLED: false
+              SILO_CONFIG_FILE: /config/deployment.yaml
+              SILO_MEILISEARCH_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: silo-search
+                    key: MEILI_MASTER_KEY
+              SILO_MEILISEARCH_URL: http://silo-search.silo-system.svc.cluster.local:7700
+              SILO_METRICS_LISTEN: 0.0.0.0:9090
+              SILO_PUBLIC_URL: https://silo.erwanleboucher.dev
+              SILO_SEARCH_PROVIDER: meilisearch
+              SILO_TRANSCODE_NODES_FILE: /config/transcode-nodes.yaml
+              SILO_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.0/8,::1/128,fd42::/56
+              TZ: Europe/Paris
+            envFrom:
+              - secretRef:
+                  name: silo-secret
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/ready
+                    port: *port
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              startup:
+                enabled: true
+                spec:
+                  failureThreshold: 240
+                  periodSeconds: 5
+            resources:
+              claims:
+                - name: gpu
+              requests:
+                cpu: 100m
+                memory: 1Gi
+              limits:
+                memory: 8Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+              readOnlyRootFilesystem: true
+    persistence:
+      config:
+        type: persistentVolumeClaim
+        existingClaim: silo-config
+        globalMounts:
+          - path: /config/silo
+      config-file:
+        type: configMap
+        name: silo-configmap
+        globalMounts:
+          - path: /config/deployment.yaml
+            readOnly: true
+            subPath: deployment.yaml
+          - path: /config/transcode-nodes.yaml
+            readOnly: true
+            subPath: transcode-nodes.yaml
+      keys:
+        type: secret
+        name: silo-transcode
+        globalMounts:
+          - path: /keys
+            readOnly: true
+      media:
+        type: persistentVolumeClaim
+        existingClaim: ${APP}-nfs-media
+        globalMounts:
+          - path: /data/movies
+            readOnly: true
+            subPath: movies
+          - path: /data/tvshows
+            readOnly: true
+            subPath: tvshows
+      tmp:
+        type: emptyDir
+        sizeLimit: 50Gi
+        globalMounts:
+          - path: /tmp
+    route:
+      app:
+        hostnames:
+          - silo.erwanleboucher.dev
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+    service:
+      app:
+        ports:
+          http:
+            port: *port
+          metrics:
+            port: 9090
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
+            interval: 30s

@@ -172,6 +172,13 @@
       "versioning": "regex:^server-vulkan-b(?<patch>\\d+)$"
     },
     {
+      "description": "Silo tags are build-<n>",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/silo-server/silo-server"],
+      "versioning": "regex:^build-(?<patch>\\d+)$",
+      "schedule": ["before 6am"]
+    },
+    {
       "description": "JuiceFS mount tags are ce-v<semver>",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["docker.io/juicedata/mount"],

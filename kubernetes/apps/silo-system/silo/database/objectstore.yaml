@@ -1,0 +1,27 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/barmancloud.cnpg.io/objectstore_v1.json
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: silo-postgres
+spec:
+  configuration:
+    destinationPath: s3://homelab-postgres/
+    endpointURL: https://s3.rbx.io.cloud.ovh.net/
+    s3Credentials:
+      accessKeyId:
+        name: silo-postgres-s3
+        key: OVH_ACCESS_KEY_ID
+      secretAccessKey:
+        name: silo-postgres-s3
+        key: OVH_SECRET_ACCESS_KEY
+    wal:
+      compression: zstd
+    data:
+      compression: gzip
+  instanceSidecarConfiguration:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+  retentionPolicy: "14d"

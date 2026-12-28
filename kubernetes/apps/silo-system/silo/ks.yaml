@@ -1,0 +1,139 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: silo-database
+spec:
+  dependsOn:
+    - name: cnpg-image-catalog
+      namespace: cnpg-system
+    - name: dragonfly-operator
+      namespace: dragonfly-system
+    - name: miroir
+      namespace: miroir-system
+    - name: onepassword
+      namespace: security
+    - name: plugin-barman-cloud
+      namespace: cnpg-system
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Database
+      current: status.applied == true
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      current: status.phase == 'Ready'
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: silo-postgres
+      namespace: silo-system
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Database
+      name: silo
+      namespace: silo-system
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      name: silo-dragonfly
+      namespace: silo-system
+  interval: 1h
+  path: ./kubernetes/apps/silo-system/silo/database
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: silo-system-silo
+    namespace: flux-system
+  targetNamespace: silo-system
+  timeout: 10m
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: silo-search
+spec:
+  dependsOn:
+    - name: miroir
+      namespace: miroir-system
+    - name: onepassword
+      namespace: security
+  interval: 1h
+  path: ./kubernetes/apps/silo-system/silo/search
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: silo-system-silo
+    namespace: flux-system
+  targetNamespace: silo-system
+  timeout: 5m
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: silo
+spec:
+  components:
+    - ../../../../components/nfs-media
+    - ../../../../components/oidc
+    - ../../../../components/zeroscaler
+  dependsOn:
+    - name: envoy-gateway
+      namespace: network
+    - name: kanidm
+      namespace: security
+    - name: kopiur-repository
+      namespace: kopiur-system
+    - name: onepassword
+      namespace: security
+    - name: silo-database
+    - name: silo-search
+  interval: 1h
+  path: ./kubernetes/apps/silo-system/silo/app
+  postBuild:
+    substitute:
+      APP: silo
+      APP_NAMESPACE: silo-system
+      CONTROLLER: StatefulSet
+      OIDC_CALLBACK: /api/v2/auth/oauth/callback
+      OIDC_DISPLAY_NAME: Silo
+      ZEROSCALER_REPLICAS: "2"
+      ZEROSCALER_TARGET: "0.5"
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: silo-system-silo
+    namespace: flux-system
+  targetNamespace: silo-system
+  timeout: 5m
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: silo-transcode
+spec:
+  components:
+    - ../../../../components/nfs-media
+    - ../../../../components/zeroscaler
+  dependsOn:
+    - name: silo
+  interval: 1h
+  path: ./kubernetes/apps/silo-system/silo/transcode
+  postBuild:
+    substitute:
+      APP: silo-transcode
+      APP_NAMESPACE: silo-system
+      CONTROLLER: StatefulSet
+      ZEROSCALER_REPLICAS: "2"
+      ZEROSCALER_TARGET: "0.5"
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: silo-system-silo
+    namespace: flux-system
+  targetNamespace: silo-system
+  timeout: 5m

@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Silo-Server/silo-server/main/contracts/plugins/provisioning/v1/schema.json
+apiVersion: 1
+plugins:
+  silo.auth.oidc:
+    config:
+      access:
+        admin_groups: admins
+        allowed_groups: users
+      connection:
+        client_id: silo
+        client_secret: { fromEnv: OIDC_CLIENT_SECRET }
+        issuer_url: https://idm.erwanleboucher.dev/oauth2/openid/silo
+        request_groups_scope: true
+      display_name:
+        value: Kanidm
+    auth_binding:
+      capability_id: oidc
+      enabled: true
+      auto_provision: true
+      callback: stable

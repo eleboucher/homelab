@@ -1,0 +1,125 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: silo-transcode
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
+  interval: 1h
+  values:
+    defaultPodOptions:
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: silo-transcode-gpu
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      topologySpreadConstraints:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: silo-transcode
+          maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+    controllers:
+      silo-transcode:
+        pod:
+          terminationGracePeriodSeconds: 660
+        annotations:
+          reloader.stakater.com/auto: "true"
+        replicas: 2
+        statefulset:
+          podManagementPolicy: Parallel
+        type: statefulset
+        containers:
+          app:
+            image:
+              repository: ghcr.io/silo-server/silo-server
+              tag: build-3985@sha256:9d8391d4d058f1635f7430fb326ef04a4bd6c1293dbec6ed961c3767adb3eabd
+            command: ["silo"]
+            env:
+              MODE: transcode
+              POD_NAME:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.name
+              PORT: &port 8080
+              SILO_CORE_URL: http://silo.silo-system.svc.cluster.local:8080
+              SILO_NODE_KEY_FILE: /keys/node-key
+              SILO_NODE_URL: http://$(POD_NAME).silo-transcode.silo-system.svc.cluster.local:8080
+              TZ: Europe/Paris
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              readiness: *probes
+              startup:
+                enabled: true
+                spec:
+                  failureThreshold: 270
+                  periodSeconds: 5
+            resources:
+              claims:
+                - name: gpu
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 8Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+              readOnlyRootFilesystem: true
+    persistence:
+      keys:
+        type: secret
+        name: silo-transcode
+        globalMounts:
+          - path: /keys/node-key
+            readOnly: true
+            subPathExpr: $(POD_NAME)
+      media:
+        type: persistentVolumeClaim
+        existingClaim: ${APP}-nfs-media
+        globalMounts:
+          - path: /data/movies
+            readOnly: true
+            subPath: movies
+          - path: /data/tvshows
+            readOnly: true
+            subPath: tvshows
+      tmp:
+        type: emptyDir
+        sizeLimit: 50Gi
+        globalMounts:
+          - path: /tmp
+    service:
+      app:
+        clusterIP: None
+        publishNotReadyAddresses: true
+        ports:
+          http:
+            port: *port
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: http
+            interval: 30s

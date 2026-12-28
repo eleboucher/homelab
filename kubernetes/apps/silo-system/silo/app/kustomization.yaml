@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./backendtrafficpolicy.yaml
+  - ./externalsecret.yaml
+  - ./grafanadashboard.yaml
+  - ./helmrelease.yaml
+  - ./kopiur.yaml
+  - ./pushsecret.yaml
+  - ./pvc.yaml
+  - ./resourceclaimtemplate.yaml
+configMapGenerator:
+  - name: silo-configmap
+    files:
+      - ./resources/deployment.yaml
+      - ./resources/transcode-nodes.yaml
+generatorOptions:
+  disableNameSuffixHash: true

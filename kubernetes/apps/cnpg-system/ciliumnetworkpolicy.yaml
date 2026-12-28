@@ -9,7 +9,7 @@ spec:
   description: >-
     Default-deny ingress.
     Allowed: same namespace, scrapes from observability, the database
-    namespace (barman-cloud plugin), and the host/remote-node/apiserver/health
+    and silo-system namespaces (barman-cloud plugin), and the host/remote-node/apiserver/health
     entities (probes, the CNPG admission webhooks).
   endpointSelector: {}
   ingress:
@@ -20,6 +20,8 @@ spec:
             k8s:io.kubernetes.pod.namespace: observability
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: database
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: silo-system
     - fromEntities:
         - host
         - remote-node

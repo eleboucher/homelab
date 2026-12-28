@@ -10,7 +10,7 @@ spec:
     kind: ${CONTROLLER:=Deployment}
     name: ${APP}
   minReplicaCount: 0
-  maxReplicaCount: 1
+  maxReplicaCount: ${ZEROSCALER_REPLICAS:=1}
   pollingInterval: 15
   cooldownPeriod: 30
   triggers:
@@ -18,7 +18,8 @@ spec:
       metadata:
         serverAddress: http://vmsingle-victoria-metrics.observability.svc.cluster.local:8428
         query: probe_success{job="${ZEROSCALER_JOB_NAME:=nfs_probe}"}
-        threshold: "1"
+        # Set to 1 / ZEROSCALER_REPLICAS
+        threshold: ${q:="}${ZEROSCALER_TARGET:=1}${q:="}
   advanced:
     horizontalPodAutoscalerConfig:
       behavior:

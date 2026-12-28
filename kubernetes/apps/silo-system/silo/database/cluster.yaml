@@ -1,0 +1,45 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/cluster_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: silo-postgres
+spec:
+  instances: 2
+  primaryUpdateMethod: switchover
+
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-standard-trixie
+    major: 19
+
+  affinity:
+    podAntiAffinityType: required
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      memory: 2Gi
+  resourcesUpdateStrategy: inPlace
+
+  storage:
+    size: 10Gi
+    storageClass: miroir-local
+
+  bootstrap:
+    initdb:
+      database: silo
+      owner: silo
+
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: silo-postgres
+        serverName: silo-postgres-pg19
+
+  monitoring:
+    enablePodMonitor: true

@@ -1,0 +1,33 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/dragonflydb.io/dragonfly_v1alpha1.json
+apiVersion: dragonflydb.io/v1alpha1
+kind: Dragonfly
+metadata:
+  name: silo-dragonfly
+spec:
+  replicas: 1
+  args:
+    - --dbfilename=dump
+    - "--bind=::"
+    - --maxmemory=256Mi
+    - --proactor_threads=1
+    - --default_lua_flags=allow-undeclared-keys
+  authentication:
+    passwordFromSecret:
+      name: silo-dragonfly
+      key: password
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+  snapshot:
+    cron: "*/5 * * * *"
+    persistentVolumeClaimSpec:
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi
+      storageClassName: miroir-local
