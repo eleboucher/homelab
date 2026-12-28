@@ -6,7 +6,6 @@ resources:
   - continuwuity/ks.yaml
   - heisenbridge/ks.yaml
   - livekit/ks.yaml
-  - meowlnir/ks.yaml
   - mautrix-discord/ks.yaml
   - mautrix-signal/ks.yaml
   - mautrix-whatsapp/ks.yaml
