@@ -11,6 +11,25 @@
   "rebaseWhen": "conflicted",
   "customManagers": [
     {
+      "description": "Release binaries pinned in flake.nix",
+      "customType": "regex",
+      "managerFilePatterns": ["/^flake\\.nix$/"],
+      "matchStrings": [
+        "fetch \"(?<depName>siderolabs/talos|pulumi/pulumi)\" \"(?<currentValue>[^\"]+)\" \"[^\"]+\" \"(?<currentDigest>[a-f0-9]{64})\""
+      ],
+      "datasourceTemplate": "github-release-attachments"
+    },
+    {
+      "description": "gh release pinned in the Hermes init container",
+      "customType": "regex",
+      "managerFilePatterns": ["/^kubernetes/apps/ai/hermes/app/helmrelease\\.yaml$/"],
+      "matchStrings": [
+        "GH_SHA256: (?<currentDigest>[a-f0-9]{64})\\s+GH_VERSION: (?<currentValue>\\S+)"
+      ],
+      "depNameTemplate": "cli/cli",
+      "datasourceTemplate": "github-release-attachments"
+    },
+    {
       "description": "Tool versions pinned in .kritika.yaml",
       "customType": "regex",
       "managerFilePatterns": ["/^\\.kritika\\.yaml$/"],
@@ -145,12 +164,6 @@
         "commitMessageTopic": "{{{groupName}}} group"
       },
       "minimumGroupSize": 2
-    },
-    {
-      "description": "Mise tools group",
-      "matchManagers": ["mise"],
-      "groupName": "mise tools",
-      "groupSlug": "mise-tools"
     },
     {
       "description": "llama.cpp tags are server-vulkan-b<build>",

@@ -10,6 +10,8 @@ GitOps-managed Kubernetes homelab running a media server stack (Jellyfin, Sonarr
 
 ## Common Commands
 
+Tools come from the dev shell in `flake.nix`, locked by `flake.lock`. Run `direnv allow` once to load them automatically, or use `nix develop`. `nix flake update` bumps the nixpkgs tools.
+
 All commands use `just` (task runner). Run `just -l` to list available commands.
 
 ### Bootstrap (initial cluster setup)

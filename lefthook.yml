@@ -5,18 +5,14 @@ pre-commit:
       glob: "*.{yml,yaml,json,json5,jsonc,md,markdown}"
       exclude:
         - "config/**"
-      run: mise exec -- oxfmt {staged_files}
+      run: nix develop -c oxfmt {staged_files}
     - name: format-just
       glob: "*.{just,justfile}"
-      run: 'for f in {staged_files}; do mise exec -- just --justfile "$f" --fmt --unstable; done'
-      stage_fixed: true
-    - name: format-mise
-      glob: "{.mise.toml,mise.toml,.mise/config.toml}"
-      run: mise fmt
+      run: 'for f in {staged_files}; do nix develop -c just --justfile "$f" --fmt --unstable; done'
       stage_fixed: true
     - name: k8s-schema-hook
       glob: "kubernetes/**/*.{yml,yaml}"
-      run: hooks/.venv/bin/python hooks/k8s_yaml_schema.py --config .k8s-schema-hook.yaml {staged_files}
+      run: nix develop -c python hooks/k8s_yaml_schema.py --config .k8s-schema-hook.yaml {staged_files}
     - name: talos-validate
       glob: "talos/**"
-      run: mise exec -- just talos validate
+      run: nix develop -c just talos validate
