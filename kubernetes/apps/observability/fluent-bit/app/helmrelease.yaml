@@ -56,11 +56,11 @@ spec:
           storage.type filesystem
 
       filters: |-
-        # KmsgLogConfig already ships the kernel lines
+        # KmsgLogConfig already ships the kernel lines; auditd is 96% of all service lines
         [FILTER]
           name grep
           match talos.service
-          exclude $talos-service ^kernel$
+          exclude $talos-service ^(kernel|auditd)$
 
         [FILTER]
           name modify
