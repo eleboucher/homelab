@@ -17,6 +17,9 @@ spec:
       podMonitorEnabled: true
       grafanaDashboard:
         create: true
+    podDisruptionBudget:
+      enabled: true
+    replicaCount: 2
     resources:
       requests:
         cpu: 50m
