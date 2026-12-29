@@ -1,0 +1,74 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: silo-posters
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
+  interval: 1h
+  values:
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+    controllers:
+      silo-posters:
+        cronjob:
+          backoffLimit: 0
+          concurrencyPolicy: Forbid
+          failedJobsHistory: 1
+          schedule: "15 * * * *"
+          successfulJobsHistory: 1
+        type: cronjob
+        containers:
+          app:
+            image:
+              repository: docker.io/library/python
+              tag: 3.14.11-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
+            command: ["python", "/app/sync.py"]
+            env:
+              DRY_RUN: "true"
+              JELLYFIN_URL: http://jellyfin.media.svc.cluster.local:8096
+              LIBRARIES: Movies,Shows
+              PYTHONUNBUFFERED: "1"
+              SILO_URL: http://silo.silo-system.svc.cluster.local:8080
+              STATE_FILE: /data/state.json
+              TZ: Europe/Paris
+            envFrom:
+              - secretRef:
+                  name: silo-posters
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+              readOnlyRootFilesystem: true
+    persistence:
+      data:
+        type: persistentVolumeClaim
+        accessMode: ReadWriteOnce
+        size: 1Gi
+        storageClass: miroir-replicated
+        globalMounts:
+          - path: /data
+      script:
+        type: configMap
+        name: silo-posters
+        globalMounts:
+          - path: /app
+            readOnly: true
