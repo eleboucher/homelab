@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -20,8 +21,14 @@ SILO = {"Authorization": f"Bearer {os.environ['SILO_API_KEY']}"}
 
 
 def request(url, headers, data=None):
-    with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=60) as response:
-        return response.read()
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=60) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == 5:
+                raise
+            time.sleep(int(error.headers.get("Retry-After", 10)))
 
 
 def get(url, headers, **params):
@@ -37,6 +44,7 @@ def jellyfin_items():
             ParentId=folders[library],
             Recursive="true",
             IncludeItemTypes="Movie,Series,Season",
+            CollapseBoxSetItems="false",
             Fields="ProviderIds",
         )["Items"]
 
