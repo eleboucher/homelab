@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: ghcr.io/lavx/bazarr
-              tag: 2.8.2
+              tag: 2.8.3
             args:
               - docker/supervisor.py
               - --no-update
