@@ -3,17 +3,17 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cert-manager-webhook-bunny
+  name: cert-manager-webhook-desec
   namespace: flux-system
 spec:
   dependsOn:
     - name: cert-manager
   interval: 12h
-  path: ./kubernetes/apps/cert-manager/webhook-bunny/app
+  path: ./kubernetes/apps/cert-manager/webhook-desec/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: cert-manager-webhook-bunny
+    name: cert-manager-webhook-desec
     namespace: flux-system
   targetNamespace: cert-manager
   timeout: 5m
@@ -21,7 +21,7 @@ spec:
   healthChecks:
     - apiVersion: cert-manager.io/v1
       kind: ClusterIssuer
-      name: letsencrypt-bunny
+      name: letsencrypt-desec
   healthCheckExprs:
     - apiVersion: cert-manager.io/v1
       kind: ClusterIssuer

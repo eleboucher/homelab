@@ -11,7 +11,7 @@ spec:
   duration: 160h
   issuerRef:
     kind: ClusterIssuer
-    name: letsencrypt-bunny
+    name: letsencrypt-desec
   privateKey:
     algorithm: ECDSA
     size: 384
