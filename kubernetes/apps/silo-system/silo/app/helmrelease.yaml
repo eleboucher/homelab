@@ -158,6 +158,9 @@ spec:
           - name: envoy-external
             namespace: network
       jellyfin:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            path: /System/Info/Public
         hostnames:
           - silo-jellyfin.erwanleboucher.dev
         parentRefs:
