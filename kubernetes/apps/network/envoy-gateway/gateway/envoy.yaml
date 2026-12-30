@@ -22,6 +22,19 @@ spec:
               memory: 256Mi
             limits:
               memory: 2Gi
+        pod:
+          priorityClassName: system-cluster-critical
+          topologySpreadConstraints:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: proxy
+              # The EnvoyProxy is shared, so spread each gateway on its own.
+              matchLabelKeys:
+                - gateway.envoyproxy.io/owning-gateway-name
+                - pod-template-hash
+              maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: DoNotSchedule
       envoyService:
         allocateLoadBalancerNodePorts: false
         externalTrafficPolicy: Local
