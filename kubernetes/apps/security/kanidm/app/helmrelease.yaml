@@ -110,7 +110,7 @@ spec:
       certs:
         type: secret
         name: idm-erwanleboucher-dev-tls
-        defaultMode: 400
+        defaultMode: 0o400
         advancedMounts:
           kanidm:
             app:
