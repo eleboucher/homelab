@@ -6,7 +6,6 @@ resources:
   - ./helmrelease.yaml
   - ./externalsecret.yaml
   - ./grafanadashboard.yaml
-  - ./servicemonitor.yaml
 configMapGenerator:
   - name: continuwuity-configmap
     files:

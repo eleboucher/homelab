@@ -238,3 +238,20 @@ spec:
             port: 9100
           unbound-metrics:
             port: 9167
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
+            path: /metrics
+            interval: 30s
+            scrapeTimeout: 10s
+            bearerTokenSecret:
+              name: continuwuity
+              key: metrics_token
+          - port: unbound-metrics
+            path: /metrics
+            interval: 30s
+            scrapeTimeout: 10s
+        targetLabels:
+          - app.kubernetes.io/instance
+          - app.kubernetes.io/name
