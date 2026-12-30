@@ -18,6 +18,17 @@ spec:
   values:
     controllers:
       main:
+        pod:
+          priorityClassName: system-cluster-critical
+          topologySpreadConstraints:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: towonel-agent
+              matchLabelKeys:
+                - pod-template-hash
+              maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: DoNotSchedule
         replicas: 2
         annotations:
           reloader.stakater.com/auto: "true"
