@@ -77,6 +77,18 @@ spec:
               runAsGroup: 1000
               runAsNonRoot: true
               runAsUser: 1000
+    networkpolicies:
+      qbittorrent:
+        type: cilium
+        egress:
+          - toEndpoints:
+              - matchExpressions:
+                  - key: k8s:io.kubernetes.pod.namespace
+                    operator: Exists
+          - toEntities:
+              - host
+              - remote-node
+              - kube-apiserver
     persistence:
       config:
         type: persistentVolumeClaim

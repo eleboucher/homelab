@@ -72,6 +72,46 @@ spec:
               capabilities:
                 drop:
                   - ALL
+    networkpolicies:
+      67bot:
+        type: cilium
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: matrix
+                  app.kubernetes.io/name: 67bot
+          - fromEntities:
+              - host
+              - remote-node
+              - kube-apiserver
+              - health
+        egress:
+          - toEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: kube-system
+            toPorts:
+              - ports:
+                  - port: "53"
+                    protocol: ANY
+                rules:
+                  dns:
+                    - matchPattern: "*"
+          - toEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: matrix
+                  app.kubernetes.io/name: continuwuity
+            toPorts:
+              - ports:
+                  - port: "8080"
+                    protocol: TCP
+          - toEntities:
+              - world
+              - host
+              - remote-node
+            toPorts:
+              - ports:
+                  - port: "443"
+                    protocol: TCP
     persistence:
       data:
         existingClaim: 67bot

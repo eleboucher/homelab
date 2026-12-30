@@ -46,6 +46,21 @@ spec:
               limits:
                 cpu: 500m
                 memory: 512Mi
+    networkpolicies:
+      flux-mcp:
+        type: cilium
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: ai
+                  app.kubernetes.io/name: agentgateway
+            toPorts:
+              - ports:
+                  - port: "8000"
+                    protocol: TCP
+          - fromEntities:
+              - host
+              - remote-node
     service:
       app:
         controller: flux-mcp

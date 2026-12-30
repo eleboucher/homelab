@@ -61,6 +61,21 @@ spec:
                 drop:
                   - ALL
               readOnlyRootFilesystem: true
+    networkpolicies:
+      unifi-network-mcp:
+        type: cilium
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: ai
+                  app.kubernetes.io/name: agentgateway
+            toPorts:
+              - ports:
+                  - port: "3000"
+                    protocol: TCP
+          - fromEntities:
+              - host
+              - remote-node
     persistence:
       tmp:
         type: emptyDir
