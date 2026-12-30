@@ -53,6 +53,8 @@ spec:
                   secretKeyRef:
                     key: password
                     name: eurooffice-jwt
+              # 2 converters on 16 cores; the default starts one per core, 115Mi each.
+              NODE_CONFIG: '{"FileConverter":{"converter":{"maxprocesscount":0.125}}}'
               REDIS_SERVER_DB: "7"
               REDIS_SERVER_HOST: dragonfly.database.svc
               WOPI_ENABLED: "true"
