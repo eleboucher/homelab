@@ -34,9 +34,8 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/silo-server/silo-server
-              tag: 0.24.0@sha256:e71b812e97f5cea227841afe4398e812b8e3a330486ce44e4ce0efcd67fc82d8
-            command: ["silo"]
+              repository: ghcr.io/home-operations/silo-server
+              tag: 0.24.0@sha256:090be81420a0de789a850516dc02b82a8158f859ec8ddfd4778f782ca81ff67a
             env:
               DATABASE_URL:
                 valueFrom:
@@ -55,6 +54,8 @@ spec:
                   secretKeyRef:
                     name: silo-dragonfly
                     key: uri
+              # Silo refuses to start if the recorded artwork path changes
+              SILO_ARTWORK_PATH: /config/silo/artwork
               # pg_dump 18 cannot dump PostgreSQL 19
               SILO_BACKUP_ENABLED: false
               SILO_CONFIG_FILE: /config/deployment.yaml
@@ -65,6 +66,7 @@ spec:
                     key: MEILI_MASTER_KEY
               SILO_MEILISEARCH_URL: http://silo-search.silo-system.svc.cluster.local:7700
               SILO_METRICS_LISTEN: 0.0.0.0:9090
+              SILO_PLUGIN_CACHE_DIR: /config/silo/plugins
               SILO_PUBLIC_URL: https://silo.erwanleboucher.dev
               SILO_SEARCH_PROVIDER: meilisearch
               SILO_TRANSCODE_NODES_FILE: /config/transcode-nodes.yaml
