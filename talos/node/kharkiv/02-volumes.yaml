@@ -13,3 +13,12 @@ provisioning:
   grow: false
   minSize: 750GiB
   maxSize: 750GiB
+---
+# Intel 1.6TB SATA SSD
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: miroir
+provisioning:
+  diskSelector:
+    match: disk.serial == "BTHC652203LG1P6PGN"
+  minSize: 1400GiB
