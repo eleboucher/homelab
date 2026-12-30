@@ -22,6 +22,12 @@ new unifi.Client(
 );
 
 new unifi.Client(
+  "fixed-192.168.20.47",
+  { mac: "ac:a7:04:3d:1c:4c", fixedIp: "192.168.20.47" },
+  { dependsOn: iot },
+);
+
+new unifi.Client(
   "iot-9a77ee00193c",
   { mac: "9a:77:ee:00:19:3c", networkId: iot.id },
   { dependsOn: iot },

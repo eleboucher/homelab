@@ -93,6 +93,15 @@ endpoints:
     conditions:
       - "[STATUS] == 200"
 
+  # Ping only: the radio takes a single API client, so probing 4403 could
+  # disconnect Home Assistant.
+  - name: meshtastic
+    group: internal
+    url: icmp://192.168.20.47
+    interval: 1m
+    conditions:
+      - "[CONNECTED] == true"
+
   # Tripwire: the public zone must never contain a wildcard record. If one
   # appears, every internal hostname resolves publicly (2026-09-14 incident:
   # external-dns 1.22.0 dropped the alpha annotation prefix, ignored the
