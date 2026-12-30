@@ -5,5 +5,8 @@ kind: Kustomization
 namespace: cert-manager
 resources:
   - externalsecret.yaml
+  - rbac.yaml
+  - certificate.yaml
   - helmrelease.yaml
+  - apiservice.yaml
   - clusterissuer.yaml
