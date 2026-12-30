@@ -21,7 +21,6 @@ spec:
           labels:
             app.kubernetes.io/name: unifi-network-mcp
             app.kubernetes.io/instance: unifi-network-mcp
-          automountServiceAccountToken: false
           securityContext:
             fsGroup: 65532
             runAsNonRoot: true

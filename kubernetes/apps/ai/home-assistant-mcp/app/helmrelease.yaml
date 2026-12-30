@@ -21,7 +21,6 @@ spec:
           labels:
             app.kubernetes.io/name: home-assistant-mcp
             app.kubernetes.io/instance: home-assistant-mcp
-          automountServiceAccountToken: false
           securityContext:
             fsGroup: 999
             fsGroupChangePolicy: OnRootMismatch

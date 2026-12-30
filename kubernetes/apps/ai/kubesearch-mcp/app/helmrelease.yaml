@@ -21,7 +21,6 @@ spec:
           labels:
             app.kubernetes.io/name: kubesearch-mcp
             app.kubernetes.io/instance: kubesearch-mcp
-          automountServiceAccountToken: false
           securityContext:
             fsGroup: 1000
             fsGroupChangePolicy: OnRootMismatch

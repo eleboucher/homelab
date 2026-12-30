@@ -14,7 +14,6 @@ spec:
   interval: 30m
   values:
     defaultPodOptions:
-      automountServiceAccountToken: false
       # The image starts nginx and RabbitMQ as root.
       securityContext:
         runAsNonRoot: false
