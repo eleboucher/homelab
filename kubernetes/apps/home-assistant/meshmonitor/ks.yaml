@@ -1,0 +1,40 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: meshmonitor
+spec:
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: meshmonitor
+  components:
+    - ../../../../components/kopiur/hot
+    - ../../../../components/oidc
+  dependsOn:
+    - name: kanidm
+      namespace: security
+    - name: kopiur-repository
+      namespace: kopiur-system
+    - name: miroir
+      namespace: miroir-system
+    - name: onepassword
+      namespace: security
+  interval: 1h
+  path: "./kubernetes/apps/home-assistant/meshmonitor/app"
+  postBuild:
+    substitute:
+      APP: meshmonitor
+      APP_NAMESPACE: home-assistant
+      KOPIUR_CAPACITY: 2Gi
+      OIDC_CALLBACK: /api/auth/oidc/callback
+      OIDC_GROUP: admins
+      OIDC_IMAGE_NAME: meshtastic
+      OIDC_SHORT_USERNAME: "true"
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: home-assistant-meshmonitor
+    namespace: flux-system
+  targetNamespace: home-assistant
+  timeout: 5m

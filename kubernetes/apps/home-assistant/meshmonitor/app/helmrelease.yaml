@@ -1,0 +1,164 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: meshmonitor
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.2
+  interval: 30m
+  values:
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      meshmonitor:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/yeraze/meshmonitor
+              tag: 4.18.4@sha256:3980abb268e8b5edf147a0903a259431263b6980cbbaaa3854e2f31480481e9c
+            env:
+              ALLOWED_ORIGINS: https://meshmonitor.erwanleboucher.dev
+              COOKIE_SECURE: "true"
+              DISABLE_ANONYMOUS: "true"
+              DISABLE_LOCAL_AUTH: "true"
+              # The MESHTASTIC_* and *VIRTUAL_NODE* values only seed the first boot;
+              # later changes happen in the UI.
+              ENABLE_VIRTUAL_NODE: "true"
+              MESHTASTIC_NODE_IP: 192.168.20.47
+              NODE_ENV: production
+              OIDC_CLIENT_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: kanidm-meshmonitor-oidc
+                    key: client-id
+              OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: kanidm-meshmonitor-oidc
+                    key: client-secret
+              OIDC_ISSUER: https://idm.erwanleboucher.dev/oauth2/openid/meshmonitor
+              OIDC_REDIRECT_URI: https://meshmonitor.erwanleboucher.dev/api/auth/oidc/callback
+              TRUST_PROXY: "1"
+              TZ: Europe/Paris
+              VERSION_CHECK_DISABLED: "true"
+              VIRTUAL_NODE_PORT: &radio 4404
+            envFrom:
+              - secretRef:
+                  name: meshmonitor
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/health
+                    port: &http 3001
+                  failureThreshold: 3
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+              readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/health
+                    port: *http
+                  failureThreshold: 60
+                  periodSeconds: 5
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+    networkpolicies:
+      meshmonitor:
+        type: cilium
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:gateway.networking.k8s.io/gateway-name: envoy-internal
+                  k8s:io.kubernetes.pod.namespace: network
+            toPorts:
+              - ports:
+                  - port: "3001"
+                    protocol: TCP
+          # The virtual node has no login: anyone who reaches it can send as this node.
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: home-assistant
+                  k8s:io.kubernetes.pod.namespace: home-assistant
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: mmrelay
+                  k8s:io.kubernetes.pod.namespace: matrix
+            toPorts: &radioPorts
+              - ports:
+                  - port: "4404"
+                    protocol: TCP
+          - fromCIDR:
+              - 192.168.1.1/32
+            toPorts: *radioPorts
+          - fromEntities:
+              - host
+              - health
+    persistence:
+      data:
+        existingClaim: "{{ .Release.Name }}"
+        globalMounts:
+          - path: /data
+      tmp:
+        type: emptyDir
+    route:
+      app:
+        hostnames:
+          - meshmonitor.erwanleboucher.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: http
+    service:
+      app:
+        controller: meshmonitor
+        ports:
+          http:
+            port: *http
+            primary: true
+          radio:
+            port: *radio
+      # The Meshtastic phone app connects here; LAN clients arrive as the gateway.
+      radio:
+        type: LoadBalancer
+        annotations:
+          lbipam.cilium.io/ips: "192.168.69.124"
+        controller: meshmonitor
+        externalTrafficPolicy: Local
+        loadBalancerSourceRanges:
+          - 192.168.1.1/32
+        ports:
+          radio:
+            port: *radio
