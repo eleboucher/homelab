@@ -96,7 +96,7 @@ endpoints:
   # Ping only: the radio takes a single API client, so probing 4403 could
   # disconnect Home Assistant.
   - name: meshtastic
-    group: internal
+    group: services
     url: icmp://192.168.20.47
     interval: 1m
     conditions:
