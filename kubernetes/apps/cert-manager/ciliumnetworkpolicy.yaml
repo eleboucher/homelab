@@ -10,7 +10,7 @@ spec:
     Default-deny ingress.
     Allowed: same namespace, scrapes from observability, and the
     host/remote-node/apiserver/health entities (probes, admission webhooks,
-    the webhook-bunny APIService). Issuance is DNS-01 only, so no solver pods.
+    the webhook-desec APIService). Issuance is DNS-01 only, so no solver pods.
   endpointSelector: {}
   ingress:
     - fromEndpoints:

@@ -23,13 +23,13 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: bunny-dns
+  name: desec-dns
 spec:
   interval: 6h
-  path: ./kubernetes/apps/network/external-dns/bunny-dns
+  path: ./kubernetes/apps/network/external-dns/desec-dns
   postBuild:
     substitute:
-      APP: bunny-dns
+      APP: desec-dns
       APP_NAMESPACE: network
   prune: true
   sourceRef:
