@@ -24,7 +24,7 @@ spec:
             apiKey.client != "kritika" ||
             (request.method == "GET" && (request.path == "/v1/models" || request.path.startsWith("/v1/models/"))) ||
             (request.method == "POST" && request.path == "/v1/chat/completions" &&
-            llm.requestModel == "claude/opus-medium")
+            llm.requestModel == "claude/sonnet")
           - >-
             apiKey.client != "kguardian" ||
             (request.method == "GET" && (request.path == "/v1/models" || request.path.startsWith("/v1/models/"))) ||
