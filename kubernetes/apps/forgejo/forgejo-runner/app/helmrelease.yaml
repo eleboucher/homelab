@@ -86,7 +86,7 @@ spec:
               # pnpm hardlinks only within one filesystem; the workspace is on /shared.
               - name: pnpm_config_store_dir
                 value: /shared/pnpm-store
-            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:8b5c926a1ca0716dd6ff2374cd9ab82072505f885dddbed1d107b1d29e5e246a
+            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:1b35816f736fb7c7a449512653ef54548c5e424fc5c6a75eec39e94662d4b867
             imagePullPolicy: IfNotPresent
             name: main
             resources:
@@ -116,7 +116,7 @@ spec:
                 value: --no-same-owner
               - name: pnpm_config_store_dir
                 value: /shared/pnpm-store
-            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:8b5c926a1ca0716dd6ff2374cd9ab82072505f885dddbed1d107b1d29e5e246a
+            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:1b35816f736fb7c7a449512653ef54548c5e424fc5c6a75eec39e94662d4b867
             imagePullPolicy: IfNotPresent
             name: main
             resources:
@@ -237,7 +237,7 @@ spec:
                 value: "1"
               - name: DOCKER_CERT_PATH
                 value: /certs/client
-            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:8b5c926a1ca0716dd6ff2374cd9ab82072505f885dddbed1d107b1d29e5e246a
+            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-26.04@sha256:1b35816f736fb7c7a449512653ef54548c5e424fc5c6a75eec39e94662d4b867
             imagePullPolicy: IfNotPresent
             name: main
             volumeMounts:
