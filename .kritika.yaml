@@ -3,6 +3,8 @@
 context:
   - path: CLAUDE.md
     description: "Repository layout, conventions, Talos and upgrade workflow, YAML ordering."
+review:
+  model: agentgateway/claude/haiku
 skills:
   scope:
     renovate-review:

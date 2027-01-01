@@ -19,12 +19,12 @@ spec:
       action: Require
       policy:
         matchExpressions:
-          # Hermes may use every model; the other clients only the one they are configured with.
+          # Hermes may use every model; the other clients only the ones they are configured with.
           - >-
             apiKey.client != "kritika" ||
             (request.method == "GET" && (request.path == "/v1/models" || request.path.startsWith("/v1/models/"))) ||
             (request.method == "POST" && request.path == "/v1/chat/completions" &&
-            llm.requestModel == "claude/sonnet")
+            llm.requestModel in ["claude/haiku", "claude/sonnet"])
           - >-
             apiKey.client != "kguardian" ||
             (request.method == "GET" && (request.path == "/v1/models" || request.path.startsWith("/v1/models/"))) ||
