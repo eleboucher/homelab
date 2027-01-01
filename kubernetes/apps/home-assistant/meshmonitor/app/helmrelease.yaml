@@ -105,7 +105,7 @@ spec:
               - ports:
                   - port: "3001"
                     protocol: TCP
-          # The virtual node has no login: anyone who reaches it can send as this node.
+          # The virtual nodes have no login: anyone who reaches them can send as this node.
           - fromEndpoints:
               - matchLabels:
                   k8s:app.kubernetes.io/name: home-assistant
@@ -116,6 +116,8 @@ spec:
             toPorts: &radioPorts
               - ports:
                   - port: "4404"
+                    protocol: TCP
+                  - port: "5000"
                     protocol: TCP
           - fromCIDR:
               - 192.168.1.1/32
@@ -148,9 +150,11 @@ spec:
           http:
             port: *http
             primary: true
+          meshcore:
+            port: &meshcore 5000
           radio:
             port: *radio
-      # The Meshtastic phone app connects here; LAN clients arrive as the gateway.
+      # The Meshtastic and MeshCore phone apps connect here; LAN clients arrive as the gateway.
       radio:
         type: LoadBalancer
         annotations:
@@ -160,5 +164,7 @@ spec:
         loadBalancerSourceRanges:
           - 192.168.1.1/32
         ports:
+          meshcore:
+            port: *meshcore
           radio:
             port: *radio
