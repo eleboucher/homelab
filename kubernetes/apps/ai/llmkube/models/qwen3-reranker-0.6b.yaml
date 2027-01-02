@@ -79,12 +79,22 @@ spec:
         path: /health
         port: 8080
       failureThreshold: 60
+    # llama.cpp no longer exits on Vulkan device loss (ggml-org/llama.cpp#27183)
+    # and /health stays ok afterwards, so run a real request. Keep periodSeconds
+    # above --sleep-idle-seconds so the probe does not prevent sleeping.
     liveness:
-      httpGet:
-        path: /health
-        port: 8080
-      periodSeconds: 30
-      failureThreshold: 3
+      exec:
+        command:
+          - /bin/sh
+          - -c
+          - |
+            curl -sf -m 5 --retry 3 --retry-all-errors -o /dev/null http://127.0.0.1:8080/health || exit 1
+            curl -s -m 5 http://127.0.0.1:8080/props | grep -Eq '"is_sleeping": ?true' && exit 0
+            code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{"query":"ping","documents":["pong"]}' http://127.0.0.1:8080/v1/rerank)
+            [ "$code" != 500 ]
+      periodSeconds: 600
+      timeoutSeconds: 60
+      failureThreshold: 1
     readiness:
       httpGet:
         path: /health
