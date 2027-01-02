@@ -1,0 +1,8 @@
+---
+apiVersion: v1alpha1
+kind: SysfsConfig
+params:
+  # A directory delegation stuck in recall blocks every other NFS client on that directory.
+  # Never turn this off live: it deadlocks the kernel (7.3.10) if NFS is mounted.
+  # Apply with --mode=staged and reboot, one node at a time.
+  module.nfsv4.parameters.directory_delegations: "N"
