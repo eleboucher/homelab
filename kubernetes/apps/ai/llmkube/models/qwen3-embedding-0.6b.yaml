@@ -28,7 +28,7 @@ metadata:
 spec:
   modelRef: qwen3-embedding-0.6b
   runtime: llamacpp
-  image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13499@sha256:0c0197ce4c7f9fdf6f5fb75dd5092d9826e052fa935c4e2bb6f335ef819baf5b
+  image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13897@sha256:fddcdb1b4979a21209dd87e4175900b2ebc636d84b8c1794603d6f751cdd4ca6
   replicas: 1
   nodeSelector:
     kubernetes.io/hostname: kharkiv
