@@ -110,6 +110,9 @@ spec:
               - matchLabels:
                   k8s:app.kubernetes.io/name: home-assistant
                   k8s:io.kubernetes.pod.namespace: home-assistant
+              - matchLabels:
+                  k8s:app.kubernetes.io/name: meshtrix
+                  k8s:io.kubernetes.pod.namespace: matrix
             toPorts: &radioPorts
               - ports:
                   - port: "4404"

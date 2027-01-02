@@ -9,6 +9,7 @@ resources:
   - mautrix-discord/ks.yaml
   - mautrix-signal/ks.yaml
   - mautrix-whatsapp/ks.yaml
+  - meshtrix/ks.yaml
   - gomuks/ks.yaml
   - 67bot/ks.yaml
   - namespace.yaml

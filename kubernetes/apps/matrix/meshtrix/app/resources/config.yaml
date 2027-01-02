@@ -1,0 +1,93 @@
+---
+bridge:
+  command_prefix: "!mesh"
+  personal_filtering_spaces: true
+  private_chat_portal_meta: true
+  bridge_status_notices: errors
+  tag_only_on_create: true
+  mute_only_on_create: true
+  kick_matrix_users: true
+  cleanup_on_logout:
+    enabled: false
+    manual:
+      private: nothing
+      relayed: nothing
+      shared_no_users: nothing
+      shared_has_users: nothing
+    bad_credentials:
+      private: nothing
+      relayed: nothing
+      shared_no_users: nothing
+      shared_has_users: nothing
+  relay:
+    enabled: false
+  permissions:
+    "erwanleboucher.dev": user
+
+database:
+  type: postgres
+  uri: postgres://placeholder
+  max_open_conns: 5
+  max_idle_conns: 1
+
+homeserver:
+  address: http://continuwuity.matrix.svc:8080
+  domain: erwanleboucher.dev
+  software: standard
+  async_media: false
+
+appservice:
+  address: http://meshtrix.matrix.svc:29340
+  hostname: 0.0.0.0
+  port: 29340
+  id: mesh
+  bot:
+    username: meshbot
+    displayname: Mesh bridge bot
+  ephemeral_events: true
+  async_transactions: false
+  as_token: "{{ .AS_TOKEN }}"
+  hs_token: "{{ .HS_TOKEN }}"
+  username_template: mesh_{{`{{.}}`}}
+
+matrix:
+  message_status_events: false
+  delivery_receipts: false
+  message_error_notices: true
+  sync_direct_chat_list: true
+  federate_rooms: true
+  upload_file_threshold: 5242880
+
+provisioning:
+  shared_secret: "{{ .PROVISIONING_SHARED_SECRET }}"
+  allow_matrix_auth: true
+
+public_media:
+  enabled: false
+
+direct_media:
+  enabled: false
+
+double_puppet:
+  allow_discovery: false
+
+encryption:
+  allow: true
+  default: true
+  require: false
+  appservice: false
+  msc4190: true
+  allow_key_sharing: true
+  pickle_key: "{{ .PICKLE_KEY }}"
+  verification_levels:
+    receive: unverified
+    send: unverified
+    share: cross-signed-tofu
+
+env_config_prefix: MESHTRIX_
+
+logging:
+  min_level: info
+  writers:
+    - type: stdout
+      format: pretty-colored
