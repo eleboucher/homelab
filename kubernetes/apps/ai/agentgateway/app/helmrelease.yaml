@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://cr.agentgateway.dev/charts/agentgateway-crds
       ref:
-        tag: v1.8.1
+        tag: v1.9.0
   interval: 15m
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
