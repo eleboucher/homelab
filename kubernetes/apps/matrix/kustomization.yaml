@@ -10,7 +10,6 @@ resources:
   - mautrix-signal/ks.yaml
   - mautrix-whatsapp/ks.yaml
   - gomuks/ks.yaml
-  - mmrelay/ks.yaml
   - 67bot/ks.yaml
   - namespace.yaml
   - ciliumnetworkpolicy.yaml
