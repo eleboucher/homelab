@@ -27,13 +27,13 @@
           releases = {
             aarch64-darwin = {
               flate = fetch "home-operations/flate" "v0.8.3" "flate_@version@_darwin_arm64.tar.gz" "8c38f9f2bc67671a2ea20411dd930ed662334315a2469bff7d385a75f0f47c13";
-              pulumi = fetch "pulumi/pulumi" "v3.283.0" "pulumi-v@version@-darwin-arm64.tar.gz" "fe65cbb4641b1562882e3878cc807d38eb8f66d3389d8045ff57e2b07475c354";
+              pulumi = fetch "pulumi/pulumi" "v3.284.0" "pulumi-v@version@-darwin-arm64.tar.gz" "5d2e9b8574d2cef9578496067db6ebc23b9b8010b38dc986c621a7da1ef2c2f3";
               talosctl = fetch "siderolabs/talos" "v1.15.0" "talosctl-darwin-arm64" "09128abdc02211ad46ff4061fddb35e677f899b01cb4d27eb88029a0a9fe88e6";
               yayamlls = fetch "home-operations/yamlls" "0.3.3" "yayamlls_@version@_darwin_arm64.tar.gz" "d1023656da187e2317840daf80da4d409fa80467c1fa5bec12c05e66b5398000";
             };
             x86_64-linux = {
               flate = fetch "home-operations/flate" "v0.8.3" "flate_@version@_linux_amd64.tar.gz" "b014584efef9ce2f6525f0c08ba5aaba6ee17310721b94ffe38d6c8bc44ef322";
-              pulumi = fetch "pulumi/pulumi" "v3.283.0" "pulumi-v@version@-linux-x64.tar.gz" "4b7eb35ecf9491ef3bb8f61a2c84f28ebdef07b8a04c53140f4550e364039125";
+              pulumi = fetch "pulumi/pulumi" "v3.284.0" "pulumi-v@version@-linux-x64.tar.gz" "99a2fbfe3ba54abc18f9be7683344a584ac0d16e1ae388ed4cc285847461e85b";
               talosctl = fetch "siderolabs/talos" "v1.15.0" "talosctl-linux-amd64" "609de34d0484df86edd70c75b6718e5de7260f11ca7b55cd68bc629d8fccd8da";
               yayamlls = fetch "home-operations/yamlls" "0.3.3" "yayamlls_@version@_linux_amd64.tar.gz" "d715388dedd1b374a9357006c74703bbf72e807845b52d10784d72c477435954";
             };
